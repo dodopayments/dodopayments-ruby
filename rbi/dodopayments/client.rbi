@@ -159,7 +159,7 @@ module Dodopayments
       timeout: Dodopayments::Client::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: Dodopayments::Client::DEFAULT_INITIAL_RETRY_DELAY,
       max_retry_delay: Dodopayments::Client::DEFAULT_MAX_RETRY_DELAY,
-      idempotency_header: "Idempotency-Key"
+      idempotency_header: "X-Idempotency-Key"
     )
     end
   end

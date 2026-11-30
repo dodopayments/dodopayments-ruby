@@ -42,38 +42,49 @@ module Dodopayments
             ),
           review_required: T::Boolean,
           tax_id: T.nilable(String),
+          idempotency_key: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(Dodopayments::Invoice)
       end
       def create(
+        # Body param
         collection_method:,
+        # Body param
         currency:,
+        # Body param
         customer_id:,
-        # 1 to 50 items.
+        # Body param: 1 to 50 items.
         items:,
-        # The billing address of an invoice request.
+        # Body param: The billing address of an invoice request.
         billing_address: nil,
-        # 10 addresses or fewer.
+        # Body param: 10 addresses or fewer.
         cc_emails: nil,
-        # The customer email is used when this is not set.
+        # Body param: The customer email is used when this is not set.
         customer_email: nil,
-        # 20 codes or fewer.
+        # Body param: 20 codes or fewer.
         discount_ids: nil,
-        # A custom due date. Do not send it with `payment_terms`.
+        # Body param: A custom due date. Do not send it with `payment_terms`.
         due_at: nil,
-        # The reminder override of one invoice. The business settings fill the other
-        # dunning values.
+        # Body param: The reminder override of one invoice. The business settings fill the
+        # other dunning values.
         dunning: nil,
+        # Body param
         memo: nil,
-        # Arbitrary key-value metadata. Values can be string, integer, number, or boolean.
+        # Body param: Arbitrary key-value metadata. Values can be string, integer, number,
+        # or boolean.
         metadata: nil,
-        # A saved card of the customer. The new subscriptions of the invoice charge it.
+        # Body param: A saved card of the customer. The new subscriptions of the invoice
+        # charge it.
         payment_method_id: nil,
-        # Do not send it with `due_at`.
+        # Body param: Do not send it with `due_at`.
         payment_terms: nil,
-        # `true` keeps a renewal draft for review before it finalises.
+        # Body param: `true` keeps a renewal draft for review before it finalises.
         review_required: nil,
+        # Body param
         tax_id: nil,
+        # Header param: A key of 1 to 255 characters. A repeat with the same key returns
+        # the first draft.
+        idempotency_key: nil,
         request_options: {}
       )
       end

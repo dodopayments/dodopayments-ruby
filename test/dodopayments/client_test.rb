@@ -330,7 +330,7 @@ class DodopaymentsTest < Minitest::Test
 
     headers = []
     assert_requested(:any, /./, times: 2) do
-      header = _1.headers.transform_keys(&:downcase).fetch("idempotency-key")
+      header = _1.headers.transform_keys(&:downcase).fetch("x-idempotency-key")
       headers << header
       refute_empty(header)
     end
@@ -353,7 +353,7 @@ class DodopaymentsTest < Minitest::Test
     assert_requested(
       :any,
       /./,
-      headers: {"idempotency-key" => "user-supplied-key"},
+      headers: {"x-idempotency-key" => "user-supplied-key"},
       times: 2
     )
   end
