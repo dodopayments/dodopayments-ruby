@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.41.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.40.0...v2.41.0) (2026-12-08)
+
+
+### Features
+
+* **api:** audit logs, catalog translations, brand policies and Ethoca refunds; sync spec to prod 1.127.24 ([3b06f19](https://github.com/dodopayments/dodopayments-ruby/commit/3b06f19fad1e77852e17694c8e007abd86f18686))
+* **api:** audit logs, catalog translations, brand policies and Ethoca refunds; sync spec to prod 1.127.24 ([91cf379](https://github.com/dodopayments/dodopayments-ruby/commit/91cf379e78eaaffae763fa056431a3a956f192ec))
+
+
+### Bug Fixes
+
+* seal php/csharp/terraform review fixes; send list query filters as repeated keys ([#27](https://github.com/dodopayments/dodopayments-ruby/issues/27)) ([413d2d4](https://github.com/dodopayments/dodopayments-ruby/commit/413d2d49bee1db885b4f88cd132c8b5a7f9491b5))
+* seal php/csharp/terraform review fixes; send list query filters as repeated keys ([#27](https://github.com/dodopayments/dodopayments-ruby/issues/27)) ([0e27cf3](https://github.com/dodopayments/dodopayments-ruby/commit/0e27cf3d9f7841c707e2397af4bbc03490335d7e))
+
 ## [2.40.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.39.0...v2.40.0) (2026-12-08)
 
 
