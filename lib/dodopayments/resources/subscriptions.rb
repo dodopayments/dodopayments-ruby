@@ -74,9 +74,14 @@ module Dodopayments
         )
       end
 
-      # @overload retrieve(subscription_id, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::SubscriptionRetrieveParams} for more details.
+      #
+      # @overload retrieve(subscription_id, locale: nil, request_options: {})
       #
       # @param subscription_id [String] Subscription Id
+      #
+      # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -84,11 +89,14 @@ module Dodopayments
       #
       # @see Dodopayments::Models::SubscriptionRetrieveParams
       def retrieve(subscription_id, params = {})
+        parsed, options = Dodopayments::SubscriptionRetrieveParams.dump_request(params)
+        query = Dodopayments::Internal::Util.encode_query_params(parsed)
         @client.request(
           method: :get,
           path: ["subscriptions/%1$s", subscription_id],
+          query: query,
           model: Dodopayments::Subscription,
-          options: params[:request_options]
+          options: options
         )
       end
 
@@ -150,7 +158,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::SubscriptionListParams} for more details.
       #
-      # @overload list(brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, customer_id: nil, page_number: nil, page_size: nil, product_id: nil, status: nil, request_options: {})
+      # @overload list(brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, customer_id: nil, locale: nil, page_number: nil, page_size: nil, product_id: nil, status: nil, request_options: {})
       #
       # @param brand_id [String] filter by Brand id
       #
@@ -161,6 +169,8 @@ module Dodopayments
       # @param created_at_lte [Time] Get events created before this time
       #
       # @param customer_id [String] Filter by customer id
+      #
+      # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #
       # @param page_number [Integer] Page number default is 0
       #
@@ -469,8 +479,10 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::SubscriptionStartTrialParams} for more details.
       #
-      # Creates an invoice-led subscription and a paid $0 invoice for the trial. The
-      # first invoice after the trial bills at `trial_ends_at`.
+      # Creates an invoice-led subscription and a first invoice for the trial. A free
+      # trial gets a paid $0 invoice. A paid trial gets an open invoice for the trial
+      # fee, and the subscription starts when the customer pays it. The first invoice
+      # after the trial bills the full price at `trial_ends_at`.
       #
       # @overload start_trial(collection_method:, currency:, customer_id:, product_id:, billing_address: nil, payment_method_id: nil, payment_terms: nil, quantity: nil, review_required: nil, tax_id: nil, trial_period_days: nil, idempotency_key: nil, request_options: {})
       #
@@ -486,7 +498,7 @@ module Dodopayments
       #
       # @param payment_method_id [String, nil] Body param: A saved card of the customer. Automatic charge needs it.
       #
-      # @param payment_terms [Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::DueOnReceipt, Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::Net, nil] Body param: The terms of the invoices after the trial.
+      # @param payment_terms [Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::DueOnReceipt, Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::Net, nil] Body param: The terms of the trial fee invoice and of the invoices after the tri
       #
       # @param quantity [Integer] Body param
       #

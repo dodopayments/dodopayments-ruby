@@ -4,6 +4,12 @@ module Dodopayments
   module Models
     # @see Dodopayments::Resources::Disputes#retrieve
     class GetDispute < Dodopayments::Internal::Type::BaseModel
+      # @!attribute accepted_policies
+      #   The policy links that the customer accepted, one item for each brand.
+      #
+      #   @return [Array<Dodopayments::Models::AcceptedPolicy>]
+      required :accepted_policies, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AcceptedPolicy] }
+
       # @!attribute amount
       #   The amount involved in the dispute, represented as a string to accommodate
       #   precision.
@@ -67,11 +73,18 @@ module Dodopayments
 
       # @!attribute payment_provider
       #   Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-      #   routes (the merchant's own Hyperswitch connector); `dodo` for everything Dodo
+      #   routes (the merchant's own payment connector); `dodo` for everything Dodo
       #   processed itself.
       #
       #   @return [Symbol, Dodopayments::Models::GetDispute::PaymentProvider]
       required :payment_provider, enum: -> { Dodopayments::GetDispute::PaymentProvider }
+
+      # @!attribute respond_by
+      #   The time by which the merchant must respond to the dispute, in UTC. An open
+      #   dispute that has no response by this time is accepted.
+      #
+      #   @return [Time]
+      required :respond_by, Time
 
       # @!attribute is_resolved_by_rdr
       #   Whether the dispute was resolved by Rapid Dispute Resolution
@@ -91,9 +104,19 @@ module Dodopayments
       #   @return [String, nil]
       optional :remarks, String, nil?: true
 
-      # @!method initialize(amount:, brand_id:, business_id:, created_at:, currency:, customer:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, payment_provider:, is_resolved_by_rdr: nil, reason: nil, remarks: nil)
+      # @!attribute terms_accepted_at
+      #   The time when the customer accepted the policy links of the merchant at
+      #   checkout. For a payment of a subscription, this is the acceptance of the first
+      #   payment. Null when the customer accepted no policy links.
+      #
+      #   @return [Time, nil]
+      optional :terms_accepted_at, Time, nil?: true
+
+      # @!method initialize(accepted_policies:, amount:, brand_id:, business_id:, created_at:, currency:, customer:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, payment_provider:, respond_by:, is_resolved_by_rdr: nil, reason: nil, remarks: nil, terms_accepted_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::GetDispute} for more details.
+      #
+      #   @param accepted_policies [Array<Dodopayments::Models::AcceptedPolicy>] The policy links that the customer accepted, one item for each brand.
       #
       #   @param amount [String] The amount involved in the dispute, represented as a string to accommodate preci
       #
@@ -117,14 +140,18 @@ module Dodopayments
       #
       #   @param payment_provider [Symbol, Dodopayments::Models::GetDispute::PaymentProvider] Which processor handled the underlying payment. `stripe` / `adyen` for
       #
+      #   @param respond_by [Time] The time by which the merchant must respond to the dispute, in UTC. An open disp
+      #
       #   @param is_resolved_by_rdr [Boolean, nil] Whether the dispute was resolved by Rapid Dispute Resolution
       #
       #   @param reason [String, nil] Reason for the dispute
       #
       #   @param remarks [String, nil] Remarks
+      #
+      #   @param terms_accepted_at [Time, nil] The time when the customer accepted the policy links of the merchant at checkout
 
       # Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-      # routes (the merchant's own Hyperswitch connector); `dodo` for everything Dodo
+      # routes (the merchant's own payment connector); `dodo` for everything Dodo
       # processed itself.
       #
       # @see Dodopayments::Models::GetDispute#payment_provider

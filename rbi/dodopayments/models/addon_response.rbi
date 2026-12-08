@@ -24,13 +24,23 @@ module Dodopayments
       sig { returns(Dodopayments::Currency::TaggedSymbol) }
       attr_accessor :currency
 
+      # The minimum quantity of the addon for each unit of the product. A value of 1 or
+      # more makes the addon required.
+      sig { returns(Integer) }
+      attr_accessor :min_quantity
+
       # Name of the Addon
       sig { returns(String) }
       attr_accessor :name
 
-      # Amount of the addon
+      # The unit price of a flat addon. For the volume and graduated pricing models, the
+      # first tier price.
       sig { returns(Integer) }
       attr_accessor :price
+
+      # The pricing model of the addon.
+      sig { returns(Dodopayments::AddonPricingModel::TaggedSymbol) }
+      attr_accessor :pricing_model
 
       # Tax category applied to this Addon
       sig { returns(Dodopayments::TaxCategory::TaggedSymbol) }
@@ -48,18 +58,31 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :image
 
+      # The maximum quantity of the addon for each unit of the product. Null means no
+      # limit.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :max_quantity
+
+      # The tiers of a volume or a graduated addon. Absent for a flat addon.
+      sig { returns(T.nilable(T::Array[Dodopayments::AddonPriceTier])) }
+      attr_accessor :price_tiers
+
       sig do
         params(
           id: String,
           business_id: String,
           created_at: Time,
           currency: Dodopayments::Currency::OrSymbol,
+          min_quantity: Integer,
           name: String,
           price: Integer,
+          pricing_model: Dodopayments::AddonPricingModel::OrSymbol,
           tax_category: Dodopayments::TaxCategory::OrSymbol,
           updated_at: Time,
           description: T.nilable(String),
-          image: T.nilable(String)
+          image: T.nilable(String),
+          max_quantity: T.nilable(Integer),
+          price_tiers: T.nilable(T::Array[Dodopayments::AddonPriceTier::OrHash])
         ).returns(T.attached_class)
       end
       def self.new(
@@ -71,10 +94,16 @@ module Dodopayments
         created_at:,
         # Currency of the Addon
         currency:,
+        # The minimum quantity of the addon for each unit of the product. A value of 1 or
+        # more makes the addon required.
+        min_quantity:,
         # Name of the Addon
         name:,
-        # Amount of the addon
+        # The unit price of a flat addon. For the volume and graduated pricing models, the
+        # first tier price.
         price:,
+        # The pricing model of the addon.
+        pricing_model:,
         # Tax category applied to this Addon
         tax_category:,
         # Updated time
@@ -82,7 +111,12 @@ module Dodopayments
         # Optional description of the Addon
         description: nil,
         # Image of the Addon
-        image: nil
+        image: nil,
+        # The maximum quantity of the addon for each unit of the product. Null means no
+        # limit.
+        max_quantity: nil,
+        # The tiers of a volume or a graduated addon. Absent for a flat addon.
+        price_tiers: nil
       )
       end
 
@@ -93,12 +127,16 @@ module Dodopayments
             business_id: String,
             created_at: Time,
             currency: Dodopayments::Currency::TaggedSymbol,
+            min_quantity: Integer,
             name: String,
             price: Integer,
+            pricing_model: Dodopayments::AddonPricingModel::TaggedSymbol,
             tax_category: Dodopayments::TaxCategory::TaggedSymbol,
             updated_at: Time,
             description: T.nilable(String),
-            image: T.nilable(String)
+            image: T.nilable(String),
+            max_quantity: T.nilable(Integer),
+            price_tiers: T.nilable(T::Array[Dodopayments::AddonPriceTier])
           }
         )
       end

@@ -38,7 +38,8 @@ class Dodopayments::Test::Resources::ProductsTest < Dodopayments::Test::Resource
         license_key_duration: Dodopayments::LicenseKeyDuration | nil,
         name: String | nil,
         pricing_mode: Dodopayments::Products::PricingMode | nil,
-        product_collection_id: String | nil
+        product_collection_id: String | nil,
+        receipt_note: String | nil
       }
     end
   end
@@ -73,7 +74,8 @@ class Dodopayments::Test::Resources::ProductsTest < Dodopayments::Test::Resource
         license_key_duration: Dodopayments::LicenseKeyDuration | nil,
         name: String | nil,
         pricing_mode: Dodopayments::Products::PricingMode | nil,
-        product_collection_id: String | nil
+        product_collection_id: String | nil,
+        receipt_note: String | nil
       }
     end
   end
