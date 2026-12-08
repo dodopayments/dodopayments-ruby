@@ -152,17 +152,33 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :require_tax_id, Dodopayments::Internal::Type::Boolean
 
-      # @!attribute single_page
-      #   If true, the session uses the single-page checkout flow: the page initializes
-      #   the payment at load time and confirms it in place, with no separate payment
-      #   page.
+      # @!attribute require_terms_acceptance
+      #   If true, the checkout page shows a checkbox for each brand of the purchase with
+      #   policy links. Set the links with `PUT /brands/{id}/policies`. The customer must
+      #   tick each checkbox before the payment. Dodo records each acceptance with the
+      #   payment.
+      #
+      #   A minimum of one brand of the checkout must have policy links. You cannot use
+      #   this flag with `confirm: true`.
       #
       #   Default is false
       #
       #   @return [Boolean, nil]
+      optional :require_terms_acceptance, Dodopayments::Internal::Type::Boolean
+
+      # @!attribute single_page
+      #   If true, the session uses the single-page checkout flow. The page initializes
+      #   the payment at load time and confirms it in place, with no separate payment
+      #   page.
+      #
+      #   If false, the session uses the two-page flow.
+      #
+      #   If you do not set it, Dodo Payments selects the flow for the session.
+      #
+      #   @return [Boolean, nil]
       optional :single_page, Dodopayments::Internal::Type::Boolean
 
-      # @!method initialize(allow_currency_selection: nil, allow_customer_editing_business_name: nil, allow_customer_editing_city: nil, allow_customer_editing_country: nil, allow_customer_editing_email: nil, allow_customer_editing_name: nil, allow_customer_editing_state: nil, allow_customer_editing_street: nil, allow_customer_editing_tax_id: nil, allow_customer_editing_zipcode: nil, allow_discount_code: nil, allow_editing_addons: nil, allow_phone_number_collection: nil, allow_tax_id: nil, always_create_new_customer: nil, redirect_immediately: nil, require_cardholder_name: nil, require_phone_number: nil, require_tax_id: nil, single_page: nil)
+      # @!method initialize(allow_currency_selection: nil, allow_customer_editing_business_name: nil, allow_customer_editing_city: nil, allow_customer_editing_country: nil, allow_customer_editing_email: nil, allow_customer_editing_name: nil, allow_customer_editing_state: nil, allow_customer_editing_street: nil, allow_customer_editing_tax_id: nil, allow_customer_editing_zipcode: nil, allow_discount_code: nil, allow_editing_addons: nil, allow_phone_number_collection: nil, allow_tax_id: nil, always_create_new_customer: nil, redirect_immediately: nil, require_cardholder_name: nil, require_phone_number: nil, require_tax_id: nil, require_terms_acceptance: nil, single_page: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionFlags} for more details.
       #
@@ -204,7 +220,9 @@ module Dodopayments
       #
       #   @param require_tax_id [Boolean] If true, the customer must give a tax id to check out as a business.
       #
-      #   @param single_page [Boolean] If true, the session uses the single-page checkout flow: the page
+      #   @param require_terms_acceptance [Boolean] If true, the checkout page shows a checkbox for each brand of the purchase with
+      #
+      #   @param single_page [Boolean] If true, the session uses the single-page checkout flow. The page
     end
   end
 end

@@ -41,6 +41,11 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :payment_id
 
+      # The time by which the merchant must respond to the dispute, in UTC. An open
+      # dispute that has no response by this time is accepted.
+      sig { returns(Time) }
+      attr_accessor :respond_by
+
       # Whether the dispute was resolved by Rapid Dispute Resolution
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :is_resolved_by_rdr
@@ -59,6 +64,7 @@ module Dodopayments
           dispute_stage: Dodopayments::DisputeStage::OrSymbol,
           dispute_status: Dodopayments::DisputeStatus::OrSymbol,
           payment_id: String,
+          respond_by: Time,
           is_resolved_by_rdr: T.nilable(T::Boolean),
           remarks: T.nilable(String)
         ).returns(T.attached_class)
@@ -81,6 +87,9 @@ module Dodopayments
         dispute_status:,
         # The unique identifier of the payment associated with the dispute.
         payment_id:,
+        # The time by which the merchant must respond to the dispute, in UTC. An open
+        # dispute that has no response by this time is accepted.
+        respond_by:,
         # Whether the dispute was resolved by Rapid Dispute Resolution
         is_resolved_by_rdr: nil,
         # Remarks
@@ -99,6 +108,7 @@ module Dodopayments
             dispute_stage: Dodopayments::DisputeStage::TaggedSymbol,
             dispute_status: Dodopayments::DisputeStatus::TaggedSymbol,
             payment_id: String,
+            respond_by: Time,
             is_resolved_by_rdr: T.nilable(T::Boolean),
             remarks: T.nilable(String)
           }

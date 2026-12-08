@@ -18,6 +18,7 @@ module Dodopayments
         name: String?,
         price: Dodopayments::Models::price?,
         pricing_mode: Dodopayments::Models::Products::pricing_mode?,
+        receipt_note: String?,
         tax_category: Dodopayments::Models::tax_category?
       }
       & Dodopayments::Internal::Type::request_parameters
@@ -58,6 +59,8 @@ module Dodopayments
 
       attr_accessor pricing_mode: Dodopayments::Models::Products::pricing_mode?
 
+      attr_accessor receipt_note: String?
+
       attr_accessor tax_category: Dodopayments::Models::tax_category?
 
       def initialize: (
@@ -77,6 +80,7 @@ module Dodopayments
         ?name: String?,
         ?price: Dodopayments::Models::price?,
         ?pricing_mode: Dodopayments::Models::Products::pricing_mode?,
+        ?receipt_note: String?,
         ?tax_category: Dodopayments::Models::tax_category?,
         ?request_options: Dodopayments::request_opts
       ) -> void
@@ -98,6 +102,7 @@ module Dodopayments
         name: String?,
         price: Dodopayments::Models::price?,
         pricing_mode: Dodopayments::Models::Products::pricing_mode?,
+        receipt_note: String?,
         tax_category: Dodopayments::Models::tax_category?,
         request_options: Dodopayments::RequestOptions
       }
