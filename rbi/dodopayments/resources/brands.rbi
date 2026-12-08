@@ -3,6 +3,9 @@
 module Dodopayments
   module Resources
     class Brands
+      sig { returns(Dodopayments::Resources::Brands::Policies) }
+      attr_reader :policies
+
       sig do
         params(
           description: T.nilable(String),

@@ -38,7 +38,11 @@ module Dodopayments
           # Amount in the payout's currency, in that currency's smallest unit (cents for
           # USD, yen for JPY, fils for KWD). The entry is converted at the rate the payout
           # settled at. These amounts sum to the value of the entries, which can be less
-          # than the payout: the grouped breakup reports the difference as `unattributed`.
+          # than the payout: the grouped breakup reports the difference as `unattributed`. A
+          # settlement batch payout shows the native amount of a row in the payout's
+          # currency. A row in a different currency shows its value at the mid-market rate
+          # of the payout's conversion. The conversion leg of that currency shows the
+          # difference.
           sig { returns(Integer) }
           attr_accessor :payout_currency_amount
 
@@ -85,7 +89,11 @@ module Dodopayments
             # Amount in the payout's currency, in that currency's smallest unit (cents for
             # USD, yen for JPY, fils for KWD). The entry is converted at the rate the payout
             # settled at. These amounts sum to the value of the entries, which can be less
-            # than the payout: the grouped breakup reports the difference as `unattributed`.
+            # than the payout: the grouped breakup reports the difference as `unattributed`. A
+            # settlement batch payout shows the native amount of a row in the payout's
+            # currency. A row in a different currency shows its value at the mid-market rate
+            # of the payout's conversion. The conversion leg of that currency shows the
+            # difference.
             payout_currency_amount:,
             # USD equivalent of the original amount (in cents).
             usd_equivalent_amount:,

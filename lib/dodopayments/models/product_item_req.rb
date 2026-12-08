@@ -15,10 +15,11 @@ module Dodopayments
       required :quantity, Integer
 
       # @!attribute addons
-      #   only valid if product is a subscription
+      #   The add-ons of this product line. A subscription line bills them on each
+      #   renewal. A one-time line charges them one time.
       #
-      #   @return [Array<Dodopayments::Models::AttachAddon>, nil]
-      optional :addons, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AttachAddon] }, nil?: true
+      #   @return [Array<Dodopayments::Models::CheckoutAddon>, nil]
+      optional :addons, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::CheckoutAddon] }, nil?: true
 
       # @!attribute amount
       #   Amount the customer pays if pay_what_you_want is enabled. If disabled then
@@ -51,7 +52,7 @@ module Dodopayments
       #
       #   @param quantity [Integer]
       #
-      #   @param addons [Array<Dodopayments::Models::AttachAddon>, nil] only valid if product is a subscription
+      #   @param addons [Array<Dodopayments::Models::CheckoutAddon>, nil] The add-ons of this product line. A subscription line bills them on each renewal
       #
       #   @param amount [Integer, nil] Amount the customer pays if pay_what_you_want is enabled. If disabled then amoun
       #

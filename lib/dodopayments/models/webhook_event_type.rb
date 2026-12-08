@@ -31,6 +31,7 @@ module Dodopayments
       SUBSCRIPTION_PLAN_CHANGED = :"subscription.plan_changed"
       SUBSCRIPTION_UPDATED = :"subscription.updated"
       SUBSCRIPTION_UPDATE_PAYMENT_METHOD = :"subscription.update_payment_method"
+      SUBSCRIPTION_PAYMENT_METHOD_INACTIVE = :"subscription.payment_method_inactive"
       INVOICE_FINALIZED = :"invoice.finalized"
       INVOICE_SENT = :"invoice.sent"
       INVOICE_PAID = :"invoice.paid"

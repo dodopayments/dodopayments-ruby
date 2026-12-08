@@ -1,0 +1,51 @@
+module Dodopayments
+  module Models
+    type subscription_payment_method_inactive_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::SubscriptionPaymentMethodInactiveWebhookEvent::Data,
+        timestamp: Time,
+        type: :"subscription.payment_method_inactive"
+      }
+
+    class SubscriptionPaymentMethodInactiveWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::SubscriptionPaymentMethodInactiveWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"subscription.payment_method_inactive"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::SubscriptionPaymentMethodInactiveWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"subscription.payment_method_inactive"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::SubscriptionPaymentMethodInactiveWebhookEvent::Data,
+        timestamp: Time,
+        type: :"subscription.payment_method_inactive"
+      }
+
+      type data = { past_due_ends_at: Time?, payment_id: String? }
+
+      class Data < Dodopayments::Models::Subscription
+        def past_due_ends_at: -> Time?
+
+        def past_due_ends_at=: (Time? _) -> Time?
+
+        def payment_id: -> String?
+
+        def payment_id=: (String? _) -> String?
+
+        def initialize: (?past_due_ends_at: Time?, ?payment_id: String?) -> void
+
+        def to_hash: -> { past_due_ends_at: Time?, payment_id: String? }
+      end
+    end
+  end
+end

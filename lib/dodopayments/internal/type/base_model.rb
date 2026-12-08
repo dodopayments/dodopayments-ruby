@@ -438,11 +438,11 @@ module Dodopayments
         # @return [Hash{Symbol=>Object}]
         #
         # @example
-        #   # `checkout_session_billing_address` is a `Dodopayments::CheckoutSessionBillingAddress`
-        #   checkout_session_billing_address => {
-        #     country: country,
-        #     city: city,
-        #     state: state
+        #   # `checkout_addon` is a `Dodopayments::CheckoutAddon`
+        #   checkout_addon => {
+        #     addon_id: addon_id,
+        #     quantity: quantity,
+        #     max_quantity: max_quantity
         #   }
         def deconstruct_keys(keys)
           (keys || self.class.known_fields.keys)

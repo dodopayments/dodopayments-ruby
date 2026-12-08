@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type checkout_addon =
+      {
+        addon_id: String,
+        quantity: Integer,
+        max_quantity: Integer?,
+        min_quantity: Integer?
+      }
+
+    class CheckoutAddon < Dodopayments::Internal::Type::BaseModel
+      attr_accessor addon_id: String
+
+      attr_accessor quantity: Integer
+
+      attr_accessor max_quantity: Integer?
+
+      attr_accessor min_quantity: Integer?
+
+      def initialize: (
+        addon_id: String,
+        quantity: Integer,
+        ?max_quantity: Integer?,
+        ?min_quantity: Integer?
+      ) -> void
+
+      def to_hash: -> {
+        addon_id: String,
+        quantity: Integer,
+        max_quantity: Integer?,
+        min_quantity: Integer?
+      }
+    end
+  end
+end

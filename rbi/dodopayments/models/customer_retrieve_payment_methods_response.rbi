@@ -63,6 +63,15 @@ module Dodopayments
         sig { returns(String) }
         attr_accessor :payment_method_id
 
+        # False for a card that is saved without its card number, only with its mandate
+        # (RBI card-on-file rules for cards issued in India). Renewals and other
+        # merchant-initiated charges can use it. A payment that the customer starts
+        # cannot: the customer must enter the card details again. True for every other
+        # saved payment method.
+        sig { returns(T::Boolean) }
+        attr_accessor :vault_stored
+
+        # The card behind a payment method, as a succeeded payment recorded it.
         sig do
           returns(
             T.nilable(
@@ -101,6 +110,7 @@ module Dodopayments
             payment_method:
               Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::PaymentMethod::OrSymbol,
             payment_method_id: String,
+            vault_stored: T::Boolean,
             card:
               T.nilable(
                 Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card::OrHash
@@ -114,6 +124,13 @@ module Dodopayments
         def self.new(
           payment_method:,
           payment_method_id:,
+          # False for a card that is saved without its card number, only with its mandate
+          # (RBI card-on-file rules for cards issued in India). Renewals and other
+          # merchant-initiated charges can use it. A payment that the customer starts
+          # cannot: the customer must enter the card details again. True for every other
+          # saved payment method.
+          vault_stored:,
+          # The card behind a payment method, as a succeeded payment recorded it.
           card: nil,
           last_used_at: nil,
           # All supported payment method types.
@@ -130,6 +147,7 @@ module Dodopayments
               payment_method:
                 Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::PaymentMethod::TaggedSymbol,
               payment_method_id: String,
+              vault_stored: T::Boolean,
               card:
                 T.nilable(
                   Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card
@@ -274,6 +292,7 @@ module Dodopayments
           sig { returns(T.nilable(String)) }
           attr_accessor :last4_digits
 
+          # The card behind a payment method, as a succeeded payment recorded it.
           sig do
             params(
               card_holder_name: T.nilable(String),

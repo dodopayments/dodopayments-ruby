@@ -43,9 +43,22 @@ module Dodopayments
       sig { returns(T.nilable(Time)) }
       attr_accessor :period_start
 
+      # The pricing caption of a Volume or Graduated addon line, for example "Graduated
+      # pricing: 10 × $9.00 + 15 × $7.20". It uses the amount of the line. Absent for
+      # each other line.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :pricing_caption
+
+      # The pricing model of an addon line. It is `flat` for an addon line with no
+      # tiers. Absent for each other line.
+      sig { returns(T.nilable(Dodopayments::AddonPricingModel::TaggedSymbol)) }
+      attr_accessor :pricing_model
+
       sig { returns(T.nilable(String)) }
       attr_accessor :product_id
 
+      # The subscription of the line. An addon line with no subscription belongs to the
+      # one-time product in `product_id`.
       sig { returns(T.nilable(String)) }
       attr_accessor :subscription_id
 
@@ -67,6 +80,8 @@ module Dodopayments
           name: T.nilable(String),
           period_end: T.nilable(Time),
           period_start: T.nilable(Time),
+          pricing_caption: T.nilable(String),
+          pricing_model: T.nilable(Dodopayments::AddonPricingModel::OrSymbol),
           product_id: T.nilable(String),
           subscription_id: T.nilable(String),
           tax_rate: T.nilable(Integer)
@@ -86,7 +101,16 @@ module Dodopayments
         name: nil,
         period_end: nil,
         period_start: nil,
+        # The pricing caption of a Volume or Graduated addon line, for example "Graduated
+        # pricing: 10 × $9.00 + 15 × $7.20". It uses the amount of the line. Absent for
+        # each other line.
+        pricing_caption: nil,
+        # The pricing model of an addon line. It is `flat` for an addon line with no
+        # tiers. Absent for each other line.
+        pricing_model: nil,
         product_id: nil,
+        # The subscription of the line. An addon line with no subscription belongs to the
+        # one-time product in `product_id`.
         subscription_id: nil,
         # Tax percent times 100. For example, 1800 is 18%.
         tax_rate: nil
@@ -107,6 +131,9 @@ module Dodopayments
             name: T.nilable(String),
             period_end: T.nilable(Time),
             period_start: T.nilable(Time),
+            pricing_caption: T.nilable(String),
+            pricing_model:
+              T.nilable(Dodopayments::AddonPricingModel::TaggedSymbol),
             product_id: T.nilable(String),
             subscription_id: T.nilable(String),
             tax_rate: T.nilable(Integer)

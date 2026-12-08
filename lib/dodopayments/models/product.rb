@@ -145,7 +145,14 @@ module Dodopayments
       #   @return [String, nil]
       optional :product_collection_id, String, nil?: true
 
-      # @!method initialize(brand_id:, business_id:, created_at:, credit_entitlements:, entitlements:, is_recurring:, license_key_enabled:, metadata:, price:, product_id:, tax_category:, updated_at:, addons: nil, description: nil, digital_product_delivery: nil, image: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, name: nil, pricing_mode: nil, product_collection_id: nil)
+      # @!attribute receipt_note
+      #   The note that the receipt email and the receipt PDF of a purchase show for this
+      #   product. `null` shows that the product has no note.
+      #
+      #   @return [String, nil]
+      optional :receipt_note, String, nil?: true
+
+      # @!method initialize(brand_id:, business_id:, created_at:, credit_entitlements:, entitlements:, is_recurring:, license_key_enabled:, metadata:, price:, product_id:, tax_category:, updated_at:, addons: nil, description: nil, digital_product_delivery: nil, image: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, name: nil, pricing_mode: nil, product_collection_id: nil, receipt_note: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Product} for more details.
       #
@@ -192,6 +199,8 @@ module Dodopayments
       #   @param pricing_mode [Symbol, Dodopayments::Models::Products::PricingMode, nil] Pricing mode for localized pricing. NULL means base-only (no localized rules app
       #
       #   @param product_collection_id [String, nil] The product collection ID this product belongs to, if any
+      #
+      #   @param receipt_note [String, nil] The note that the receipt email and the receipt PDF of a purchase show for this
     end
   end
 end
