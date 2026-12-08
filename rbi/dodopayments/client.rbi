@@ -110,6 +110,12 @@ module Dodopayments
     sig { returns(Dodopayments::Resources::AppInstallation) }
     attr_reader :app_installation
 
+    sig { returns(Dodopayments::Resources::AuditLogs) }
+    attr_reader :audit_logs
+
+    sig { returns(Dodopayments::Resources::SecurityHistory) }
+    attr_reader :security_history
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers
@@ -132,7 +138,8 @@ module Dodopayments
         max_retries: Integer,
         timeout: Float,
         initial_retry_delay: Float,
-        max_retry_delay: Float
+        max_retry_delay: Float,
+        idempotency_header: String
       ).returns(T.attached_class)
     end
     def self.new(
@@ -157,7 +164,8 @@ module Dodopayments
       max_retries: Dodopayments::Client::DEFAULT_MAX_RETRIES,
       timeout: Dodopayments::Client::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: Dodopayments::Client::DEFAULT_INITIAL_RETRY_DELAY,
-      max_retry_delay: Dodopayments::Client::DEFAULT_MAX_RETRY_DELAY
+      max_retry_delay: Dodopayments::Client::DEFAULT_MAX_RETRY_DELAY,
+      idempotency_header: "X-Idempotency-Key"
     )
     end
   end

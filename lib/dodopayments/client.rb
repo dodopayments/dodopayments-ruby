@@ -113,6 +113,12 @@ module Dodopayments
     # @return [Dodopayments::Resources::AppInstallation]
     attr_reader :app_installation
 
+    # @return [Dodopayments::Resources::AuditLogs]
+    attr_reader :audit_logs
+
+    # @return [Dodopayments::Resources::SecurityHistory]
+    attr_reader :security_history
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -247,6 +253,8 @@ module Dodopayments
     # @param initial_retry_delay [Float]
     #
     # @param max_retry_delay [Float]
+    #
+    # @param idempotency_header [String]
     def initialize(
       bearer_token: nil,
       webhook_key: ENV["DODO_PAYMENTS_WEBHOOK_KEY"],
@@ -256,7 +264,8 @@ module Dodopayments
       max_retries: self.class::DEFAULT_MAX_RETRIES,
       timeout: self.class::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: self.class::DEFAULT_INITIAL_RETRY_DELAY,
-      max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY
+      max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY,
+      idempotency_header: "X-Idempotency-Key"
     )
       base_url ||= Dodopayments::Client::ENVIRONMENTS.fetch(environment&.to_sym || :production) do
         message = "environment must be one of #{Dodopayments::Client::ENVIRONMENTS.keys}, got #{environment}"
@@ -299,7 +308,8 @@ module Dodopayments
         max_retries: max_retries,
         initial_retry_delay: initial_retry_delay,
         max_retry_delay: max_retry_delay,
-        headers: headers
+        headers: headers,
+        idempotency_header: idempotency_header
       )
 
       @checkout_sessions = Dodopayments::Resources::CheckoutSessions.new(client: self)
@@ -329,6 +339,8 @@ module Dodopayments
       @product_collections = Dodopayments::Resources::ProductCollections.new(client: self)
       @moderation = Dodopayments::Resources::Moderation.new(client: self)
       @app_installation = Dodopayments::Resources::AppInstallation.new(client: self)
+      @audit_logs = Dodopayments::Resources::AuditLogs.new(client: self)
+      @security_history = Dodopayments::Resources::SecurityHistory.new(client: self)
 
       @workload_identity = nil
       return if workload_identity.nil?

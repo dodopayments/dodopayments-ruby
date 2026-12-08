@@ -73,6 +73,10 @@ module Dodopayments
 
     attr_reader app_installation: Dodopayments::Resources::AppInstallation
 
+    attr_reader audit_logs: Dodopayments::Resources::AuditLogs
+
+    attr_reader security_history: Dodopayments::Resources::SecurityHistory
+
     private def auth_headers: -> ::Hash[String, String]
 
     def initialize: (
@@ -86,7 +90,8 @@ module Dodopayments
       ?max_retries: Integer,
       ?timeout: Float,
       ?initial_retry_delay: Float,
-      ?max_retry_delay: Float
+      ?max_retry_delay: Float,
+      ?idempotency_header: String
     ) -> void
   end
 end

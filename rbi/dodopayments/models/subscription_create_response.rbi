@@ -188,15 +188,43 @@ module Dodopayments
         sig { returns(Integer) }
         attr_accessor :quantity
 
+        # The add-ons of this product line. Empty when the line has no add-ons.
         sig do
-          params(product_id: String, quantity: Integer).returns(
-            T.attached_class
-          )
+          returns(T.nilable(T::Array[Dodopayments::AddonCartResponseItem]))
         end
-        def self.new(product_id:, quantity:)
+        attr_reader :addons
+
+        sig do
+          params(
+            addons: T::Array[Dodopayments::AddonCartResponseItem::OrHash]
+          ).void
+        end
+        attr_writer :addons
+
+        sig do
+          params(
+            product_id: String,
+            quantity: Integer,
+            addons: T::Array[Dodopayments::AddonCartResponseItem::OrHash]
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          product_id:,
+          quantity:,
+          # The add-ons of this product line. Empty when the line has no add-ons.
+          addons: nil
+        )
         end
 
-        sig { override.returns({ product_id: String, quantity: Integer }) }
+        sig do
+          override.returns(
+            {
+              product_id: String,
+              quantity: Integer,
+              addons: T::Array[Dodopayments::AddonCartResponseItem]
+            }
+          )
+        end
         def to_hash
         end
       end

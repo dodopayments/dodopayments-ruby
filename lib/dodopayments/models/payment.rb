@@ -4,6 +4,13 @@ module Dodopayments
   module Models
     # @see Dodopayments::Resources::Payments#retrieve
     class Payment < Dodopayments::Internal::Type::BaseModel
+      # @!attribute accepted_policies
+      #   The policy links that the customer accepted, one item for each brand. Empty when
+      #   `terms_accepted` is false.
+      #
+      #   @return [Array<Dodopayments::Models::AcceptedPolicy>]
+      required :accepted_policies, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AcceptedPolicy] }
+
       # @!attribute billing
       #   Billing address details for payments
       #
@@ -145,6 +152,14 @@ module Dodopayments
       #
       #   @return [Array<String>]
       required :subscription_ids, Dodopayments::Internal::Type::ArrayOf[String]
+
+      # @!attribute terms_accepted
+      #   True when the customer accepted the policy links of the merchant at checkout. A
+      #   later payment of the same subscription (a renewal, a retry or a plan change)
+      #   shows the acceptance of the first payment of the subscription.
+      #
+      #   @return [Boolean]
+      required :terms_accepted, Dodopayments::Internal::Type::Boolean
 
       # @!attribute total_amount
       #   Total amount charged to the customer including tax, in the currency's smallest
@@ -339,6 +354,13 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :tax, Integer, nil?: true
 
+      # @!attribute terms_accepted_at
+      #   The time when the customer accepted the policy links. Null when `terms_accepted`
+      #   is false.
+      #
+      #   @return [Time, nil]
+      optional :terms_accepted_at, Time, nil?: true
+
       # @!attribute three_ds_flow
       #   How the cardholder completed the 3DS authentication. The value is null when the
       #   processor does not report it.
@@ -367,9 +389,11 @@ module Dodopayments
       #   @return [Time, nil]
       optional :updated_at, Time, nil?: true
 
-      # @!method initialize(billing:, brand_id:, business_id:, created_at:, currency:, customer:, digital_products_delivered:, disputes:, includes_usage:, is_multi_subscription:, is_update_payment_method:, metadata:, payment_id:, payment_provider:, refunds:, retry_attempt:, service_periods:, settlement_amount:, settlement_currency:, subscription_ids:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_holder_name: nil, card_issuing_country: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, custom_field_responses: nil, discount_id: nil, discounts: nil, error_code: nil, error_message: nil, invoice_id: nil, invoice_url: nil, payment_link: nil, payment_method: nil, payment_method_id: nil, payment_method_type: nil, product_cart: nil, refund_status: nil, settlement_tax: nil, status: nil, subscription_id: nil, tax: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil, updated_at: nil)
+      # @!method initialize(accepted_policies:, billing:, brand_id:, business_id:, created_at:, currency:, customer:, digital_products_delivered:, disputes:, includes_usage:, is_multi_subscription:, is_update_payment_method:, metadata:, payment_id:, payment_provider:, refunds:, retry_attempt:, service_periods:, settlement_amount:, settlement_currency:, subscription_ids:, terms_accepted:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_holder_name: nil, card_issuing_country: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, custom_field_responses: nil, discount_id: nil, discounts: nil, error_code: nil, error_message: nil, invoice_id: nil, invoice_url: nil, payment_link: nil, payment_method: nil, payment_method_id: nil, payment_method_type: nil, product_cart: nil, refund_status: nil, settlement_tax: nil, status: nil, subscription_id: nil, tax: nil, terms_accepted_at: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Payment} for more details.
+      #
+      #   @param accepted_policies [Array<Dodopayments::Models::AcceptedPolicy>] The policy links that the customer accepted, one item for each brand. Empty when
       #
       #   @param billing [Dodopayments::Models::BillingAddress] Billing address details for payments
       #
@@ -410,6 +434,8 @@ module Dodopayments
       #   @param settlement_currency [Symbol, Dodopayments::Models::Currency] The currency in which the settlement_amount will be credited to your Dodo balanc
       #
       #   @param subscription_ids [Array<String>] Every subscription that this payment starts or charges, in a stable order.
+      #
+      #   @param terms_accepted [Boolean] True when the customer accepted the policy links of the merchant at checkout. A
       #
       #   @param total_amount [Integer] Total amount charged to the customer including tax, in the currency's smallest u
       #
@@ -465,6 +491,8 @@ module Dodopayments
       #
       #   @param tax [Integer, nil] Amount of tax collected in the currency's smallest unit
       #
+      #   @param terms_accepted_at [Time, nil] The time when the customer accepted the policy links. Null when `terms_accepted`
+      #
       #   @param three_ds_flow [Symbol, Dodopayments::Models::ThreeDSFlow, nil] How the cardholder completed the 3DS authentication. The value is null when the
       #
       #   @param three_ds_status [Symbol, Dodopayments::Models::ThreeDSStatus, nil] The result of the 3DS authentication, as the processor reports it. The value is
@@ -499,9 +527,18 @@ module Dodopayments
         #   @return [Integer]
         required :quantity, Integer
 
-        # @!method initialize(product_id:, quantity:)
+        # @!attribute addons
+        #   The add-ons of this product line. Empty when the line has no add-ons.
+        #
+        #   @return [Array<Dodopayments::Models::AddonCartResponseItem>, nil]
+        optional :addons, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonCartResponseItem] }
+
+        # @!method initialize(product_id:, quantity:, addons: nil)
         #   @param product_id [String]
+        #
         #   @param quantity [Integer]
+        #
+        #   @param addons [Array<Dodopayments::Models::AddonCartResponseItem>] The add-ons of this product line. Empty when the line has no add-ons.
       end
     end
   end

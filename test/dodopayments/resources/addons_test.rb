@@ -4,8 +4,7 @@ require_relative "../test_helper"
 
 class Dodopayments::Test::Resources::AddonsTest < Dodopayments::Test::ResourceTest
   def test_create_required_params
-    response =
-      @dodo_payments.addons.create(currency: :AED, name: "name", price: 0, tax_category: :digital_products)
+    response = @dodo_payments.addons.create(currency: :AED, name: "name", tax_category: :digital_products)
 
     assert_pattern do
       response => Dodopayments::AddonResponse
@@ -17,12 +16,16 @@ class Dodopayments::Test::Resources::AddonsTest < Dodopayments::Test::ResourceTe
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::AddonPricingModel,
         tax_category: Dodopayments::TaxCategory,
         updated_at: Time,
         description: String | nil,
-        image: String | nil
+        image: String | nil,
+        max_quantity: Integer | nil,
+        price_tiers: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonPriceTier]) | nil
       }
     end
   end
@@ -40,12 +43,16 @@ class Dodopayments::Test::Resources::AddonsTest < Dodopayments::Test::ResourceTe
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::AddonPricingModel,
         tax_category: Dodopayments::TaxCategory,
         updated_at: Time,
         description: String | nil,
-        image: String | nil
+        image: String | nil,
+        max_quantity: Integer | nil,
+        price_tiers: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonPriceTier]) | nil
       }
     end
   end
@@ -63,12 +70,16 @@ class Dodopayments::Test::Resources::AddonsTest < Dodopayments::Test::ResourceTe
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::AddonPricingModel,
         tax_category: Dodopayments::TaxCategory,
         updated_at: Time,
         description: String | nil,
-        image: String | nil
+        image: String | nil,
+        max_quantity: Integer | nil,
+        price_tiers: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonPriceTier]) | nil
       }
     end
   end
@@ -93,12 +104,16 @@ class Dodopayments::Test::Resources::AddonsTest < Dodopayments::Test::ResourceTe
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::AddonPricingModel,
         tax_category: Dodopayments::TaxCategory,
         updated_at: Time,
         description: String | nil,
-        image: String | nil
+        image: String | nil,
+        max_quantity: Integer | nil,
+        price_tiers: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonPriceTier]) | nil
       }
     end
   end

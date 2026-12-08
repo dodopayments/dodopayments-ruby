@@ -1,0 +1,24 @@
+module Dodopayments
+  module Resources
+    class SecurityHistory
+      def list: (
+        ?action: ::Array[String],
+        ?actor_type: ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type],
+        ?actor_user_id: ::Array[String],
+        ?category: ::Array[String],
+        ?created_at_gte: Time,
+        ?created_at_lte: Time,
+        ?credential_id: ::Array[String],
+        ?cursor: String,
+        ?device_id: ::Array[String],
+        ?ip_address: String,
+        ?mode: Dodopayments::Models::SecurityHistoryListParams::mode,
+        ?page_size: Integer,
+        ?surface: ::Array[Dodopayments::Models::SecurityHistoryListParams::surface],
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::Internal::ItemsCursorPagination[Dodopayments::AuditEntry]
+
+      def initialize: (client: Dodopayments::Client) -> void
+    end
+  end
+end

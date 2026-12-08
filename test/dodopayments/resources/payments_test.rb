@@ -40,6 +40,7 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
 
     assert_pattern do
       response => {
+        accepted_policies: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::AcceptedPolicy]),
         billing: Dodopayments::BillingAddress,
         brand_id: String,
         business_id: String,
@@ -60,6 +61,7 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
         settlement_amount: Integer,
         settlement_currency: Dodopayments::Currency,
         subscription_ids: ^(Dodopayments::Internal::Type::ArrayOf[String]),
+        terms_accepted: Dodopayments::Internal::Type::Boolean,
         total_amount: Integer,
         card_exp_month: String | nil,
         card_exp_year: String | nil,
@@ -87,6 +89,7 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
         status: Dodopayments::IntentStatus | nil,
         subscription_id: String | nil,
         tax: Integer | nil,
+        terms_accepted_at: Time | nil,
         three_ds_flow: Dodopayments::ThreeDSFlow | nil,
         three_ds_status: Dodopayments::ThreeDSStatus | nil,
         three_ds_version: String | nil,

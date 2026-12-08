@@ -312,6 +312,7 @@ module Dodopayments
             name: String,
             og_currency: Dodopayments::Models::currency,
             og_price: Integer,
+            pricing_model: Dodopayments::Models::addon_pricing_model,
             quantity: Integer,
             single_quantity_price: Integer,
             tax_category: Dodopayments::Models::tax_category,
@@ -319,6 +320,7 @@ module Dodopayments
             tax_rate: Integer,
             description: String?,
             discount_amount: Integer?,
+            price_breakdown: Dodopayments::PriceBreakdown?,
             tax: Integer?
           }
 
@@ -337,6 +339,8 @@ module Dodopayments
 
           attr_accessor og_price: Integer
 
+          attr_accessor pricing_model: Dodopayments::Models::addon_pricing_model
+
           attr_accessor quantity: Integer
 
           attr_accessor single_quantity_price: Integer
@@ -351,6 +355,8 @@ module Dodopayments
 
           attr_accessor discount_amount: Integer?
 
+          attr_accessor price_breakdown: Dodopayments::PriceBreakdown?
+
           attr_accessor tax: Integer?
 
           def initialize: (
@@ -361,6 +367,7 @@ module Dodopayments
             name: String,
             og_currency: Dodopayments::Models::currency,
             og_price: Integer,
+            pricing_model: Dodopayments::Models::addon_pricing_model,
             quantity: Integer,
             single_quantity_price: Integer,
             tax_category: Dodopayments::Models::tax_category,
@@ -368,6 +375,7 @@ module Dodopayments
             tax_rate: Integer,
             ?description: String?,
             ?discount_amount: Integer?,
+            ?price_breakdown: Dodopayments::PriceBreakdown?,
             ?tax: Integer?
           ) -> void
 
@@ -379,6 +387,7 @@ module Dodopayments
             name: String,
             og_currency: Dodopayments::Models::currency,
             og_price: Integer,
+            pricing_model: Dodopayments::Models::addon_pricing_model,
             quantity: Integer,
             single_quantity_price: Integer,
             tax_category: Dodopayments::Models::tax_category,
@@ -386,6 +395,7 @@ module Dodopayments
             tax_rate: Integer,
             description: String?,
             discount_amount: Integer?,
+            price_breakdown: Dodopayments::PriceBreakdown?,
             tax: Integer?
           }
         end
