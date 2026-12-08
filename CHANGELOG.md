@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.40.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.39.0...v2.40.0) (2026-12-08)
+
+
+### Features
+
+* **client:** send an X-Idempotency-Key with each call that is not a GET ([93eb958](https://github.com/dodopayments/dodopayments-ruby/commit/93eb958c6f47e76e0784d6379c9f2fbd630d0674))
+* **client:** send an X-Idempotency-Key with each call that is not a GET ([0170ac4](https://github.com/dodopayments/dodopayments-ruby/commit/0170ac4e6939aeeaaf2ed30627e94af472556b94))
+
 ## [2.39.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.38.0...v2.39.0) (2026-11-16)
 
 
