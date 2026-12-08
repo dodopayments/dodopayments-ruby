@@ -3,6 +3,8 @@ module Dodopayments
 
   class AbandonedCheckoutRecoveredWebhookEvent = Dodopayments::Models::AbandonedCheckoutRecoveredWebhookEvent
 
+  class AcceptedPolicy = Dodopayments::Models::AcceptedPolicy
+
   class AddMeterToPrice = Dodopayments::Models::AddMeterToPrice
 
   class AddonCartResponseItem = Dodopayments::Models::AddonCartResponseItem
@@ -13,9 +15,15 @@ module Dodopayments
 
   class AddonListParams = Dodopayments::Models::AddonListParams
 
+  class AddonPriceTier = Dodopayments::Models::AddonPriceTier
+
+  module AddonPricingModel = Dodopayments::Models::AddonPricingModel
+
   class AddonResponse = Dodopayments::Models::AddonResponse
 
   class AddonRetrieveParams = Dodopayments::Models::AddonRetrieveParams
+
+  module Addons = Dodopayments::Models::Addons
 
   class AddonUnarchiveParams = Dodopayments::Models::AddonUnarchiveParams
 
@@ -32,6 +40,12 @@ module Dodopayments
   class AttachExistingCustomer = Dodopayments::Models::AttachExistingCustomer
 
   class AttachProductEntitlement = Dodopayments::Models::AttachProductEntitlement
+
+  class AuditEntry = Dodopayments::Models::AuditEntry
+
+  class AuditLogListParams = Dodopayments::Models::AuditLogListParams
+
+  class AuditLogRetrieveParams = Dodopayments::Models::AuditLogRetrieveParams
 
   class BalanceLedgerEntry = Dodopayments::Models::BalanceLedgerEntry
 
@@ -51,6 +65,8 @@ module Dodopayments
 
   class BrandRetrieveParams = Dodopayments::Models::BrandRetrieveParams
 
+  module Brands = Dodopayments::Models::Brands
+
   class BrandUpdateImagesParams = Dodopayments::Models::BrandUpdateImagesParams
 
   class BrandUpdateParams = Dodopayments::Models::BrandUpdateParams
@@ -62,6 +78,8 @@ module Dodopayments
   module CbbProrationBehavior = Dodopayments::Models::CbbProrationBehavior
 
   module ChargeType = Dodopayments::Models::ChargeType
+
+  class CheckoutAddon = Dodopayments::Models::CheckoutAddon
 
   class CheckoutSessionBillingAddress = Dodopayments::Models::CheckoutSessionBillingAddress
 
@@ -349,6 +367,10 @@ module Dodopayments
 
   class LicenseValidateParams = Dodopayments::Models::LicenseValidateParams
 
+  module Locale = Dodopayments::Models::Locale
+
+  class LocaleInfo = Dodopayments::Models::LocaleInfo
+
   class ManualRetry = Dodopayments::Models::ManualRetry
 
   class ManualRetryState = Dodopayments::Models::ManualRetryState
@@ -375,9 +397,13 @@ module Dodopayments
 
   class MeterRetrieveParams = Dodopayments::Models::MeterRetrieveParams
 
+  module Meters = Dodopayments::Models::Meters
+
   class MeterUnarchiveParams = Dodopayments::Models::MeterUnarchiveParams
 
   class MeterUpdateParams = Dodopayments::Models::MeterUpdateParams
+
+  class MiscListLocalesParams = Dodopayments::Models::MiscListLocalesParams
 
   class MiscListSupportedCountriesParams = Dodopayments::Models::MiscListSupportedCountriesParams
 
@@ -443,6 +469,8 @@ module Dodopayments
 
   module Price = Dodopayments::Models::Price
 
+  class PriceBreakdown = Dodopayments::Models::PriceBreakdown
+
   class Product = Dodopayments::Models::Product
 
   class ProductArchiveParams = Dodopayments::Models::ProductArchiveParams
@@ -503,6 +531,8 @@ module Dodopayments
 
   class ScheduledPlanChange = Dodopayments::Models::ScheduledPlanChange
 
+  class SecurityHistoryListParams = Dodopayments::Models::SecurityHistoryListParams
+
   class Subscription = Dodopayments::Models::Subscription
 
   class SubscriptionActiveWebhookEvent = Dodopayments::Models::SubscriptionActiveWebhookEvent
@@ -532,6 +562,8 @@ module Dodopayments
   class SubscriptionPastDueWebhookEvent = Dodopayments::Models::SubscriptionPastDueWebhookEvent
 
   class SubscriptionPausedWebhookEvent = Dodopayments::Models::SubscriptionPausedWebhookEvent
+
+  class SubscriptionPaymentMethodInactiveWebhookEvent = Dodopayments::Models::SubscriptionPaymentMethodInactiveWebhookEvent
 
   class SubscriptionPlanChangedWebhookEvent = Dodopayments::Models::SubscriptionPlanChangedWebhookEvent
 
@@ -574,6 +606,10 @@ module Dodopayments
   module ThreeDSStatus = Dodopayments::Models::ThreeDSStatus
 
   module TimeInterval = Dodopayments::Models::TimeInterval
+
+  class Translation = Dodopayments::Models::Translation
+
+  class TranslationsListResponse = Dodopayments::Models::TranslationsListResponse
 
   module UnsafeUnwrapWebhookEvent = Dodopayments::Models::UnsafeUnwrapWebhookEvent
 

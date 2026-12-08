@@ -140,9 +140,18 @@ module Dodopayments
         #   @return [Integer]
         required :quantity, Integer
 
-        # @!method initialize(product_id:, quantity:)
+        # @!attribute addons
+        #   The add-ons of this product line. Empty when the line has no add-ons.
+        #
+        #   @return [Array<Dodopayments::Models::AddonCartResponseItem>, nil]
+        optional :addons, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonCartResponseItem] }
+
+        # @!method initialize(product_id:, quantity:, addons: nil)
         #   @param product_id [String]
+        #
         #   @param quantity [Integer]
+        #
+        #   @param addons [Array<Dodopayments::Models::AddonCartResponseItem>] The add-ons of this product line. Empty when the line has no add-ons.
       end
     end
   end

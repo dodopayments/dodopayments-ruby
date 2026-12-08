@@ -1,0 +1,173 @@
+module Dodopayments
+  module Models
+    type security_history_list_params =
+      {
+        action: ::Array[String],
+        actor_type: ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type],
+        actor_user_id: ::Array[String],
+        category: ::Array[String],
+        created_at_gte: Time,
+        created_at_lte: Time,
+        credential_id: ::Array[String],
+        cursor: String,
+        device_id: ::Array[String],
+        ip_address: String,
+        mode: Dodopayments::Models::SecurityHistoryListParams::mode,
+        page_size: Integer,
+        surface: ::Array[Dodopayments::Models::SecurityHistoryListParams::surface]
+      }
+      & Dodopayments::Internal::Type::request_parameters
+
+    class SecurityHistoryListParams < Dodopayments::Internal::Type::BaseModel
+      extend Dodopayments::Internal::Type::RequestParameters::Converter
+      include Dodopayments::Internal::Type::RequestParameters
+
+      attr_reader action: ::Array[String]?
+
+      def action=: (::Array[String]) -> ::Array[String]
+
+      attr_reader actor_type: ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type]?
+
+      def actor_type=: (
+        ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type]
+      ) -> ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type]
+
+      attr_reader actor_user_id: ::Array[String]?
+
+      def actor_user_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader category: ::Array[String]?
+
+      def category=: (::Array[String]) -> ::Array[String]
+
+      attr_reader created_at_gte: Time?
+
+      def created_at_gte=: (Time) -> Time
+
+      attr_reader created_at_lte: Time?
+
+      def created_at_lte=: (Time) -> Time
+
+      attr_reader credential_id: ::Array[String]?
+
+      def credential_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader cursor: String?
+
+      def cursor=: (String) -> String
+
+      attr_reader device_id: ::Array[String]?
+
+      def device_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader ip_address: String?
+
+      def ip_address=: (String) -> String
+
+      attr_reader mode: Dodopayments::Models::SecurityHistoryListParams::mode?
+
+      def mode=: (
+        Dodopayments::Models::SecurityHistoryListParams::mode
+      ) -> Dodopayments::Models::SecurityHistoryListParams::mode
+
+      attr_reader page_size: Integer?
+
+      def page_size=: (Integer) -> Integer
+
+      attr_reader surface: ::Array[Dodopayments::Models::SecurityHistoryListParams::surface]?
+
+      def surface=: (
+        ::Array[Dodopayments::Models::SecurityHistoryListParams::surface]
+      ) -> ::Array[Dodopayments::Models::SecurityHistoryListParams::surface]
+
+      def initialize: (
+        ?action: ::Array[String],
+        ?actor_type: ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type],
+        ?actor_user_id: ::Array[String],
+        ?category: ::Array[String],
+        ?created_at_gte: Time,
+        ?created_at_lte: Time,
+        ?credential_id: ::Array[String],
+        ?cursor: String,
+        ?device_id: ::Array[String],
+        ?ip_address: String,
+        ?mode: Dodopayments::Models::SecurityHistoryListParams::mode,
+        ?page_size: Integer,
+        ?surface: ::Array[Dodopayments::Models::SecurityHistoryListParams::surface],
+        ?request_options: Dodopayments::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        action: ::Array[String],
+        actor_type: ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type],
+        actor_user_id: ::Array[String],
+        category: ::Array[String],
+        created_at_gte: Time,
+        created_at_lte: Time,
+        credential_id: ::Array[String],
+        cursor: String,
+        device_id: ::Array[String],
+        ip_address: String,
+        mode: Dodopayments::Models::SecurityHistoryListParams::mode,
+        page_size: Integer,
+        surface: ::Array[Dodopayments::Models::SecurityHistoryListParams::surface],
+        request_options: Dodopayments::RequestOptions
+      }
+
+      type actor_type =
+        :merchant_user
+        | :api_key
+        | :oauth_client
+        | :customer
+        | :dodo_team
+        | :system
+
+      module ActorType
+        extend Dodopayments::Internal::Type::Enum
+
+        MERCHANT_USER: :merchant_user
+        API_KEY: :api_key
+        OAUTH_CLIENT: :oauth_client
+        CUSTOMER: :customer
+        DODO_TEAM: :dodo_team
+        SYSTEM: :system
+
+        def self?.values: -> ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type]
+      end
+
+      type mode = :live | :test
+
+      module Mode
+        extend Dodopayments::Internal::Type::Enum
+
+        LIVE: :live
+        TEST: :test
+
+        def self?.values: -> ::Array[Dodopayments::Models::SecurityHistoryListParams::mode]
+      end
+
+      type surface =
+        :dashboard
+        | :api
+        | :mcp
+        | :sentra
+        | :customer_portal
+        | :dodo_internal
+        | :system
+
+      module Surface
+        extend Dodopayments::Internal::Type::Enum
+
+        DASHBOARD: :dashboard
+        API: :api
+        MCP: :mcp
+        SENTRA: :sentra
+        CUSTOMER_PORTAL: :customer_portal
+        DODO_INTERNAL: :dodo_internal
+        SYSTEM: :system
+
+        def self?.values: -> ::Array[Dodopayments::Models::SecurityHistoryListParams::surface]
+      end
+    end
+  end
+end

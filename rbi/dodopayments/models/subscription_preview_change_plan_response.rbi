@@ -264,6 +264,10 @@ module Dodopayments
             sig { returns(String) }
             attr_accessor :name
 
+            # The pricing model of the addon line.
+            sig { returns(Dodopayments::AddonPricingModel::TaggedSymbol) }
+            attr_accessor :pricing_model
+
             sig { returns(Float) }
             attr_accessor :proration_factor
 
@@ -290,6 +294,18 @@ module Dodopayments
             sig { returns(T.nilable(String)) }
             attr_accessor :description
 
+            # The tiers that set the line price, in the addon currency. Absent for a flat
+            # addon. `unit_price` of a graduated addon is an average.
+            sig { returns(T.nilable(Dodopayments::PriceBreakdown)) }
+            attr_reader :price_breakdown
+
+            sig do
+              params(
+                price_breakdown: T.nilable(Dodopayments::PriceBreakdown::OrHash)
+              ).void
+            end
+            attr_writer :price_breakdown
+
             sig { returns(T.nilable(Integer)) }
             attr_accessor :tax
 
@@ -298,6 +314,7 @@ module Dodopayments
                 id: String,
                 currency: Dodopayments::Currency::OrSymbol,
                 name: String,
+                pricing_model: Dodopayments::AddonPricingModel::OrSymbol,
                 proration_factor: Float,
                 quantity: Integer,
                 tax_category: Dodopayments::TaxCategory::OrSymbol,
@@ -305,6 +322,8 @@ module Dodopayments
                 tax_rate: Float,
                 unit_price: Integer,
                 description: T.nilable(String),
+                price_breakdown:
+                  T.nilable(Dodopayments::PriceBreakdown::OrHash),
                 tax: T.nilable(Integer),
                 type: Symbol
               ).returns(T.attached_class)
@@ -313,6 +332,8 @@ module Dodopayments
               id:,
               currency:,
               name:,
+              # The pricing model of the addon line.
+              pricing_model:,
               proration_factor:,
               quantity:,
               # Represents the different categories of taxation applicable to various products
@@ -322,6 +343,9 @@ module Dodopayments
               tax_rate:,
               unit_price:,
               description: nil,
+              # The tiers that set the line price, in the addon currency. Absent for a flat
+              # addon. `unit_price` of a graduated addon is an average.
+              price_breakdown: nil,
               tax: nil,
               type: :addon
             )
@@ -333,6 +357,7 @@ module Dodopayments
                   id: String,
                   currency: Dodopayments::Currency::TaggedSymbol,
                   name: String,
+                  pricing_model: Dodopayments::AddonPricingModel::TaggedSymbol,
                   proration_factor: Float,
                   quantity: Integer,
                   tax_category: Dodopayments::TaxCategory::TaggedSymbol,
@@ -341,6 +366,7 @@ module Dodopayments
                   type: Symbol,
                   unit_price: Integer,
                   description: T.nilable(String),
+                  price_breakdown: T.nilable(Dodopayments::PriceBreakdown),
                   tax: T.nilable(Integer)
                 }
               )

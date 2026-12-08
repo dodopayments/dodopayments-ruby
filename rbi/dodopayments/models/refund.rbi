@@ -33,6 +33,11 @@ module Dodopayments
       sig { returns(T::Boolean) }
       attr_accessor :is_partial
 
+      # True when Dodo Payments made this refund automatically because of an Ethoca
+      # alert on the payment. An Ethoca alert refund is always a full refund.
+      sig { returns(T::Boolean) }
+      attr_accessor :is_refunded_by_ethoca
+
       # Additional metadata stored with the refund.
       sig { returns(T::Hash[Symbol, Dodopayments::MetadataItem::Variants]) }
       attr_accessor :metadata
@@ -88,6 +93,7 @@ module Dodopayments
           created_at: Time,
           customer: Dodopayments::CustomerLimitedDetails::OrHash,
           is_partial: T::Boolean,
+          is_refunded_by_ethoca: T::Boolean,
           metadata: T::Hash[Symbol, Dodopayments::MetadataItem::Variants],
           payment_id: String,
           refund_id: String,
@@ -112,6 +118,9 @@ module Dodopayments
         customer:,
         # If true the refund is a partial refund
         is_partial:,
+        # True when Dodo Payments made this refund automatically because of an Ethoca
+        # alert on the payment. An Ethoca alert refund is always a full refund.
+        is_refunded_by_ethoca:,
         # Additional metadata stored with the refund.
         metadata:,
         # The unique identifier of the payment associated with the refund.
@@ -147,6 +156,7 @@ module Dodopayments
             created_at: Time,
             customer: Dodopayments::CustomerLimitedDetails,
             is_partial: T::Boolean,
+            is_refunded_by_ethoca: T::Boolean,
             metadata: T::Hash[Symbol, Dodopayments::MetadataItem::Variants],
             payment_id: String,
             refund_id: String,

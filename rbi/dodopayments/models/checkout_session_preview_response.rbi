@@ -42,8 +42,9 @@ module Dodopayments
       sig { returns(T::Boolean) }
       attr_accessor :is_byop
 
-      # False when the customer can confirm this session with no card. True for every
-      # other cart, including a one-time cart.
+      # False when the customer can confirm this session with no card: a one-time cart
+      # whose total due today is 0, or a subscription cart that passes the card-optional
+      # gate. True for every other cart.
       sig { returns(T::Boolean) }
       attr_accessor :payment_method_required
 
@@ -178,8 +179,9 @@ module Dodopayments
         # country; in that case the quoted amounts exclude Dodo-computed tax because the
         # merchant is MoR and owns tax.
         is_byop:,
-        # False when the customer can confirm this session with no card. True for every
-        # other cart, including a one-time cart.
+        # False when the customer can confirm this session with no card: a one-time cart
+        # whose total due today is 0, or a subscription cart that passes the card-optional
+        # gate. True for every other cart.
         payment_method_required:,
         # The total product cart
         product_cart:,
@@ -693,6 +695,10 @@ module Dodopayments
           sig { returns(Integer) }
           attr_accessor :og_price
 
+          # The pricing model of the addon.
+          sig { returns(Dodopayments::AddonPricingModel::TaggedSymbol) }
+          attr_accessor :pricing_model
+
           sig { returns(Integer) }
           attr_accessor :quantity
 
@@ -722,6 +728,18 @@ module Dodopayments
           sig { returns(T.nilable(Integer)) }
           attr_accessor :discount_amount
 
+          # The tiers that set the line price, in the addon currency. Absent for a flat
+          # addon.
+          sig { returns(T.nilable(Dodopayments::PriceBreakdown)) }
+          attr_reader :price_breakdown
+
+          sig do
+            params(
+              price_breakdown: T.nilable(Dodopayments::PriceBreakdown::OrHash)
+            ).void
+          end
+          attr_writer :price_breakdown
+
           sig { returns(T.nilable(Integer)) }
           attr_accessor :tax
 
@@ -734,6 +752,7 @@ module Dodopayments
               name: String,
               og_currency: Dodopayments::Currency::OrSymbol,
               og_price: Integer,
+              pricing_model: Dodopayments::AddonPricingModel::OrSymbol,
               quantity: Integer,
               single_quantity_price: Integer,
               tax_category: Dodopayments::TaxCategory::OrSymbol,
@@ -741,6 +760,7 @@ module Dodopayments
               tax_rate: Integer,
               description: T.nilable(String),
               discount_amount: T.nilable(Integer),
+              price_breakdown: T.nilable(Dodopayments::PriceBreakdown::OrHash),
               tax: T.nilable(Integer)
             ).returns(T.attached_class)
           end
@@ -754,6 +774,8 @@ module Dodopayments
             name:,
             og_currency:,
             og_price:,
+            # The pricing model of the addon.
+            pricing_model:,
             quantity:,
             # Per-unit price in `currency`, converted and adaptive-priced but pre-tax and
             # pre-discount (both depend on quantity and the rest of the cart). Set even when
@@ -769,6 +791,9 @@ module Dodopayments
             # Percentage rate (basis points) of the applicable percentage code; null for flat
             # codes (their deduction is `og_price - discounted_price`).
             discount_amount: nil,
+            # The tiers that set the line price, in the addon currency. Absent for a flat
+            # addon.
+            price_breakdown: nil,
             tax: nil
           )
           end
@@ -783,6 +808,7 @@ module Dodopayments
                 name: String,
                 og_currency: Dodopayments::Currency::TaggedSymbol,
                 og_price: Integer,
+                pricing_model: Dodopayments::AddonPricingModel::TaggedSymbol,
                 quantity: Integer,
                 single_quantity_price: Integer,
                 tax_category: Dodopayments::TaxCategory::TaggedSymbol,
@@ -790,6 +816,7 @@ module Dodopayments
                 tax_rate: Integer,
                 description: T.nilable(String),
                 discount_amount: T.nilable(Integer),
+                price_breakdown: T.nilable(Dodopayments::PriceBreakdown),
                 tax: T.nilable(Integer)
               }
             )

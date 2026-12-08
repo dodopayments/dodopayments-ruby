@@ -2,6 +2,7 @@ module Dodopayments
   module Models
     type get_dispute =
       {
+        accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         amount: String,
         brand_id: String,
         business_id: String,
@@ -13,12 +14,16 @@ module Dodopayments
         dispute_status: Dodopayments::Models::dispute_status,
         payment_id: String,
         payment_provider: Dodopayments::Models::GetDispute::payment_provider,
+        respond_by: Time,
         is_resolved_by_rdr: bool?,
         reason: String?,
-        remarks: String?
+        remarks: String?,
+        terms_accepted_at: Time?
       }
 
     class GetDispute < Dodopayments::Internal::Type::BaseModel
+      attr_accessor accepted_policies: ::Array[Dodopayments::AcceptedPolicy]
+
       attr_accessor amount: String
 
       attr_accessor brand_id: String
@@ -41,13 +46,18 @@ module Dodopayments
 
       attr_accessor payment_provider: Dodopayments::Models::GetDispute::payment_provider
 
+      attr_accessor respond_by: Time
+
       attr_accessor is_resolved_by_rdr: bool?
 
       attr_accessor reason: String?
 
       attr_accessor remarks: String?
 
+      attr_accessor terms_accepted_at: Time?
+
       def initialize: (
+        accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         amount: String,
         brand_id: String,
         business_id: String,
@@ -59,12 +69,15 @@ module Dodopayments
         dispute_status: Dodopayments::Models::dispute_status,
         payment_id: String,
         payment_provider: Dodopayments::Models::GetDispute::payment_provider,
+        respond_by: Time,
         ?is_resolved_by_rdr: bool?,
         ?reason: String?,
-        ?remarks: String?
+        ?remarks: String?,
+        ?terms_accepted_at: Time?
       ) -> void
 
       def to_hash: -> {
+        accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         amount: String,
         brand_id: String,
         business_id: String,
@@ -76,9 +89,11 @@ module Dodopayments
         dispute_status: Dodopayments::Models::dispute_status,
         payment_id: String,
         payment_provider: Dodopayments::Models::GetDispute::payment_provider,
+        respond_by: Time,
         is_resolved_by_rdr: bool?,
         reason: String?,
-        remarks: String?
+        remarks: String?,
+        terms_accepted_at: Time?
       }
 
       type payment_provider = :stripe | :adyen | :dodo

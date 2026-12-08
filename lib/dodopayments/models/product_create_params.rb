@@ -128,7 +128,14 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::Products::PricingMode, nil]
       optional :pricing_mode, enum: -> { Dodopayments::Products::PricingMode }, nil?: true
 
-      # @!method initialize(name:, price:, tax_category:, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, pricing_mode: nil, request_options: {})
+      # @!attribute receipt_note
+      #   The note that the receipt email and the receipt PDF of a purchase show for this
+      #   product, 1 to 1000 characters, not only white space.
+      #
+      #   @return [String, nil]
+      optional :receipt_note, String, nil?: true
+
+      # @!method initialize(name:, price:, tax_category:, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, pricing_mode: nil, receipt_note: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::ProductCreateParams} for more details.
       #
@@ -161,6 +168,8 @@ module Dodopayments
       #   @param metadata [Hash{Symbol=>String, Float, Boolean}] Additional metadata for the product
       #
       #   @param pricing_mode [Symbol, Dodopayments::Models::Products::PricingMode, nil] Pricing mode for localized pricing. When set, rules from
+      #
+      #   @param receipt_note [String, nil] The note that the receipt email and the receipt PDF of a purchase show for this
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
 

@@ -73,6 +73,10 @@ module Dodopayments
 
     attr_reader app_installation: Dodopayments::Resources::AppInstallation
 
+    attr_reader audit_logs: Dodopayments::Resources::AuditLogs
+
+    attr_reader security_history: Dodopayments::Resources::SecurityHistory
+
     private def auth_headers: -> ::Hash[String, String]
 
     def initialize: (
