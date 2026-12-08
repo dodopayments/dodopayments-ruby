@@ -49,7 +49,7 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :payment_method_id
 
-      # The terms of the invoices after the trial.
+      # The terms of the trial fee invoice and of the invoices after the trial.
       sig do
         returns(
           T.nilable(
@@ -125,7 +125,7 @@ module Dodopayments
         billing_address: nil,
         # A saved card of the customer. Automatic charge needs it.
         payment_method_id: nil,
-        # The terms of the invoices after the trial.
+        # The terms of the trial fee invoice and of the invoices after the trial.
         payment_terms: nil,
         quantity: nil,
         # `true` keeps each renewal draft for review before it finalises.
@@ -230,7 +230,7 @@ module Dodopayments
         end
       end
 
-      # The terms of the invoices after the trial.
+      # The terms of the trial fee invoice and of the invoices after the trial.
       module PaymentTerms
         extend Dodopayments::Internal::Type::Union
 

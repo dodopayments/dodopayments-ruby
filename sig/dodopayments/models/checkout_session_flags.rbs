@@ -21,6 +21,7 @@ module Dodopayments
         require_cardholder_name: bool,
         require_phone_number: bool,
         require_tax_id: bool,
+        require_terms_acceptance: bool,
         single_page: bool
       }
 
@@ -101,6 +102,10 @@ module Dodopayments
 
       def require_tax_id=: (bool) -> bool
 
+      attr_reader require_terms_acceptance: bool?
+
+      def require_terms_acceptance=: (bool) -> bool
+
       attr_reader single_page: bool?
 
       def single_page=: (bool) -> bool
@@ -125,6 +130,7 @@ module Dodopayments
         ?require_cardholder_name: bool,
         ?require_phone_number: bool,
         ?require_tax_id: bool,
+        ?require_terms_acceptance: bool,
         ?single_page: bool
       ) -> void
 
@@ -148,6 +154,7 @@ module Dodopayments
         require_cardholder_name: bool,
         require_phone_number: bool,
         require_tax_id: bool,
+        require_terms_acceptance: bool,
         single_page: bool
       }
     end

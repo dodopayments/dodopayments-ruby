@@ -23,7 +23,8 @@ module Dodopayments
         license_key_duration: Dodopayments::LicenseKeyDuration?,
         name: String?,
         pricing_mode: Dodopayments::Models::Products::pricing_mode?,
-        product_collection_id: String?
+        product_collection_id: String?,
+        receipt_note: String?
       }
 
     class Product < Dodopayments::Internal::Type::BaseModel
@@ -71,6 +72,8 @@ module Dodopayments
 
       attr_accessor product_collection_id: String?
 
+      attr_accessor receipt_note: String?
+
       def initialize: (
         brand_id: String,
         business_id: String,
@@ -93,7 +96,8 @@ module Dodopayments
         ?license_key_duration: Dodopayments::LicenseKeyDuration?,
         ?name: String?,
         ?pricing_mode: Dodopayments::Models::Products::pricing_mode?,
-        ?product_collection_id: String?
+        ?product_collection_id: String?,
+        ?receipt_note: String?
       ) -> void
 
       def to_hash: -> {
@@ -118,7 +122,8 @@ module Dodopayments
         license_key_duration: Dodopayments::LicenseKeyDuration?,
         name: String?,
         pricing_mode: Dodopayments::Models::Products::pricing_mode?,
-        product_collection_id: String?
+        product_collection_id: String?,
+        receipt_note: String?
       }
     end
   end

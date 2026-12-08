@@ -154,6 +154,12 @@ module Dodopayments
             #   @return [String]
             required :name, String
 
+            # @!attribute pricing_model
+            #   The pricing model of the addon line.
+            #
+            #   @return [Symbol, Dodopayments::Models::AddonPricingModel]
+            required :pricing_model, enum: -> { Dodopayments::AddonPricingModel }
+
             # @!attribute proration_factor
             #
             #   @return [Float]
@@ -196,12 +202,19 @@ module Dodopayments
             #   @return [String, nil]
             optional :description, String, nil?: true
 
+            # @!attribute price_breakdown
+            #   The tiers that set the line price, in the addon currency. Absent for a flat
+            #   addon. `unit_price` of a graduated addon is an average.
+            #
+            #   @return [Dodopayments::Models::PriceBreakdown, nil]
+            optional :price_breakdown, -> { Dodopayments::PriceBreakdown }, nil?: true
+
             # @!attribute tax
             #
             #   @return [Integer, nil]
             optional :tax, Integer, nil?: true
 
-            # @!method initialize(id:, currency:, name:, proration_factor:, quantity:, tax_category:, tax_inclusive:, tax_rate:, unit_price:, description: nil, tax: nil, type: :addon)
+            # @!method initialize(id:, currency:, name:, pricing_model:, proration_factor:, quantity:, tax_category:, tax_inclusive:, tax_rate:, unit_price:, description: nil, price_breakdown: nil, tax: nil, type: :addon)
             #   Some parameter documentations has been truncated, see
             #   {Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge::LineItem::Addon}
             #   for more details.
@@ -211,6 +224,8 @@ module Dodopayments
             #   @param currency [Symbol, Dodopayments::Models::Currency]
             #
             #   @param name [String]
+            #
+            #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel] The pricing model of the addon line.
             #
             #   @param proration_factor [Float]
             #
@@ -225,6 +240,8 @@ module Dodopayments
             #   @param unit_price [Integer]
             #
             #   @param description [String, nil]
+            #
+            #   @param price_breakdown [Dodopayments::Models::PriceBreakdown, nil] The tiers that set the line price, in the addon currency. Absent for a flat addo
             #
             #   @param tax [Integer, nil]
             #

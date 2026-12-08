@@ -1,6 +1,8 @@
 module Dodopayments
   module Resources
     class Brands
+      attr_reader policies: Dodopayments::Resources::Brands::Policies
+
       def create: (
         ?description: String?,
         ?name: String?,

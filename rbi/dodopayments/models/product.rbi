@@ -115,6 +115,11 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :product_collection_id
 
+      # The note that the receipt email and the receipt PDF of a purchase show for this
+      # product. `null` shows that the product has no note.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :receipt_note
+
       sig do
         params(
           brand_id: String,
@@ -148,7 +153,8 @@ module Dodopayments
           name: T.nilable(String),
           pricing_mode:
             T.nilable(Dodopayments::Products::PricingMode::OrSymbol),
-          product_collection_id: T.nilable(String)
+          product_collection_id: T.nilable(String),
+          receipt_note: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -196,7 +202,10 @@ module Dodopayments
         # apply).
         pricing_mode: nil,
         # The product collection ID this product belongs to, if any
-        product_collection_id: nil
+        product_collection_id: nil,
+        # The note that the receipt email and the receipt PDF of a purchase show for this
+        # product. `null` shows that the product has no note.
+        receipt_note: nil
       )
       end
 
@@ -227,7 +236,8 @@ module Dodopayments
             name: T.nilable(String),
             pricing_mode:
               T.nilable(Dodopayments::Products::PricingMode::TaggedSymbol),
-            product_collection_id: T.nilable(String)
+            product_collection_id: T.nilable(String),
+            receipt_note: T.nilable(String)
           }
         )
       end

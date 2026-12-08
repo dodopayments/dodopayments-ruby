@@ -1,0 +1,22 @@
+module Dodopayments
+  module Models
+    class ProductTranslationsListResponse = Products::ProductTranslationsListResponse
+
+    module Products
+      type product_translations_list_response =
+        { items: ::Array[Dodopayments::Products::ProductTranslation] }
+
+      class ProductTranslationsListResponse < Dodopayments::Internal::Type::BaseModel
+        attr_accessor items: ::Array[Dodopayments::Products::ProductTranslation]
+
+        def initialize: (
+          items: ::Array[Dodopayments::Products::ProductTranslation]
+        ) -> void
+
+        def to_hash: -> {
+          items: ::Array[Dodopayments::Products::ProductTranslation]
+        }
+      end
+    end
+  end
+end

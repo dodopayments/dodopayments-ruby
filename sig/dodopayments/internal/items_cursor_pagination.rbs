@@ -1,0 +1,13 @@
+module Dodopayments
+  module Internal
+    class ItemsCursorPagination[Elem]
+      include Dodopayments::Internal::Type::BasePage[Elem]
+
+      attr_accessor items: ::Array[Elem]?
+
+      attr_accessor next_cursor: String
+
+      def inspect: -> String
+    end
+  end
+end

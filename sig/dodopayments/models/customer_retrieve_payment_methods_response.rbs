@@ -20,6 +20,7 @@ module Dodopayments
         {
           payment_method: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::payment_method,
           payment_method_id: String,
+          vault_stored: bool,
           card: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card?,
           last_used_at: Time?,
           payment_method_type: Dodopayments::Models::payment_method_types?,
@@ -30,6 +31,8 @@ module Dodopayments
         attr_accessor payment_method: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::payment_method
 
         attr_accessor payment_method_id: String
+
+        attr_accessor vault_stored: bool
 
         attr_accessor card: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card?
 
@@ -42,6 +45,7 @@ module Dodopayments
         def initialize: (
           payment_method: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::payment_method,
           payment_method_id: String,
+          vault_stored: bool,
           ?card: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card?,
           ?last_used_at: Time?,
           ?payment_method_type: Dodopayments::Models::payment_method_types?,
@@ -51,6 +55,7 @@ module Dodopayments
         def to_hash: -> {
           payment_method: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::payment_method,
           payment_method_id: String,
+          vault_stored: bool,
           card: Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card?,
           last_used_at: Time?,
           payment_method_type: Dodopayments::Models::payment_method_types?,

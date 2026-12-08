@@ -204,6 +204,13 @@ module Dodopayments
             #   @return [String]
             required :filename, String
 
+            # @!attribute source
+            #   The type of the file. Use it to select the route that reads the file.
+            #
+            #   @return [Symbol, Dodopayments::Models::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source]
+            required :source,
+                     enum: -> { Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source }
+
             # @!attribute content_type
             #   Optional content-type declared at upload.
             #
@@ -216,7 +223,7 @@ module Dodopayments
             #   @return [Integer, nil]
             optional :file_size, Integer, nil?: true
 
-            # @!method initialize(download_url:, expires_in:, file_id:, filename:, content_type: nil, file_size: nil)
+            # @!method initialize(download_url:, expires_in:, file_id:, filename:, source:, content_type: nil, file_size: nil)
             #   One file in a resolved digital-files payload.
             #
             #   @param download_url [String] Short-lived presigned URL for downloading the file.
@@ -227,9 +234,24 @@ module Dodopayments
             #
             #   @param filename [String] Original filename of the attached file.
             #
+            #   @param source [Symbol, Dodopayments::Models::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source] The type of the file. Use it to select the route that reads the file.
+            #
             #   @param content_type [String, nil] Optional content-type declared at upload.
             #
             #   @param file_size [Integer, nil] Optional size of the file in bytes.
+
+            # The type of the file. Use it to select the route that reads the file.
+            #
+            # @see Dodopayments::Models::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File#source
+            module Source
+              extend Dodopayments::Internal::Type::Enum
+
+              LEGACY = :legacy
+              DIGITAL = :digital
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
           end
         end
       end
