@@ -70,7 +70,8 @@ module Dodopayments
       # - **Event name filtering**: Filter by event type/name
       # - **Meter-based filtering**: Use a meter ID to apply the meter's event name and
       #   filter criteria automatically
-      # - **Time range filtering**: Filter events within a specific date range
+      # - **Time range filtering**: Filter events within a specific date range. With no
+      #   `start`, the endpoint returns the events of the 30 days before `end`
       # - **Pagination**: Navigate through large result sets
       #
       # ## Meter Integration:
@@ -94,7 +95,7 @@ module Dodopayments
       #
       # @param customer_id [String] Filter events by customer ID
       #
-      # @param end_ [Time] Filter events created before this timestamp
+      # @param end_ [Time] Filter events created before this timestamp (default: 5 minutes after now, the l
       #
       # @param event_name [String] Filter events by event name. If both event_name and meter_id are provided, they
       #
@@ -104,7 +105,7 @@ module Dodopayments
       #
       # @param page_size [Integer] Number of events to return per page (default: 10)
       #
-      # @param start [Time] Filter events created after this timestamp
+      # @param start [Time] Filter events created after this timestamp (default: 30 days before `end`, or be
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

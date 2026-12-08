@@ -1,17 +1,24 @@
 module Dodopayments
   module Resources
     class Addons
+      attr_reader translations: Dodopayments::Resources::Addons::Translations
+
       def create: (
         currency: Dodopayments::Models::currency,
         name: String,
-        price: Integer,
         tax_category: Dodopayments::Models::tax_category,
         ?description: String?,
+        ?max_quantity: Integer?,
+        ?min_quantity: Integer,
+        ?price: Integer?,
+        ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        ?pricing_model: Dodopayments::Models::addon_pricing_model,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::AddonResponse
 
       def retrieve: (
         String id,
+        ?locale: String,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::AddonResponse
 
@@ -20,14 +27,19 @@ module Dodopayments
         ?currency: Dodopayments::Models::currency?,
         ?description: String?,
         ?image_id: String?,
+        ?max_quantity: Integer?,
+        ?min_quantity: Integer?,
         ?name: String?,
         ?price: Integer?,
+        ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        ?pricing_model: Dodopayments::Models::addon_pricing_model?,
         ?tax_category: Dodopayments::Models::tax_category?,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::AddonResponse
 
       def list: (
         ?archived: bool,
+        ?locale: String,
         ?page_number: Integer,
         ?page_size: Integer,
         ?request_options: Dodopayments::request_opts

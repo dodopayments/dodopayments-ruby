@@ -110,6 +110,12 @@ module Dodopayments
     sig { returns(Dodopayments::Resources::AppInstallation) }
     attr_reader :app_installation
 
+    sig { returns(Dodopayments::Resources::AuditLogs) }
+    attr_reader :audit_logs
+
+    sig { returns(Dodopayments::Resources::SecurityHistory) }
+    attr_reader :security_history
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers

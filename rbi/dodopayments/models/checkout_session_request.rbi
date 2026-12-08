@@ -141,8 +141,8 @@ module Dodopayments
       # If true, only zipcode is required when confirm is true; other address fields
       # remain optional
       #
-      # Default is true when `feature_flags.single_page` is true. Otherwise, default is
-      # false.
+      # Default is true when the session uses the single-page flow. Otherwise, default
+      # is false.
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :minimal_address
 
@@ -286,8 +286,8 @@ module Dodopayments
         # If true, only zipcode is required when confirm is true; other address fields
         # remain optional
         #
-        # Default is true when `feature_flags.single_page` is true. Otherwise, default is
-        # false.
+        # Default is true when the session uses the single-page flow. Otherwise, default
+        # is false.
         minimal_address: nil,
         # Optional payment method ID to use for this checkout session. Only allowed when
         # `confirm` is true. If provided, existing customer id must also be provided.

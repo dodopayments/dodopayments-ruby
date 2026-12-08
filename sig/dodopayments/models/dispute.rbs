@@ -10,6 +10,7 @@ module Dodopayments
         dispute_stage: Dodopayments::Models::dispute_stage,
         dispute_status: Dodopayments::Models::dispute_status,
         payment_id: String,
+        respond_by: Time,
         is_resolved_by_rdr: bool?,
         remarks: String?
       }
@@ -31,6 +32,8 @@ module Dodopayments
 
       attr_accessor payment_id: String
 
+      attr_accessor respond_by: Time
+
       attr_accessor is_resolved_by_rdr: bool?
 
       attr_accessor remarks: String?
@@ -44,6 +47,7 @@ module Dodopayments
         dispute_stage: Dodopayments::Models::dispute_stage,
         dispute_status: Dodopayments::Models::dispute_status,
         payment_id: String,
+        respond_by: Time,
         ?is_resolved_by_rdr: bool?,
         ?remarks: String?
       ) -> void
@@ -57,6 +61,7 @@ module Dodopayments
         dispute_stage: Dodopayments::Models::dispute_stage,
         dispute_status: Dodopayments::Models::dispute_status,
         payment_id: String,
+        respond_by: Time,
         is_resolved_by_rdr: bool?,
         remarks: String?
       }
