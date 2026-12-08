@@ -17,7 +17,7 @@ module Dodopayments
 
       # The add-ons of this product line. A subscription line bills them on each
       # renewal. A one-time line charges them one time.
-      sig { returns(T.nilable(T::Array[Dodopayments::ProductItemReq::Addon])) }
+      sig { returns(T.nilable(T::Array[Dodopayments::CheckoutAddon])) }
       attr_accessor :addons
 
       # Amount the customer pays if pay_what_you_want is enabled. If disabled then
@@ -45,8 +45,7 @@ module Dodopayments
         params(
           product_id: String,
           quantity: Integer,
-          addons:
-            T.nilable(T::Array[Dodopayments::ProductItemReq::Addon::OrHash]),
+          addons: T.nilable(T::Array[Dodopayments::CheckoutAddon::OrHash]),
           amount: T.nilable(Integer),
           credit_entitlements:
             T.nilable(
@@ -82,7 +81,7 @@ module Dodopayments
           {
             product_id: String,
             quantity: Integer,
-            addons: T.nilable(T::Array[Dodopayments::ProductItemReq::Addon]),
+            addons: T.nilable(T::Array[Dodopayments::CheckoutAddon]),
             amount: T.nilable(Integer),
             credit_entitlements:
               T.nilable(
@@ -92,68 +91,6 @@ module Dodopayments
         )
       end
       def to_hash
-      end
-
-      class Addon < Dodopayments::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Dodopayments::ProductItemReq::Addon,
-              Dodopayments::Internal::AnyHash
-            )
-          end
-
-        sig { returns(String) }
-        attr_accessor :addon_id
-
-        # Number of units of this addon.
-        sig { returns(Integer) }
-        attr_accessor :quantity
-
-        # The maximum quantity of this add-on for this session, for one unit of the
-        # product. It replaces the add-on maximum. Omit it to keep the add-on maximum.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :max_quantity
-
-        # The minimum quantity of this add-on for this session, for one unit of the
-        # product. It replaces the add-on minimum. Omit it to keep the add-on minimum.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :min_quantity
-
-        # One add-on of a checkout session line.
-        sig do
-          params(
-            addon_id: String,
-            quantity: Integer,
-            max_quantity: T.nilable(Integer),
-            min_quantity: T.nilable(Integer)
-          ).returns(T.attached_class)
-        end
-        def self.new(
-          addon_id:,
-          # Number of units of this addon.
-          quantity:,
-          # The maximum quantity of this add-on for this session, for one unit of the
-          # product. It replaces the add-on maximum. Omit it to keep the add-on maximum.
-          max_quantity: nil,
-          # The minimum quantity of this add-on for this session, for one unit of the
-          # product. It replaces the add-on minimum. Omit it to keep the add-on minimum.
-          min_quantity: nil
-        )
-        end
-
-        sig do
-          override.returns(
-            {
-              addon_id: String,
-              quantity: Integer,
-              max_quantity: T.nilable(Integer),
-              min_quantity: T.nilable(Integer)
-            }
-          )
-        end
-        def to_hash
-        end
       end
 
       class CreditEntitlement < Dodopayments::Internal::Type::BaseModel

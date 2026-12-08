@@ -79,6 +79,8 @@ module Dodopayments
 
   module ChargeType = Dodopayments::Models::ChargeType
 
+  class CheckoutAddon = Dodopayments::Models::CheckoutAddon
+
   class CheckoutSessionBillingAddress = Dodopayments::Models::CheckoutSessionBillingAddress
 
   class CheckoutSessionCreateParams = Dodopayments::Models::CheckoutSessionCreateParams

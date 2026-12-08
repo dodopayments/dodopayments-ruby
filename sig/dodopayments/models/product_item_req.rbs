@@ -4,7 +4,7 @@ module Dodopayments
       {
         product_id: String,
         quantity: Integer,
-        addons: ::Array[Dodopayments::ProductItemReq::Addon]?,
+        addons: ::Array[Dodopayments::CheckoutAddon]?,
         amount: Integer?,
         credit_entitlements: ::Array[Dodopayments::ProductItemReq::CreditEntitlement]?
       }
@@ -14,7 +14,7 @@ module Dodopayments
 
       attr_accessor quantity: Integer
 
-      attr_accessor addons: ::Array[Dodopayments::ProductItemReq::Addon]?
+      attr_accessor addons: ::Array[Dodopayments::CheckoutAddon]?
 
       attr_accessor amount: Integer?
 
@@ -23,7 +23,7 @@ module Dodopayments
       def initialize: (
         product_id: String,
         quantity: Integer,
-        ?addons: ::Array[Dodopayments::ProductItemReq::Addon]?,
+        ?addons: ::Array[Dodopayments::CheckoutAddon]?,
         ?amount: Integer?,
         ?credit_entitlements: ::Array[Dodopayments::ProductItemReq::CreditEntitlement]?
       ) -> void
@@ -31,42 +31,10 @@ module Dodopayments
       def to_hash: -> {
         product_id: String,
         quantity: Integer,
-        addons: ::Array[Dodopayments::ProductItemReq::Addon]?,
+        addons: ::Array[Dodopayments::CheckoutAddon]?,
         amount: Integer?,
         credit_entitlements: ::Array[Dodopayments::ProductItemReq::CreditEntitlement]?
       }
-
-      type addon =
-        {
-          addon_id: String,
-          quantity: Integer,
-          max_quantity: Integer?,
-          min_quantity: Integer?
-        }
-
-      class Addon < Dodopayments::Internal::Type::BaseModel
-        attr_accessor addon_id: String
-
-        attr_accessor quantity: Integer
-
-        attr_accessor max_quantity: Integer?
-
-        attr_accessor min_quantity: Integer?
-
-        def initialize: (
-          addon_id: String,
-          quantity: Integer,
-          ?max_quantity: Integer?,
-          ?min_quantity: Integer?
-        ) -> void
-
-        def to_hash: -> {
-          addon_id: String,
-          quantity: Integer,
-          max_quantity: Integer?,
-          min_quantity: Integer?
-        }
-      end
 
       type credit_entitlement =
         { credit_entitlement_id: String, credits_amount: String }
