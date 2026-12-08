@@ -1,0 +1,15 @@
+module Dodopayments
+  module Models
+    type addon_pricing_model = :flat | :volume | :graduated
+
+    module AddonPricingModel
+      extend Dodopayments::Internal::Type::Enum
+
+      FLAT: :flat
+      VOLUME: :volume
+      GRADUATED: :graduated
+
+      def self?.values: -> ::Array[Dodopayments::Models::addon_pricing_model]
+    end
+  end
+end

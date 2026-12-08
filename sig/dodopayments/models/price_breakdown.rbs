@@ -1,0 +1,67 @@
+module Dodopayments
+  module Models
+    type price_breakdown =
+      {
+        currency: Dodopayments::Models::currency,
+        model: Dodopayments::Models::addon_pricing_model,
+        tiers: ::Array[Dodopayments::PriceBreakdown::Tier]
+      }
+
+    class PriceBreakdown < Dodopayments::Internal::Type::BaseModel
+      attr_accessor currency: Dodopayments::Models::currency
+
+      attr_accessor model: Dodopayments::Models::addon_pricing_model
+
+      attr_accessor tiers: ::Array[Dodopayments::PriceBreakdown::Tier]
+
+      def initialize: (
+        currency: Dodopayments::Models::currency,
+        model: Dodopayments::Models::addon_pricing_model,
+        tiers: ::Array[Dodopayments::PriceBreakdown::Tier]
+      ) -> void
+
+      def to_hash: -> {
+        currency: Dodopayments::Models::currency,
+        model: Dodopayments::Models::addon_pricing_model,
+        tiers: ::Array[Dodopayments::PriceBreakdown::Tier]
+      }
+
+      type tier =
+        {
+          amount: Integer,
+          min: Integer,
+          quantity: Integer,
+          unit_price: Integer,
+          max: Integer?
+        }
+
+      class Tier < Dodopayments::Internal::Type::BaseModel
+        attr_accessor amount: Integer
+
+        attr_accessor min: Integer
+
+        attr_accessor quantity: Integer
+
+        attr_accessor unit_price: Integer
+
+        attr_accessor max: Integer?
+
+        def initialize: (
+          amount: Integer,
+          min: Integer,
+          quantity: Integer,
+          unit_price: Integer,
+          ?max: Integer?
+        ) -> void
+
+        def to_hash: -> {
+          amount: Integer,
+          min: Integer,
+          quantity: Integer,
+          unit_price: Integer,
+          max: Integer?
+        }
+      end
+    end
+  end
+end

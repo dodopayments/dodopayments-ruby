@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type accepted_policy =
+      {
+        brand_id: String,
+        terms_of_service: String,
+        privacy_policy: String?,
+        refund_policy: String?
+      }
+
+    class AcceptedPolicy < Dodopayments::Internal::Type::BaseModel
+      attr_accessor brand_id: String
+
+      attr_accessor terms_of_service: String
+
+      attr_accessor privacy_policy: String?
+
+      attr_accessor refund_policy: String?
+
+      def initialize: (
+        brand_id: String,
+        terms_of_service: String,
+        ?privacy_policy: String?,
+        ?refund_policy: String?
+      ) -> void
+
+      def to_hash: -> {
+        brand_id: String,
+        terms_of_service: String,
+        privacy_policy: String?,
+        refund_policy: String?
+      }
+    end
+  end
+end

@@ -142,6 +142,12 @@ module Dodopayments
       sig { returns(T.nilable(Dodopayments::Products::PricingMode::OrSymbol)) }
       attr_accessor :pricing_mode
 
+      # The note that the receipt email and the receipt PDF of a purchase show for this
+      # product, 1 to 1000 characters, not only white space. Send `null` to remove the
+      # note. Omit the field to keep the note.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :receipt_note
+
       # Tax category of the product.
       sig { returns(T.nilable(Dodopayments::TaxCategory::OrSymbol)) }
       attr_accessor :tax_category
@@ -179,6 +185,7 @@ module Dodopayments
             ),
           pricing_mode:
             T.nilable(Dodopayments::Products::PricingMode::OrSymbol),
+          receipt_note: T.nilable(String),
           tax_category: T.nilable(Dodopayments::TaxCategory::OrSymbol),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
@@ -240,6 +247,10 @@ module Dodopayments
         # archives all active localized rules for this product). Changing to a different
         # non-null mode also archives any rules whose mode doesn't match the new mode.
         pricing_mode: nil,
+        # The note that the receipt email and the receipt PDF of a purchase show for this
+        # product, 1 to 1000 characters, not only white space. Send `null` to remove the
+        # note. Omit the field to keep the note.
+        receipt_note: nil,
         # Tax category of the product.
         tax_category: nil,
         request_options: {}
@@ -279,6 +290,7 @@ module Dodopayments
               ),
             pricing_mode:
               T.nilable(Dodopayments::Products::PricingMode::OrSymbol),
+            receipt_note: T.nilable(String),
             tax_category: T.nilable(Dodopayments::TaxCategory::OrSymbol),
             request_options: Dodopayments::RequestOptions
           }

@@ -1,0 +1,31 @@
+module Dodopayments
+  module Resources
+    class AuditLogs
+      def retrieve: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::AuditEntry
+
+      def list: (
+        ?action: ::Array[String],
+        ?actor_type: ::Array[Dodopayments::Models::AuditLogListParams::actor_type],
+        ?actor_user_id: ::Array[String],
+        ?category: ::Array[String],
+        ?created_at_gte: Time,
+        ?created_at_lte: Time,
+        ?credential_id: ::Array[String],
+        ?cursor: String,
+        ?customer_email: String,
+        ?http_method: ::Array[String],
+        ?ip_address: String,
+        ?page_size: Integer,
+        ?search: String,
+        ?status: ::Array[Dodopayments::Models::AuditLogListParams::status],
+        ?surface: ::Array[Dodopayments::Models::AuditLogListParams::surface],
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::Internal::ItemsCursorPagination[Dodopayments::AuditEntry]
+
+      def initialize: (client: Dodopayments::Client) -> void
+    end
+  end
+end

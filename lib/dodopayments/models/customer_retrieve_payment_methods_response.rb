@@ -25,7 +25,18 @@ module Dodopayments
         #   @return [String]
         required :payment_method_id, String
 
+        # @!attribute vault_stored
+        #   False for a card that is saved without its card number, only with its mandate
+        #   (RBI card-on-file rules for cards issued in India). Renewals and other
+        #   merchant-initiated charges can use it. A payment that the customer starts
+        #   cannot: the customer must enter the card details again. True for every other
+        #   saved payment method.
+        #
+        #   @return [Boolean]
+        required :vault_stored, Dodopayments::Internal::Type::Boolean
+
         # @!attribute card
+        #   The card behind a payment method, as a succeeded payment recorded it.
         #
         #   @return [Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card, nil]
         optional :card,
@@ -50,7 +61,7 @@ module Dodopayments
         #   @return [Boolean, nil]
         optional :recurring_enabled, Dodopayments::Internal::Type::Boolean, nil?: true
 
-        # @!method initialize(payment_method:, payment_method_id:, card: nil, last_used_at: nil, payment_method_type: nil, recurring_enabled: nil)
+        # @!method initialize(payment_method:, payment_method_id:, vault_stored:, card: nil, last_used_at: nil, payment_method_type: nil, recurring_enabled: nil)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item} for more
         #   details.
@@ -59,7 +70,9 @@ module Dodopayments
         #
         #   @param payment_method_id [String]
         #
-        #   @param card [Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card, nil]
+        #   @param vault_stored [Boolean] False for a card that is saved without its card number, only with its mandate (R
+        #
+        #   @param card [Dodopayments::Models::CustomerRetrievePaymentMethodsResponse::Item::Card, nil] The card behind a payment method, as a succeeded payment recorded it.
         #
         #   @param last_used_at [Time, nil]
         #
@@ -130,6 +143,8 @@ module Dodopayments
           optional :last4_digits, String, nil?: true
 
           # @!method initialize(card_holder_name: nil, card_issuing_country: nil, card_network: nil, card_type: nil, expiry_month: nil, expiry_year: nil, last4_digits: nil)
+          #   The card behind a payment method, as a succeeded payment recorded it.
+          #
           #   @param card_holder_name [String, nil]
           #
           #   @param card_issuing_country [Symbol, Dodopayments::Models::CountryCode, nil] ISO country code alpha2 variant

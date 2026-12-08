@@ -103,7 +103,9 @@ module Dodopayments
         sig { returns(String) }
         attr_accessor :item_id
 
-        # The amount to refund. if None the whole item is refunded
+        # The amount to refund, in the smallest unit of the request `currency`. Without
+        # `currency`, the amount is in the settlement currency. If null, the whole item is
+        # refunded.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :amount
 
@@ -124,7 +126,9 @@ module Dodopayments
         def self.new(
           # The id of the item (i.e. `product_id` or `addon_id`)
           item_id:,
-          # The amount to refund. if None the whole item is refunded
+          # The amount to refund, in the smallest unit of the request `currency`. Without
+          # `currency`, the amount is in the settlement currency. If null, the whole item is
+          # refunded.
           amount: nil,
           # Specify if tax is inclusive of the refund. Default true.
           tax_inclusive: nil

@@ -39,4 +39,12 @@ class Dodopayments::Test::Resources::Payouts::Breakup::DetailsTest < Dodopayment
       response => nil
     end
   end
+
+  def test_download_xlsx
+    response = @dodo_payments.payouts.breakup.details.download_xlsx("pyt_zFTrrn4sk3x3y2vjDBW3T")
+
+    assert_pattern do
+      response => StringIO
+    end
+  end
 end
