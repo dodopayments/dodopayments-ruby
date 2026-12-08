@@ -11,7 +11,7 @@ module Dodopayments
           )
         end
 
-      # The paid $0 invoice of the trial.
+      # The first invoice. It covers the trial.
       sig { returns(String) }
       attr_accessor :invoice_id
 
@@ -30,7 +30,7 @@ module Dodopayments
         ).returns(T.attached_class)
       end
       def self.new(
-        # The paid $0 invoice of the trial.
+        # The first invoice. It covers the trial.
         invoice_id:,
         subscription_id:,
         # The first invoice after the trial bills at this time.

@@ -15,6 +15,11 @@ module Dodopayments
             ?request_options: Dodopayments::request_opts
           ) -> nil
 
+          def download_xlsx: (
+            String payout_id,
+            ?request_options: Dodopayments::request_opts
+          ) -> StringIO
+
           def initialize: (client: Dodopayments::Client) -> void
         end
       end
