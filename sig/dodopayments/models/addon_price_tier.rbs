@@ -1,0 +1,21 @@
+module Dodopayments
+  module Models
+    type addon_price_tier = { min: Integer, unit_price: Integer, max: Integer? }
+
+    class AddonPriceTier < Dodopayments::Internal::Type::BaseModel
+      attr_accessor min: Integer
+
+      attr_accessor unit_price: Integer
+
+      attr_accessor max: Integer?
+
+      def initialize: (
+        min: Integer,
+        unit_price: Integer,
+        ?max: Integer?
+      ) -> void
+
+      def to_hash: -> { min: Integer, unit_price: Integer, max: Integer? }
+    end
+  end
+end

@@ -1,6 +1,8 @@
 module Dodopayments
   module Resources
     class Products
+      attr_reader translations: Dodopayments::Resources::Products::Translations
+
       attr_reader images: Dodopayments::Resources::Products::Images
 
       attr_reader short_links: Dodopayments::Resources::Products::ShortLinks
@@ -23,11 +25,13 @@ module Dodopayments
         ?license_key_enabled: bool?,
         ?metadata: Dodopayments::Models::metadata,
         ?pricing_mode: Dodopayments::Models::Products::pricing_mode?,
+        ?receipt_note: String?,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Product
 
       def retrieve: (
         String id,
+        ?locale: String,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Product
 
@@ -48,6 +52,7 @@ module Dodopayments
         ?name: String?,
         ?price: Dodopayments::Models::price?,
         ?pricing_mode: Dodopayments::Models::Products::pricing_mode?,
+        ?receipt_note: String?,
         ?tax_category: Dodopayments::Models::tax_category?,
         ?request_options: Dodopayments::request_opts
       ) -> nil
@@ -55,6 +60,7 @@ module Dodopayments
       def list: (
         ?archived: bool,
         ?brand_id: String,
+        ?locale: String,
         ?page_number: Integer,
         ?page_size: Integer,
         ?recurring: bool,

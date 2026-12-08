@@ -136,8 +136,8 @@ module Dodopayments
       #   If true, only zipcode is required when confirm is true; other address fields
       #   remain optional
       #
-      #   Default is true when `feature_flags.single_page` is true. Otherwise, default is
-      #   false.
+      #   Default is true when the session uses the single-page flow. Otherwise, default
+      #   is false.
       #
       #   @return [Boolean, nil]
       optional :minimal_address, Dodopayments::Internal::Type::Boolean, nil?: true

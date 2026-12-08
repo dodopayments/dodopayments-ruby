@@ -81,16 +81,35 @@ module Dodopayments
         trial_amount: Integer?
       }
 
-      type one_time_product_cart = { product_id: String, quantity: Integer }
+      type one_time_product_cart =
+        {
+          product_id: String,
+          quantity: Integer,
+          addons: ::Array[Dodopayments::AddonCartResponseItem]
+        }
 
       class OneTimeProductCart < Dodopayments::Internal::Type::BaseModel
         attr_accessor product_id: String
 
         attr_accessor quantity: Integer
 
-        def initialize: (product_id: String, quantity: Integer) -> void
+        attr_reader addons: ::Array[Dodopayments::AddonCartResponseItem]?
 
-        def to_hash: -> { product_id: String, quantity: Integer }
+        def addons=: (
+          ::Array[Dodopayments::AddonCartResponseItem]
+        ) -> ::Array[Dodopayments::AddonCartResponseItem]
+
+        def initialize: (
+          product_id: String,
+          quantity: Integer,
+          ?addons: ::Array[Dodopayments::AddonCartResponseItem]
+        ) -> void
+
+        def to_hash: -> {
+          product_id: String,
+          quantity: Integer,
+          addons: ::Array[Dodopayments::AddonCartResponseItem]
+        }
       end
     end
   end

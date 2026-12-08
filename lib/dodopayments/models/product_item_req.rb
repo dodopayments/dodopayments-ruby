@@ -15,10 +15,13 @@ module Dodopayments
       required :quantity, Integer
 
       # @!attribute addons
-      #   only valid if product is a subscription
+      #   The add-ons of this product line. A subscription line bills them on each
+      #   renewal. A one-time line charges them one time.
       #
-      #   @return [Array<Dodopayments::Models::AttachAddon>, nil]
-      optional :addons, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AttachAddon] }, nil?: true
+      #   @return [Array<Dodopayments::Models::ProductItemReq::Addon>, nil]
+      optional :addons,
+               -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::ProductItemReq::Addon] },
+               nil?: true
 
       # @!attribute amount
       #   Amount the customer pays if pay_what_you_want is enabled. If disabled then
@@ -51,11 +54,52 @@ module Dodopayments
       #
       #   @param quantity [Integer]
       #
-      #   @param addons [Array<Dodopayments::Models::AttachAddon>, nil] only valid if product is a subscription
+      #   @param addons [Array<Dodopayments::Models::ProductItemReq::Addon>, nil] The add-ons of this product line. A subscription line bills them on each renewal
       #
       #   @param amount [Integer, nil] Amount the customer pays if pay_what_you_want is enabled. If disabled then amoun
       #
       #   @param credit_entitlements [Array<Dodopayments::Models::ProductItemReq::CreditEntitlement>, nil] Per-checkout-session overrides for credit entitlements already attached
+
+      class Addon < Dodopayments::Internal::Type::BaseModel
+        # @!attribute addon_id
+        #
+        #   @return [String]
+        required :addon_id, String
+
+        # @!attribute quantity
+        #   Number of units of this addon.
+        #
+        #   @return [Integer]
+        required :quantity, Integer
+
+        # @!attribute max_quantity
+        #   The maximum quantity of this add-on for this session, for one unit of the
+        #   product. It replaces the add-on maximum. Omit it to keep the add-on maximum.
+        #
+        #   @return [Integer, nil]
+        optional :max_quantity, Integer, nil?: true
+
+        # @!attribute min_quantity
+        #   The minimum quantity of this add-on for this session, for one unit of the
+        #   product. It replaces the add-on minimum. Omit it to keep the add-on minimum.
+        #
+        #   @return [Integer, nil]
+        optional :min_quantity, Integer, nil?: true
+
+        # @!method initialize(addon_id:, quantity:, max_quantity: nil, min_quantity: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Dodopayments::Models::ProductItemReq::Addon} for more details.
+        #
+        #   One add-on of a checkout session line.
+        #
+        #   @param addon_id [String]
+        #
+        #   @param quantity [Integer] Number of units of this addon.
+        #
+        #   @param max_quantity [Integer, nil] The maximum quantity of this add-on for this session, for one unit of the produc
+        #
+        #   @param min_quantity [Integer, nil] The minimum quantity of this add-on for this session, for one unit of the produc
+      end
 
       class CreditEntitlement < Dodopayments::Internal::Type::BaseModel
         # @!attribute credit_entitlement_id

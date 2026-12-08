@@ -179,11 +179,28 @@ module Dodopayments
       sig { params(require_tax_id: T::Boolean).void }
       attr_writer :require_tax_id
 
-      # If true, the session uses the single-page checkout flow: the page initializes
+      # If true, the checkout page shows a checkbox for each brand of the purchase with
+      # policy links. Set the links with `PUT /brands/{id}/policies`. The customer must
+      # tick each checkbox before the payment. Dodo records each acceptance with the
+      # payment.
+      #
+      # A minimum of one brand of the checkout must have policy links. You cannot use
+      # this flag with `confirm: true`.
+      #
+      # Default is false
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :require_terms_acceptance
+
+      sig { params(require_terms_acceptance: T::Boolean).void }
+      attr_writer :require_terms_acceptance
+
+      # If true, the session uses the single-page checkout flow. The page initializes
       # the payment at load time and confirms it in place, with no separate payment
       # page.
       #
-      # Default is false
+      # If false, the session uses the two-page flow.
+      #
+      # If you do not set it, Dodo Payments selects the flow for the session.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :single_page
 
@@ -211,6 +228,7 @@ module Dodopayments
           require_cardholder_name: T::Boolean,
           require_phone_number: T::Boolean,
           require_tax_id: T::Boolean,
+          require_terms_acceptance: T::Boolean,
           single_page: T::Boolean
         ).returns(T.attached_class)
       end
@@ -288,11 +306,23 @@ module Dodopayments
         #
         # Default is false
         require_tax_id: nil,
-        # If true, the session uses the single-page checkout flow: the page initializes
+        # If true, the checkout page shows a checkbox for each brand of the purchase with
+        # policy links. Set the links with `PUT /brands/{id}/policies`. The customer must
+        # tick each checkbox before the payment. Dodo records each acceptance with the
+        # payment.
+        #
+        # A minimum of one brand of the checkout must have policy links. You cannot use
+        # this flag with `confirm: true`.
+        #
+        # Default is false
+        require_terms_acceptance: nil,
+        # If true, the session uses the single-page checkout flow. The page initializes
         # the payment at load time and confirms it in place, with no separate payment
         # page.
         #
-        # Default is false
+        # If false, the session uses the two-page flow.
+        #
+        # If you do not set it, Dodo Payments selects the flow for the session.
         single_page: nil
       )
       end
@@ -319,6 +349,7 @@ module Dodopayments
             require_cardholder_name: T::Boolean,
             require_phone_number: T::Boolean,
             require_tax_id: T::Boolean,
+            require_terms_acceptance: T::Boolean,
             single_page: T::Boolean
           }
         )
