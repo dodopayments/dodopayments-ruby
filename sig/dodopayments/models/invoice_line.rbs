@@ -13,6 +13,8 @@ module Dodopayments
         name: String?,
         period_end: Time?,
         period_start: Time?,
+        pricing_caption: String?,
+        pricing_model: Dodopayments::Models::addon_pricing_model?,
         product_id: String?,
         subscription_id: String?,
         tax_rate: Integer?
@@ -41,6 +43,10 @@ module Dodopayments
 
       attr_accessor period_start: Time?
 
+      attr_accessor pricing_caption: String?
+
+      attr_accessor pricing_model: Dodopayments::Models::addon_pricing_model?
+
       attr_accessor product_id: String?
 
       attr_accessor subscription_id: String?
@@ -59,6 +65,8 @@ module Dodopayments
         ?name: String?,
         ?period_end: Time?,
         ?period_start: Time?,
+        ?pricing_caption: String?,
+        ?pricing_model: Dodopayments::Models::addon_pricing_model?,
         ?product_id: String?,
         ?subscription_id: String?,
         ?tax_rate: Integer?
@@ -76,6 +84,8 @@ module Dodopayments
         name: String?,
         period_end: Time?,
         period_start: Time?,
+        pricing_caption: String?,
+        pricing_model: Dodopayments::Models::addon_pricing_model?,
         product_id: String?,
         subscription_id: String?,
         tax_rate: Integer?

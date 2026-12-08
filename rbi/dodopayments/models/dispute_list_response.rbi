@@ -54,6 +54,11 @@ module Dodopayments
       end
       attr_accessor :payment_provider
 
+      # The time by which the merchant must respond to the dispute, in UTC. An open
+      # dispute that has no response by this time is accepted.
+      sig { returns(Time) }
+      attr_accessor :respond_by
+
       # Whether the dispute was resolved by Rapid Dispute Resolution
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :is_resolved_by_rdr
@@ -70,6 +75,7 @@ module Dodopayments
           payment_id: String,
           payment_provider:
             Dodopayments::Models::DisputeListResponse::PaymentProvider::OrSymbol,
+          respond_by: Time,
           is_resolved_by_rdr: T.nilable(T::Boolean)
         ).returns(T.attached_class)
       end
@@ -95,6 +101,9 @@ module Dodopayments
         # routes (the merchant's own payment connector); `dodo` for everything Dodo
         # processed itself.
         payment_provider:,
+        # The time by which the merchant must respond to the dispute, in UTC. An open
+        # dispute that has no response by this time is accepted.
+        respond_by:,
         # Whether the dispute was resolved by Rapid Dispute Resolution
         is_resolved_by_rdr: nil
       )
@@ -113,6 +122,7 @@ module Dodopayments
             payment_id: String,
             payment_provider:
               Dodopayments::Models::DisputeListResponse::PaymentProvider::TaggedSymbol,
+            respond_by: Time,
             is_resolved_by_rdr: T.nilable(T::Boolean)
           }
         )
