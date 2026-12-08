@@ -2,8 +2,11 @@ module Dodopayments
   module Models
     type checkout_session_customization =
       {
+        checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant,
         force_language: String?,
         payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?,
+        show_inline_discount_input: bool,
+        show_non_express_payment_methods: bool,
         show_on_demand_tag: bool,
         show_order_details: bool,
         theme: Dodopayments::Models::CheckoutSessionCustomization::theme?,
@@ -11,9 +14,23 @@ module Dodopayments
       }
 
     class CheckoutSessionCustomization < Dodopayments::Internal::Type::BaseModel
+      attr_reader checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant?
+
+      def checkout_variant=: (
+        Dodopayments::Models::CheckoutSessionCustomization::checkout_variant
+      ) -> Dodopayments::Models::CheckoutSessionCustomization::checkout_variant
+
       attr_accessor force_language: String?
 
       attr_accessor payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?
+
+      attr_reader show_inline_discount_input: bool?
+
+      def show_inline_discount_input=: (bool) -> bool
+
+      attr_reader show_non_express_payment_methods: bool?
+
+      def show_non_express_payment_methods=: (bool) -> bool
 
       attr_reader show_on_demand_tag: bool?
 
@@ -28,8 +45,11 @@ module Dodopayments
       attr_accessor theme_config: Dodopayments::ThemeConfig?
 
       def initialize: (
+        ?checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant,
         ?force_language: String?,
         ?payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?,
+        ?show_inline_discount_input: bool,
+        ?show_non_express_payment_methods: bool,
         ?show_on_demand_tag: bool,
         ?show_order_details: bool,
         ?theme: Dodopayments::Models::CheckoutSessionCustomization::theme?,
@@ -37,13 +57,27 @@ module Dodopayments
       ) -> void
 
       def to_hash: -> {
+        checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant,
         force_language: String?,
         payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?,
+        show_inline_discount_input: bool,
+        show_non_express_payment_methods: bool,
         show_on_demand_tag: bool,
         show_order_details: bool,
         theme: Dodopayments::Models::CheckoutSessionCustomization::theme?,
         theme_config: Dodopayments::ThemeConfig?
       }
+
+      type checkout_variant = :standard | :express
+
+      module CheckoutVariant
+        extend Dodopayments::Internal::Type::Enum
+
+        STANDARD: :standard
+        EXPRESS: :express
+
+        def self?.values: -> ::Array[Dodopayments::Models::CheckoutSessionCustomization::checkout_variant]
+      end
 
       type payment_method_layout = :accordion | :tabs
 

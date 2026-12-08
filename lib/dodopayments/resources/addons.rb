@@ -3,17 +3,31 @@
 module Dodopayments
   module Resources
     class Addons
-      # @overload create(currency:, name:, price:, tax_category:, description: nil, request_options: {})
+      # @return [Dodopayments::Resources::Addons::Translations]
+      attr_reader :translations
+
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::AddonCreateParams} for more details.
+      #
+      # @overload create(currency:, name:, tax_category:, description: nil, max_quantity: nil, min_quantity: nil, price: nil, price_tiers: nil, pricing_model: nil, request_options: {})
       #
       # @param currency [Symbol, Dodopayments::Models::Currency] The currency of the Addon
       #
       # @param name [String] Name of the Addon
       #
-      # @param price [Integer] Amount of the addon
-      #
       # @param tax_category [Symbol, Dodopayments::Models::TaxCategory] Tax category applied to this Addon
       #
       # @param description [String, nil] Optional description of the Addon
+      #
+      # @param max_quantity [Integer, nil] The maximum quantity of the addon for each unit of the product. It must be equal
+      #
+      # @param min_quantity [Integer] The minimum quantity of the addon for each unit of the product. A value of 1 or
+      #
+      # @param price [Integer, nil] The unit price of a flat addon. It is necessary for the flat pricing model. For
+      #
+      # @param price_tiers [Array<Dodopayments::Models::AddonPriceTier>, nil] The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts
+      #
+      # @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel] The pricing model of the addon. The default is `flat`.
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -31,9 +45,14 @@ module Dodopayments
         )
       end
 
-      # @overload retrieve(id, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::AddonRetrieveParams} for more details.
+      #
+      # @overload retrieve(id, locale: nil, request_options: {})
       #
       # @param id [String] Addon Id
+      #
+      # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -41,18 +60,21 @@ module Dodopayments
       #
       # @see Dodopayments::Models::AddonRetrieveParams
       def retrieve(id, params = {})
+        parsed, options = Dodopayments::AddonRetrieveParams.dump_request(params)
+        query = Dodopayments::Internal::Util.encode_query_params(parsed)
         @client.request(
           method: :get,
           path: ["addons/%1$s", id],
+          query: query,
           model: Dodopayments::AddonResponse,
-          options: params[:request_options]
+          options: options
         )
       end
 
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::AddonUpdateParams} for more details.
       #
-      # @overload update(id, currency: nil, description: nil, image_id: nil, name: nil, price: nil, tax_category: nil, request_options: {})
+      # @overload update(id, currency: nil, description: nil, image_id: nil, max_quantity: nil, min_quantity: nil, name: nil, price: nil, price_tiers: nil, pricing_model: nil, tax_category: nil, request_options: {})
       #
       # @param id [String] Addon Id
       #
@@ -62,9 +84,17 @@ module Dodopayments
       #
       # @param image_id [String, nil] Addon image id after its uploaded to S3.
       #
+      # @param max_quantity [Integer, nil] The maximum quantity of the addon for each unit of the product.
+      #
+      # @param min_quantity [Integer, nil] The minimum quantity of the addon for each unit of the product. A value of 1 or
+      #
       # @param name [String, nil] Name of the Addon, optional and must be at most 100 characters.
       #
-      # @param price [Integer, nil] Amount of the addon
+      # @param price [Integer, nil] The unit price of a flat addon. For the volume and graduated pricing models, the
+      #
+      # @param price_tiers [Array<Dodopayments::Models::AddonPriceTier>, nil] The tiers of a volume or a graduated addon. Omit them to keep the current tiers.
+      #
+      # @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel, nil] The pricing model of the addon. Omit it to keep the current model. A change appl
       #
       # @param tax_category [Symbol, Dodopayments::Models::TaxCategory, nil] Tax category of the Addon.
       #
@@ -84,9 +114,14 @@ module Dodopayments
         )
       end
 
-      # @overload list(archived: nil, page_number: nil, page_size: nil, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::AddonListParams} for more details.
+      #
+      # @overload list(archived: nil, locale: nil, page_number: nil, page_size: nil, request_options: {})
       #
       # @param archived [Boolean] List archived addons. The default is false.
+      #
+      # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #
       # @param page_number [Integer] Page number default is 0
       #
@@ -169,6 +204,7 @@ module Dodopayments
       # @param client [Dodopayments::Client]
       def initialize(client:)
         @client = client
+        @translations = Dodopayments::Resources::Addons::Translations.new(client: client)
       end
     end
   end

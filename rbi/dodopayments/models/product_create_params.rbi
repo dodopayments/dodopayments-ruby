@@ -138,6 +138,11 @@ module Dodopayments
       sig { returns(T.nilable(Dodopayments::Products::PricingMode::OrSymbol)) }
       attr_accessor :pricing_mode
 
+      # The note that the receipt email and the receipt PDF of a purchase show for this
+      # product, 1 to 1000 characters, not only white space.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :receipt_note
+
       sig do
         params(
           name: String,
@@ -167,6 +172,7 @@ module Dodopayments
           metadata: T::Hash[Symbol, Dodopayments::MetadataItem::Variants],
           pricing_mode:
             T.nilable(Dodopayments::Products::PricingMode::OrSymbol),
+          receipt_note: T.nilable(String),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -220,6 +226,9 @@ module Dodopayments
         # /products/{id}/localized-prices apply at checkout. NULL means base-only
         # (existing behavior).
         pricing_mode: nil,
+        # The note that the receipt email and the receipt PDF of a purchase show for this
+        # product, 1 to 1000 characters, not only white space.
+        receipt_note: nil,
         request_options: {}
       )
       end
@@ -253,6 +262,7 @@ module Dodopayments
             metadata: T::Hash[Symbol, Dodopayments::MetadataItem::Variants],
             pricing_mode:
               T.nilable(Dodopayments::Products::PricingMode::OrSymbol),
+            receipt_note: T.nilable(String),
             request_options: Dodopayments::RequestOptions
           }
         )
