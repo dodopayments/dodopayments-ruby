@@ -32,8 +32,9 @@ module Dodopayments
       required :is_byop, Dodopayments::Internal::Type::Boolean
 
       # @!attribute payment_method_required
-      #   False when the customer can confirm this session with no card. True for every
-      #   other cart, including a one-time cart.
+      #   False when the customer can confirm this session with no card: a one-time cart
+      #   whose total due today is 0, or a subscription cart that passes the card-optional
+      #   gate. True for every other cart.
       #
       #   @return [Boolean]
       required :payment_method_required, Dodopayments::Internal::Type::Boolean
@@ -135,7 +136,7 @@ module Dodopayments
       #
       #   @param is_byop [Boolean] Whether the payment will be routed through the merchant's own
       #
-      #   @param payment_method_required [Boolean] False when the customer can confirm this session with no card. True for
+      #   @param payment_method_required [Boolean] False when the customer can confirm this session with no card: a
       #
       #   @param product_cart [Array<Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart>] The total product cart
       #
@@ -477,6 +478,12 @@ module Dodopayments
           #   @return [Integer]
           required :og_price, Integer
 
+          # @!attribute pricing_model
+          #   The pricing model of the addon.
+          #
+          #   @return [Symbol, Dodopayments::Models::AddonPricingModel]
+          required :pricing_model, enum: -> { Dodopayments::AddonPricingModel }
+
           # @!attribute quantity
           #
           #   @return [Integer]
@@ -520,12 +527,19 @@ module Dodopayments
           #   @return [Integer, nil]
           optional :discount_amount, Integer, nil?: true
 
+          # @!attribute price_breakdown
+          #   The tiers that set the line price, in the addon currency. Absent for a flat
+          #   addon.
+          #
+          #   @return [Dodopayments::Models::PriceBreakdown, nil]
+          optional :price_breakdown, -> { Dodopayments::PriceBreakdown }, nil?: true
+
           # @!attribute tax
           #
           #   @return [Integer, nil]
           optional :tax, Integer, nil?: true
 
-          # @!method initialize(addon_id:, currency:, discounted_price:, max_quantity_reached:, name:, og_currency:, og_price:, quantity:, single_quantity_price:, tax_category:, tax_inclusive:, tax_rate:, description: nil, discount_amount: nil, tax: nil)
+          # @!method initialize(addon_id:, currency:, discounted_price:, max_quantity_reached:, name:, og_currency:, og_price:, pricing_model:, quantity:, single_quantity_price:, tax_category:, tax_inclusive:, tax_rate:, description: nil, discount_amount: nil, price_breakdown: nil, tax: nil)
           #   Some parameter documentations has been truncated, see
           #   {Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Addon} for
           #   more details.
@@ -544,6 +558,8 @@ module Dodopayments
           #
           #   @param og_price [Integer]
           #
+          #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel] The pricing model of the addon.
+          #
           #   @param quantity [Integer]
           #
           #   @param single_quantity_price [Integer] Per-unit price in `currency`, converted and adaptive-priced but pre-tax
@@ -557,6 +573,8 @@ module Dodopayments
           #   @param description [String, nil]
           #
           #   @param discount_amount [Integer, nil] Percentage rate (basis points) of the applicable percentage code; null
+          #
+          #   @param price_breakdown [Dodopayments::Models::PriceBreakdown, nil] The tiers that set the line price, in the addon currency. Absent for a flat addo
           #
           #   @param tax [Integer, nil]
         end

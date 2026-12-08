@@ -17,6 +17,10 @@ module Dodopayments
       sig { returns(Integer) }
       attr_accessor :quantity
 
+      # The add-ons of this product line. The payment charges each add-on one time.
+      sig { returns(T.nilable(T::Array[Dodopayments::AttachAddon])) }
+      attr_accessor :addons
+
       # Amount the customer pays if pay_what_you_want is enabled. If disabled then
       # amount will be ignored Represented in the lowest denomination of the currency
       # (e.g., cents for USD). For example, to charge $1.00, pass `100`.
@@ -27,12 +31,15 @@ module Dodopayments
         params(
           product_id: String,
           quantity: Integer,
+          addons: T.nilable(T::Array[Dodopayments::AttachAddon::OrHash]),
           amount: T.nilable(Integer)
         ).returns(T.attached_class)
       end
       def self.new(
         product_id:,
         quantity:,
+        # The add-ons of this product line. The payment charges each add-on one time.
+        addons: nil,
         # Amount the customer pays if pay_what_you_want is enabled. If disabled then
         # amount will be ignored Represented in the lowest denomination of the currency
         # (e.g., cents for USD). For example, to charge $1.00, pass `100`.
@@ -42,7 +49,12 @@ module Dodopayments
 
       sig do
         override.returns(
-          { product_id: String, quantity: Integer, amount: T.nilable(Integer) }
+          {
+            product_id: String,
+            quantity: Integer,
+            addons: T.nilable(T::Array[Dodopayments::AttachAddon]),
+            amount: T.nilable(Integer)
+          }
         )
       end
       def to_hash

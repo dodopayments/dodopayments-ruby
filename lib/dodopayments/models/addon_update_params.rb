@@ -31,6 +31,22 @@ module Dodopayments
       #   @return [String, nil]
       optional :image_id, String, nil?: true
 
+      # @!attribute max_quantity
+      #   The maximum quantity of the addon for each unit of the product. Pass `null` to
+      #   remove the limit, omit to keep it unchanged. Current subscriptions do not
+      #   change.
+      #
+      #   @return [Integer, nil]
+      optional :max_quantity, Integer, nil?: true
+
+      # @!attribute min_quantity
+      #   The minimum quantity of the addon for each unit of the product. A value of 1 or
+      #   more makes the addon required. Omit it to keep the current value. Current
+      #   subscriptions do not change.
+      #
+      #   @return [Integer, nil]
+      optional :min_quantity, Integer, nil?: true
+
       # @!attribute name
       #   Name of the Addon, optional and must be at most 100 characters.
       #
@@ -38,10 +54,27 @@ module Dodopayments
       optional :name, String, nil?: true
 
       # @!attribute price
-      #   Amount of the addon
+      #   The unit price of a flat addon. For the volume and graduated pricing models, the
+      #   server stores the first tier price.
       #
       #   @return [Integer, nil]
       optional :price, Integer, nil?: true
+
+      # @!attribute price_tiers
+      #   The tiers of a volume or a graduated addon. Omit them to keep the current tiers.
+      #   A change to the flat pricing model removes the tiers.
+      #
+      #   @return [Array<Dodopayments::Models::AddonPriceTier>, nil]
+      optional :price_tiers,
+               -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonPriceTier] },
+               nil?: true
+
+      # @!attribute pricing_model
+      #   The pricing model of the addon. Omit it to keep the current model. A change
+      #   applies to new carts and later changes, not to renewals.
+      #
+      #   @return [Symbol, Dodopayments::Models::AddonPricingModel, nil]
+      optional :pricing_model, enum: -> { Dodopayments::AddonPricingModel }, nil?: true
 
       # @!attribute tax_category
       #   Tax category of the Addon.
@@ -49,7 +82,7 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::TaxCategory, nil]
       optional :tax_category, enum: -> { Dodopayments::TaxCategory }, nil?: true
 
-      # @!method initialize(id:, currency: nil, description: nil, image_id: nil, name: nil, price: nil, tax_category: nil, request_options: {})
+      # @!method initialize(id:, currency: nil, description: nil, image_id: nil, max_quantity: nil, min_quantity: nil, name: nil, price: nil, price_tiers: nil, pricing_model: nil, tax_category: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::AddonUpdateParams} for more details.
       #
@@ -61,9 +94,17 @@ module Dodopayments
       #
       #   @param image_id [String, nil] Addon image id after its uploaded to S3.
       #
+      #   @param max_quantity [Integer, nil] The maximum quantity of the addon for each unit of the product.
+      #
+      #   @param min_quantity [Integer, nil] The minimum quantity of the addon for each unit of the product. A value of 1 or
+      #
       #   @param name [String, nil] Name of the Addon, optional and must be at most 100 characters.
       #
-      #   @param price [Integer, nil] Amount of the addon
+      #   @param price [Integer, nil] The unit price of a flat addon. For the volume and graduated pricing models, the
+      #
+      #   @param price_tiers [Array<Dodopayments::Models::AddonPriceTier>, nil] The tiers of a volume or a graduated addon. Omit them to keep the current tiers.
+      #
+      #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel, nil] The pricing model of the addon. Omit it to keep the current model. A change appl
       #
       #   @param tax_category [Symbol, Dodopayments::Models::TaxCategory, nil] Tax category of the Addon.
       #

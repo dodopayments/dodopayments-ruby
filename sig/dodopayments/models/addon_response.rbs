@@ -6,12 +6,16 @@ module Dodopayments
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Models::currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::Models::addon_pricing_model,
         tax_category: Dodopayments::Models::tax_category,
         updated_at: Time,
         description: String?,
-        image: String?
+        image: String?,
+        max_quantity: Integer?,
+        price_tiers: ::Array[Dodopayments::AddonPriceTier]?
       }
 
     class AddonResponse < Dodopayments::Internal::Type::BaseModel
@@ -23,9 +27,13 @@ module Dodopayments
 
       attr_accessor currency: Dodopayments::Models::currency
 
+      attr_accessor min_quantity: Integer
+
       attr_accessor name: String
 
       attr_accessor price: Integer
+
+      attr_accessor pricing_model: Dodopayments::Models::addon_pricing_model
 
       attr_accessor tax_category: Dodopayments::Models::tax_category
 
@@ -35,17 +43,25 @@ module Dodopayments
 
       attr_accessor image: String?
 
+      attr_accessor max_quantity: Integer?
+
+      attr_accessor price_tiers: ::Array[Dodopayments::AddonPriceTier]?
+
       def initialize: (
         id: String,
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Models::currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::Models::addon_pricing_model,
         tax_category: Dodopayments::Models::tax_category,
         updated_at: Time,
         ?description: String?,
-        ?image: String?
+        ?image: String?,
+        ?max_quantity: Integer?,
+        ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?
       ) -> void
 
       def to_hash: -> {
@@ -53,12 +69,16 @@ module Dodopayments
         business_id: String,
         created_at: Time,
         currency: Dodopayments::Models::currency,
+        min_quantity: Integer,
         name: String,
         price: Integer,
+        pricing_model: Dodopayments::Models::addon_pricing_model,
         tax_category: Dodopayments::Models::tax_category,
         updated_at: Time,
         description: String?,
-        image: String?
+        image: String?,
+        max_quantity: Integer?,
+        price_tiers: ::Array[Dodopayments::AddonPriceTier]?
       }
     end
   end

@@ -15,8 +15,9 @@ module Dodopayments
       sig { returns(Integer) }
       attr_accessor :quantity
 
-      # only valid if product is a subscription
-      sig { returns(T.nilable(T::Array[Dodopayments::AttachAddon])) }
+      # The add-ons of this product line. A subscription line bills them on each
+      # renewal. A one-time line charges them one time.
+      sig { returns(T.nilable(T::Array[Dodopayments::CheckoutAddon])) }
       attr_accessor :addons
 
       # Amount the customer pays if pay_what_you_want is enabled. If disabled then
@@ -44,7 +45,7 @@ module Dodopayments
         params(
           product_id: String,
           quantity: Integer,
-          addons: T.nilable(T::Array[Dodopayments::AttachAddon::OrHash]),
+          addons: T.nilable(T::Array[Dodopayments::CheckoutAddon::OrHash]),
           amount: T.nilable(Integer),
           credit_entitlements:
             T.nilable(
@@ -56,7 +57,8 @@ module Dodopayments
         # unique id of the product
         product_id:,
         quantity:,
-        # only valid if product is a subscription
+        # The add-ons of this product line. A subscription line bills them on each
+        # renewal. A one-time line charges them one time.
         addons: nil,
         # Amount the customer pays if pay_what_you_want is enabled. If disabled then
         # amount will be ignored Represented in the lowest denomination of the currency
@@ -79,7 +81,7 @@ module Dodopayments
           {
             product_id: String,
             quantity: Integer,
-            addons: T.nilable(T::Array[Dodopayments::AttachAddon]),
+            addons: T.nilable(T::Array[Dodopayments::CheckoutAddon]),
             amount: T.nilable(Integer),
             credit_entitlements:
               T.nilable(

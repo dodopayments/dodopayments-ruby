@@ -3,6 +3,9 @@
 module Dodopayments
   module Resources
     class Brands
+      # @return [Dodopayments::Resources::Brands::Policies]
+      attr_reader :policies
+
       # @overload create(description: nil, name: nil, statement_descriptor: nil, support_email: nil, url: nil, request_options: {})
       #
       # @param description [String, nil]
@@ -150,6 +153,7 @@ module Dodopayments
       # @param client [Dodopayments::Client]
       def initialize(client:)
         @client = client
+        @policies = Dodopayments::Resources::Brands::Policies.new(client: client)
       end
     end
   end
