@@ -3,6 +3,15 @@
 module Dodopayments
   module Models
     class CheckoutSessionCustomization < Dodopayments::Internal::Type::BaseModel
+      # @!attribute checkout_variant
+      #   Which checkout the buyer sees. `express` always uses the single-page checkout,
+      #   whatever the value of `feature_flags.single_page`.
+      #
+      #   Default is `standard`
+      #
+      #   @return [Symbol, Dodopayments::Models::CheckoutSessionCustomization::CheckoutVariant, nil]
+      optional :checkout_variant, enum: -> { Dodopayments::CheckoutSessionCustomization::CheckoutVariant }
+
       # @!attribute force_language
       #   Force the checkout interface to render in a specific language (e.g. `en`, `es`)
       #
@@ -10,15 +19,36 @@ module Dodopayments
       optional :force_language, String, nil?: true
 
       # @!attribute payment_method_layout
-      #   How a single-page checkout shows the payment methods. You can set it only when
-      #   `feature_flags.single_page` is true.
+      #   How a single-page checkout shows the payment methods. Set it only with
+      #   `feature_flags.single_page: true`. Otherwise, Dodo Payments can ignore it or
+      #   refuse the request.
       #
-      #   Default is `accordion`.
+      #   If you do not set it, Dodo Payments selects the layout.
       #
       #   @return [Symbol, Dodopayments::Models::CheckoutSessionCustomization::PaymentMethodLayout, nil]
       optional :payment_method_layout,
                enum: -> { Dodopayments::CheckoutSessionCustomization::PaymentMethodLayout },
                nil?: true
+
+      # @!attribute show_inline_discount_input
+      #   Show a discount code field in an inline single-page checkout. Inline checkouts
+      #   have no order summary, so the field is off unless you enable it here. It has no
+      #   effect when `feature_flags.allow_discount_code` is false, or outside an inline
+      #   single-page checkout.
+      #
+      #   Default is false
+      #
+      #   @return [Boolean, nil]
+      optional :show_inline_discount_input, Dodopayments::Internal::Type::Boolean
+
+      # @!attribute show_non_express_payment_methods
+      #   Show the payment methods that are not express (wallet) methods in an express
+      #   checkout. It has no effect when `checkout_variant` is `standard`.
+      #
+      #   Default is true
+      #
+      #   @return [Boolean, nil]
+      optional :show_non_express_payment_methods, Dodopayments::Internal::Type::Boolean
 
       # @!attribute show_on_demand_tag
       #   Show on demand tag
@@ -50,13 +80,19 @@ module Dodopayments
       #   @return [Dodopayments::Models::ThemeConfig, nil]
       optional :theme_config, -> { Dodopayments::ThemeConfig }, nil?: true
 
-      # @!method initialize(force_language: nil, payment_method_layout: nil, show_on_demand_tag: nil, show_order_details: nil, theme: nil, theme_config: nil)
+      # @!method initialize(checkout_variant: nil, force_language: nil, payment_method_layout: nil, show_inline_discount_input: nil, show_non_express_payment_methods: nil, show_on_demand_tag: nil, show_order_details: nil, theme: nil, theme_config: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionCustomization} for more details.
       #
+      #   @param checkout_variant [Symbol, Dodopayments::Models::CheckoutSessionCustomization::CheckoutVariant] Which checkout the buyer sees. `express` always uses the single-page checkout,
+      #
       #   @param force_language [String, nil] Force the checkout interface to render in a specific language (e.g. `en`, `es`)
       #
-      #   @param payment_method_layout [Symbol, Dodopayments::Models::CheckoutSessionCustomization::PaymentMethodLayout, nil] How a single-page checkout shows the payment methods. You can set it only
+      #   @param payment_method_layout [Symbol, Dodopayments::Models::CheckoutSessionCustomization::PaymentMethodLayout, nil] How a single-page checkout shows the payment methods. Set it only with
+      #
+      #   @param show_inline_discount_input [Boolean] Show a discount code field in an inline single-page checkout. Inline checkouts
+      #
+      #   @param show_non_express_payment_methods [Boolean] Show the payment methods that are not express (wallet) methods in an express
       #
       #   @param show_on_demand_tag [Boolean] Show on demand tag
       #
@@ -66,10 +102,27 @@ module Dodopayments
       #
       #   @param theme_config [Dodopayments::Models::ThemeConfig, nil] Optional custom theme configuration with colors for light and dark modes
 
-      # How a single-page checkout shows the payment methods. You can set it only when
-      # `feature_flags.single_page` is true.
+      # Which checkout the buyer sees. `express` always uses the single-page checkout,
+      # whatever the value of `feature_flags.single_page`.
       #
-      # Default is `accordion`.
+      # Default is `standard`
+      #
+      # @see Dodopayments::Models::CheckoutSessionCustomization#checkout_variant
+      module CheckoutVariant
+        extend Dodopayments::Internal::Type::Enum
+
+        STANDARD = :standard
+        EXPRESS = :express
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # How a single-page checkout shows the payment methods. Set it only with
+      # `feature_flags.single_page: true`. Otherwise, Dodo Payments can ignore it or
+      # refuse the request.
+      #
+      # If you do not set it, Dodo Payments selects the layout.
       #
       # @see Dodopayments::Models::CheckoutSessionCustomization#payment_method_layout
       module PaymentMethodLayout

@@ -60,12 +60,29 @@ module Dodopayments
       #   @return [Time, nil]
       optional :period_start, Time, nil?: true
 
+      # @!attribute pricing_caption
+      #   The pricing caption of a Volume or Graduated addon line, for example "Graduated
+      #   pricing: 10 × $9.00 + 15 × $7.20". It uses the amount of the line. Absent for
+      #   each other line.
+      #
+      #   @return [String, nil]
+      optional :pricing_caption, String, nil?: true
+
+      # @!attribute pricing_model
+      #   The pricing model of an addon line. It is `flat` for an addon line with no
+      #   tiers. Absent for each other line.
+      #
+      #   @return [Symbol, Dodopayments::Models::AddonPricingModel, nil]
+      optional :pricing_model, enum: -> { Dodopayments::AddonPricingModel }, nil?: true
+
       # @!attribute product_id
       #
       #   @return [String, nil]
       optional :product_id, String, nil?: true
 
       # @!attribute subscription_id
+      #   The subscription of the line. An addon line with no subscription belongs to the
+      #   one-time product in `product_id`.
       #
       #   @return [String, nil]
       optional :subscription_id, String, nil?: true
@@ -76,7 +93,10 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :tax_rate, Integer, nil?: true
 
-      # @!method initialize(amount:, kind:, quantity:, tax:, tax_inclusive:, unit_amount:, addon_id: nil, description: nil, name: nil, period_end: nil, period_start: nil, product_id: nil, subscription_id: nil, tax_rate: nil)
+      # @!method initialize(amount:, kind:, quantity:, tax:, tax_inclusive:, unit_amount:, addon_id: nil, description: nil, name: nil, period_end: nil, period_start: nil, pricing_caption: nil, pricing_model: nil, product_id: nil, subscription_id: nil, tax_rate: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Dodopayments::Models::InvoiceLine} for more details.
+      #
       #   One frozen line. Amounts are in the smallest currency unit.
       #
       #   @param amount [Integer]
@@ -101,9 +121,13 @@ module Dodopayments
       #
       #   @param period_start [Time, nil]
       #
+      #   @param pricing_caption [String, nil] The pricing caption of a Volume or Graduated addon line, for example
+      #
+      #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel, nil] The pricing model of an addon line. It is `flat` for an addon line with no tiers
+      #
       #   @param product_id [String, nil]
       #
-      #   @param subscription_id [String, nil]
+      #   @param subscription_id [String, nil] The subscription of the line. An addon line with no subscription belongs to the
       #
       #   @param tax_rate [Integer, nil] Tax percent times 100. For example, 1800 is 18%.
 

@@ -8,6 +8,11 @@ module Dodopayments
           T.any(Dodopayments::Payment, Dodopayments::Internal::AnyHash)
         end
 
+      # The policy links that the customer accepted, one item for each brand. Empty when
+      # `terms_accepted` is false.
+      sig { returns(T::Array[Dodopayments::AcceptedPolicy]) }
+      attr_accessor :accepted_policies
+
       # Billing address details for payments
       sig { returns(Dodopayments::BillingAddress) }
       attr_reader :billing
@@ -116,6 +121,12 @@ module Dodopayments
       # payment names one subscription.
       sig { returns(T::Array[String]) }
       attr_accessor :subscription_ids
+
+      # True when the customer accepted the policy links of the merchant at checkout. A
+      # later payment of the same subscription (a renewal, a retry or a plan change)
+      # shows the acceptance of the first payment of the subscription.
+      sig { returns(T::Boolean) }
+      attr_accessor :terms_accepted
 
       # Total amount charged to the customer including tax, in the currency's smallest
       # unit (e.g. cents for USD, yen for JPY, fils for KWD — see the currency's decimal
@@ -248,6 +259,11 @@ module Dodopayments
       sig { returns(T.nilable(Integer)) }
       attr_accessor :tax
 
+      # The time when the customer accepted the policy links. Null when `terms_accepted`
+      # is false.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :terms_accepted_at
+
       # How the cardholder completed the 3DS authentication. The value is null when the
       # processor does not report it.
       sig { returns(T.nilable(Dodopayments::ThreeDSFlow::TaggedSymbol)) }
@@ -270,6 +286,7 @@ module Dodopayments
 
       sig do
         params(
+          accepted_policies: T::Array[Dodopayments::AcceptedPolicy::OrHash],
           billing: Dodopayments::BillingAddress::OrHash,
           brand_id: String,
           business_id: String,
@@ -291,6 +308,7 @@ module Dodopayments
           settlement_amount: Integer,
           settlement_currency: Dodopayments::Currency::OrSymbol,
           subscription_ids: T::Array[String],
+          terms_accepted: T::Boolean,
           total_amount: Integer,
           card_exp_month: T.nilable(String),
           card_exp_year: T.nilable(String),
@@ -320,6 +338,7 @@ module Dodopayments
           status: T.nilable(Dodopayments::IntentStatus::OrSymbol),
           subscription_id: T.nilable(String),
           tax: T.nilable(Integer),
+          terms_accepted_at: T.nilable(Time),
           three_ds_flow: T.nilable(Dodopayments::ThreeDSFlow::OrSymbol),
           three_ds_status: T.nilable(Dodopayments::ThreeDSStatus::OrSymbol),
           three_ds_version: T.nilable(String),
@@ -327,6 +346,9 @@ module Dodopayments
         ).returns(T.attached_class)
       end
       def self.new(
+        # The policy links that the customer accepted, one item for each brand. Empty when
+        # `terms_accepted` is false.
+        accepted_policies:,
         # Billing address details for payments
         billing:,
         # brand id this payment belongs to
@@ -388,6 +410,10 @@ module Dodopayments
         # empty for a one-time payment. It holds the value of `subscription_id` when the
         # payment names one subscription.
         subscription_ids:,
+        # True when the customer accepted the policy links of the merchant at checkout. A
+        # later payment of the same subscription (a renewal, a retry or a plan change)
+        # shows the acceptance of the first payment of the subscription.
+        terms_accepted:,
         # Total amount charged to the customer including tax, in the currency's smallest
         # unit (e.g. cents for USD, yen for JPY, fils for KWD — see the currency's decimal
         # places)
@@ -463,6 +489,9 @@ module Dodopayments
         # Amount of tax collected in the currency's smallest unit (e.g. cents for USD, yen
         # for JPY, fils for KWD)
         tax: nil,
+        # The time when the customer accepted the policy links. Null when `terms_accepted`
+        # is false.
+        terms_accepted_at: nil,
         # How the cardholder completed the 3DS authentication. The value is null when the
         # processor does not report it.
         three_ds_flow: nil,
@@ -481,6 +510,7 @@ module Dodopayments
       sig do
         override.returns(
           {
+            accepted_policies: T::Array[Dodopayments::AcceptedPolicy],
             billing: Dodopayments::BillingAddress,
             brand_id: String,
             business_id: String,
@@ -502,6 +532,7 @@ module Dodopayments
             settlement_amount: Integer,
             settlement_currency: Dodopayments::Currency::TaggedSymbol,
             subscription_ids: T::Array[String],
+            terms_accepted: T::Boolean,
             total_amount: Integer,
             card_exp_month: T.nilable(String),
             card_exp_year: T.nilable(String),
@@ -533,6 +564,7 @@ module Dodopayments
             status: T.nilable(Dodopayments::IntentStatus::TaggedSymbol),
             subscription_id: T.nilable(String),
             tax: T.nilable(Integer),
+            terms_accepted_at: T.nilable(Time),
             three_ds_flow: T.nilable(Dodopayments::ThreeDSFlow::TaggedSymbol),
             three_ds_status:
               T.nilable(Dodopayments::ThreeDSStatus::TaggedSymbol),
@@ -584,15 +616,43 @@ module Dodopayments
         sig { returns(Integer) }
         attr_accessor :quantity
 
+        # The add-ons of this product line. Empty when the line has no add-ons.
         sig do
-          params(product_id: String, quantity: Integer).returns(
-            T.attached_class
-          )
+          returns(T.nilable(T::Array[Dodopayments::AddonCartResponseItem]))
         end
-        def self.new(product_id:, quantity:)
+        attr_reader :addons
+
+        sig do
+          params(
+            addons: T::Array[Dodopayments::AddonCartResponseItem::OrHash]
+          ).void
+        end
+        attr_writer :addons
+
+        sig do
+          params(
+            product_id: String,
+            quantity: Integer,
+            addons: T::Array[Dodopayments::AddonCartResponseItem::OrHash]
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          product_id:,
+          quantity:,
+          # The add-ons of this product line. Empty when the line has no add-ons.
+          addons: nil
+        )
         end
 
-        sig { override.returns({ product_id: String, quantity: Integer }) }
+        sig do
+          override.returns(
+            {
+              product_id: String,
+              quantity: Integer,
+              addons: T::Array[Dodopayments::AddonCartResponseItem]
+            }
+          )
+        end
         def to_hash
         end
       end

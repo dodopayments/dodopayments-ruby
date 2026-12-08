@@ -5,6 +5,7 @@ module Dodopayments
         business_id: String,
         created_at: Time,
         is_partial: bool,
+        is_refunded_by_ethoca: bool,
         payment_id: String,
         refund_id: String,
         status: Dodopayments::Models::refund_status,
@@ -22,6 +23,8 @@ module Dodopayments
       attr_accessor created_at: Time
 
       attr_accessor is_partial: bool
+
+      attr_accessor is_refunded_by_ethoca: bool
 
       attr_accessor payment_id: String
 
@@ -45,6 +48,7 @@ module Dodopayments
         business_id: String,
         created_at: Time,
         is_partial: bool,
+        is_refunded_by_ethoca: bool,
         payment_id: String,
         refund_id: String,
         status: Dodopayments::Models::refund_status,
@@ -60,6 +64,7 @@ module Dodopayments
         business_id: String,
         created_at: Time,
         is_partial: bool,
+        is_refunded_by_ethoca: bool,
         payment_id: String,
         refund_id: String,
         status: Dodopayments::Models::refund_status,

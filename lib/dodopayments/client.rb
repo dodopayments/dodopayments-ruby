@@ -113,6 +113,12 @@ module Dodopayments
     # @return [Dodopayments::Resources::AppInstallation]
     attr_reader :app_installation
 
+    # @return [Dodopayments::Resources::AuditLogs]
+    attr_reader :audit_logs
+
+    # @return [Dodopayments::Resources::SecurityHistory]
+    attr_reader :security_history
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -333,6 +339,8 @@ module Dodopayments
       @product_collections = Dodopayments::Resources::ProductCollections.new(client: self)
       @moderation = Dodopayments::Resources::Moderation.new(client: self)
       @app_installation = Dodopayments::Resources::AppInstallation.new(client: self)
+      @audit_logs = Dodopayments::Resources::AuditLogs.new(client: self)
+      @security_history = Dodopayments::Resources::SecurityHistory.new(client: self)
 
       @workload_identity = nil
       return if workload_identity.nil?
