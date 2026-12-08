@@ -59,6 +59,7 @@ module Dodopayments
             Dodopayments::SubscriptionOnHoldWebhookEvent,
             Dodopayments::SubscriptionPastDueWebhookEvent,
             Dodopayments::SubscriptionPausedWebhookEvent,
+            Dodopayments::SubscriptionPaymentMethodInactiveWebhookEvent,
             Dodopayments::SubscriptionPlanChangedWebhookEvent,
             Dodopayments::SubscriptionRenewedWebhookEvent,
             Dodopayments::SubscriptionUnpausedWebhookEvent,

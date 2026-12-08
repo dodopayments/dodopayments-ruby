@@ -4,9 +4,13 @@ module Dodopayments
       {
         currency: Dodopayments::Models::currency,
         name: String,
-        price: Integer,
         tax_category: Dodopayments::Models::tax_category,
-        description: String?
+        description: String?,
+        max_quantity: Integer?,
+        min_quantity: Integer,
+        price: Integer?,
+        price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        pricing_model: Dodopayments::Models::addon_pricing_model
       }
       & Dodopayments::Internal::Type::request_parameters
 
@@ -18,27 +22,49 @@ module Dodopayments
 
       attr_accessor name: String
 
-      attr_accessor price: Integer
-
       attr_accessor tax_category: Dodopayments::Models::tax_category
 
       attr_accessor description: String?
 
+      attr_accessor max_quantity: Integer?
+
+      attr_reader min_quantity: Integer?
+
+      def min_quantity=: (Integer) -> Integer
+
+      attr_accessor price: Integer?
+
+      attr_accessor price_tiers: ::Array[Dodopayments::AddonPriceTier]?
+
+      attr_reader pricing_model: Dodopayments::Models::addon_pricing_model?
+
+      def pricing_model=: (
+        Dodopayments::Models::addon_pricing_model
+      ) -> Dodopayments::Models::addon_pricing_model
+
       def initialize: (
         currency: Dodopayments::Models::currency,
         name: String,
-        price: Integer,
         tax_category: Dodopayments::Models::tax_category,
         ?description: String?,
+        ?max_quantity: Integer?,
+        ?min_quantity: Integer,
+        ?price: Integer?,
+        ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        ?pricing_model: Dodopayments::Models::addon_pricing_model,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
       def to_hash: -> {
         currency: Dodopayments::Models::currency,
         name: String,
-        price: Integer,
         tax_category: Dodopayments::Models::tax_category,
         description: String?,
+        max_quantity: Integer?,
+        min_quantity: Integer,
+        price: Integer?,
+        price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        pricing_model: Dodopayments::Models::addon_pricing_model,
         request_options: Dodopayments::RequestOptions
       }
     end

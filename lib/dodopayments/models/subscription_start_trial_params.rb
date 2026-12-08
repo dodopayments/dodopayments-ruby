@@ -41,7 +41,7 @@ module Dodopayments
       optional :payment_method_id, String, nil?: true
 
       # @!attribute payment_terms
-      #   The terms of the invoices after the trial.
+      #   The terms of the trial fee invoice and of the invoices after the trial.
       #
       #   @return [Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::DueOnReceipt, Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::Net, nil]
       optional :payment_terms,
@@ -92,7 +92,7 @@ module Dodopayments
       #
       #   @param payment_method_id [String, nil] A saved card of the customer. Automatic charge needs it.
       #
-      #   @param payment_terms [Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::DueOnReceipt, Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::Net, nil] The terms of the invoices after the trial.
+      #   @param payment_terms [Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::DueOnReceipt, Dodopayments::Models::SubscriptionStartTrialParams::PaymentTerms::Net, nil] The terms of the trial fee invoice and of the invoices after the trial.
       #
       #   @param quantity [Integer]
       #
@@ -147,7 +147,7 @@ module Dodopayments
         #   @param zipcode [String, nil]
       end
 
-      # The terms of the invoices after the trial.
+      # The terms of the trial fee invoice and of the invoices after the trial.
       module PaymentTerms
         extend Dodopayments::Internal::Type::Union
 

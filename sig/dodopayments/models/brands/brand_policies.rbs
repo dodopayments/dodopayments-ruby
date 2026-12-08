@@ -1,0 +1,61 @@
+module Dodopayments
+  module Models
+    class BrandPolicies = Brands::BrandPolicies
+
+    module Brands
+      type brand_policies =
+        {
+          brand_id: String,
+          policies: Dodopayments::Brands::BrandPolicies::Policies,
+          updated_at: Time
+        }
+
+      class BrandPolicies < Dodopayments::Internal::Type::BaseModel
+        attr_accessor brand_id: String
+
+        attr_accessor policies: Dodopayments::Brands::BrandPolicies::Policies
+
+        attr_accessor updated_at: Time
+
+        def initialize: (
+          brand_id: String,
+          policies: Dodopayments::Brands::BrandPolicies::Policies,
+          updated_at: Time
+        ) -> void
+
+        def to_hash: -> {
+          brand_id: String,
+          policies: Dodopayments::Brands::BrandPolicies::Policies,
+          updated_at: Time
+        }
+
+        type policies =
+          {
+            terms_of_service: String,
+            privacy_policy: String?,
+            refund_policy: String?
+          }
+
+        class Policies < Dodopayments::Internal::Type::BaseModel
+          attr_accessor terms_of_service: String
+
+          attr_accessor privacy_policy: String?
+
+          attr_accessor refund_policy: String?
+
+          def initialize: (
+            terms_of_service: String,
+            ?privacy_policy: String?,
+            ?refund_policy: String?
+          ) -> void
+
+          def to_hash: -> {
+            terms_of_service: String,
+            privacy_policy: String?,
+            refund_policy: String?
+          }
+        end
+      end
+    end
+  end
+end

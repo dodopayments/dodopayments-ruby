@@ -14,7 +14,8 @@ module Dodopayments
       optional :customer_id, String
 
       # @!attribute end_
-      #   Filter events created before this timestamp
+      #   Filter events created before this timestamp (default: 5 minutes after now, the
+      #   latest timestamp that ingestion accepts)
       #
       #   @return [Time, nil]
       optional :end_, Time
@@ -46,7 +47,8 @@ module Dodopayments
       optional :page_size, Integer
 
       # @!attribute start
-      #   Filter events created after this timestamp
+      #   Filter events created after this timestamp (default: 30 days before `end`, or
+      #   before 5 minutes after now when `end` is later)
       #
       #   @return [Time, nil]
       optional :start, Time
@@ -57,7 +59,7 @@ module Dodopayments
       #
       #   @param customer_id [String] Filter events by customer ID
       #
-      #   @param end_ [Time] Filter events created before this timestamp
+      #   @param end_ [Time] Filter events created before this timestamp (default: 5 minutes after now, the l
       #
       #   @param event_name [String] Filter events by event name. If both event_name and meter_id are provided, they
       #
@@ -67,7 +69,7 @@ module Dodopayments
       #
       #   @param page_size [Integer] Number of events to return per page (default: 10)
       #
-      #   @param start [Time] Filter events created after this timestamp
+      #   @param start [Time] Filter events created after this timestamp (default: 30 days before `end`, or be
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

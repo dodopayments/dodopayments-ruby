@@ -106,6 +106,8 @@ module Dodopayments
       | :naver_pay
       | :payco
       | :satispay
+      | :splitit
+      | :stripe_link
 
     module PaymentMethodTypes
       extend Dodopayments::Internal::Type::Enum
@@ -215,6 +217,8 @@ module Dodopayments
       NAVER_PAY: :naver_pay
       PAYCO: :payco
       SATISPAY: :satispay
+      SPLITIT: :splitit
+      STRIPE_LINK: :stripe_link
 
       def self?.values: -> ::Array[Dodopayments::Models::payment_method_types]
     end

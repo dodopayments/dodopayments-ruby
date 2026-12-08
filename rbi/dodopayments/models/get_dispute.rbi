@@ -8,6 +8,10 @@ module Dodopayments
           T.any(Dodopayments::GetDispute, Dodopayments::Internal::AnyHash)
         end
 
+      # The policy links that the customer accepted, one item for each brand.
+      sig { returns(T::Array[Dodopayments::AcceptedPolicy]) }
+      attr_accessor :accepted_policies
+
       # The amount involved in the dispute, represented as a string to accommodate
       # precision.
       sig { returns(String) }
@@ -55,10 +59,15 @@ module Dodopayments
       attr_accessor :payment_id
 
       # Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-      # routes (the merchant's own Hyperswitch connector); `dodo` for everything Dodo
+      # routes (the merchant's own payment connector); `dodo` for everything Dodo
       # processed itself.
       sig { returns(Dodopayments::GetDispute::PaymentProvider::TaggedSymbol) }
       attr_accessor :payment_provider
+
+      # The time by which the merchant must respond to the dispute, in UTC. An open
+      # dispute that has no response by this time is accepted.
+      sig { returns(Time) }
+      attr_accessor :respond_by
 
       # Whether the dispute was resolved by Rapid Dispute Resolution
       sig { returns(T.nilable(T::Boolean)) }
@@ -72,8 +81,15 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :remarks
 
+      # The time when the customer accepted the policy links of the merchant at
+      # checkout. For a payment of a subscription, this is the acceptance of the first
+      # payment. Null when the customer accepted no policy links.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :terms_accepted_at
+
       sig do
         params(
+          accepted_policies: T::Array[Dodopayments::AcceptedPolicy::OrHash],
           amount: String,
           brand_id: String,
           business_id: String,
@@ -85,12 +101,16 @@ module Dodopayments
           dispute_status: Dodopayments::DisputeStatus::OrSymbol,
           payment_id: String,
           payment_provider: Dodopayments::GetDispute::PaymentProvider::OrSymbol,
+          respond_by: Time,
           is_resolved_by_rdr: T.nilable(T::Boolean),
           reason: T.nilable(String),
-          remarks: T.nilable(String)
+          remarks: T.nilable(String),
+          terms_accepted_at: T.nilable(Time)
         ).returns(T.attached_class)
       end
       def self.new(
+        # The policy links that the customer accepted, one item for each brand.
+        accepted_policies:,
         # The amount involved in the dispute, represented as a string to accommodate
         # precision.
         amount:,
@@ -113,21 +133,29 @@ module Dodopayments
         # The unique identifier of the payment associated with the dispute.
         payment_id:,
         # Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-        # routes (the merchant's own Hyperswitch connector); `dodo` for everything Dodo
+        # routes (the merchant's own payment connector); `dodo` for everything Dodo
         # processed itself.
         payment_provider:,
+        # The time by which the merchant must respond to the dispute, in UTC. An open
+        # dispute that has no response by this time is accepted.
+        respond_by:,
         # Whether the dispute was resolved by Rapid Dispute Resolution
         is_resolved_by_rdr: nil,
         # Reason for the dispute
         reason: nil,
         # Remarks
-        remarks: nil
+        remarks: nil,
+        # The time when the customer accepted the policy links of the merchant at
+        # checkout. For a payment of a subscription, this is the acceptance of the first
+        # payment. Null when the customer accepted no policy links.
+        terms_accepted_at: nil
       )
       end
 
       sig do
         override.returns(
           {
+            accepted_policies: T::Array[Dodopayments::AcceptedPolicy],
             amount: String,
             brand_id: String,
             business_id: String,
@@ -140,9 +168,11 @@ module Dodopayments
             payment_id: String,
             payment_provider:
               Dodopayments::GetDispute::PaymentProvider::TaggedSymbol,
+            respond_by: Time,
             is_resolved_by_rdr: T.nilable(T::Boolean),
             reason: T.nilable(String),
-            remarks: T.nilable(String)
+            remarks: T.nilable(String),
+            terms_accepted_at: T.nilable(Time)
           }
         )
       end
@@ -150,7 +180,7 @@ module Dodopayments
       end
 
       # Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-      # routes (the merchant's own Hyperswitch connector); `dodo` for everything Dodo
+      # routes (the merchant's own payment connector); `dodo` for everything Dodo
       # processed itself.
       module PaymentProvider
         extend Dodopayments::Internal::Type::Enum
