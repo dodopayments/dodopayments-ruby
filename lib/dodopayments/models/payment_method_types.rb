@@ -113,6 +113,8 @@ module Dodopayments
       NAVER_PAY = :naver_pay
       PAYCO = :payco
       SATISPAY = :satispay
+      SPLITIT = :splitit
+      STRIPE_LINK = :stripe_link
 
       # @!method self.values
       #   @return [Array<Symbol>]

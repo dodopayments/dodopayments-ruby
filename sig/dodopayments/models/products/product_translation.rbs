@@ -1,0 +1,44 @@
+module Dodopayments
+  module Models
+    class ProductTranslation = Products::ProductTranslation
+
+    module Products
+      type product_translation =
+        {
+          locale: Dodopayments::Models::locale,
+          updated_at: Time,
+          description: String?,
+          name: String?,
+          receipt_note: String?
+        }
+
+      class ProductTranslation < Dodopayments::Internal::Type::BaseModel
+        attr_accessor locale: Dodopayments::Models::locale
+
+        attr_accessor updated_at: Time
+
+        attr_accessor description: String?
+
+        attr_accessor name: String?
+
+        attr_accessor receipt_note: String?
+
+        def initialize: (
+          locale: Dodopayments::Models::locale,
+          updated_at: Time,
+          ?description: String?,
+          ?name: String?,
+          ?receipt_note: String?
+        ) -> void
+
+        def to_hash: -> {
+          locale: Dodopayments::Models::locale,
+          updated_at: Time,
+          description: String?,
+          name: String?,
+          receipt_note: String?
+        }
+      end
+    end
+  end
+end

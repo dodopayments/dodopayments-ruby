@@ -111,6 +111,11 @@ module Dodopayments
           :"subscription.update_payment_method",
           Dodopayments::WebhookEventType::TaggedSymbol
         )
+      SUBSCRIPTION_PAYMENT_METHOD_INACTIVE =
+        T.let(
+          :"subscription.payment_method_inactive",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
       INVOICE_FINALIZED =
         T.let(
           :"invoice.finalized",

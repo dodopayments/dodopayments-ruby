@@ -141,13 +141,21 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::Products::PricingMode, nil]
       optional :pricing_mode, enum: -> { Dodopayments::Products::PricingMode }, nil?: true
 
+      # @!attribute receipt_note
+      #   The note that the receipt email and the receipt PDF of a purchase show for this
+      #   product, 1 to 1000 characters, not only white space. Send `null` to remove the
+      #   note. Omit the field to keep the note.
+      #
+      #   @return [String, nil]
+      optional :receipt_note, String, nil?: true
+
       # @!attribute tax_category
       #   Tax category of the product.
       #
       #   @return [Symbol, Dodopayments::Models::TaxCategory, nil]
       optional :tax_category, enum: -> { Dodopayments::TaxCategory }, nil?: true
 
-      # @!method initialize(id:, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, image_id: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, name: nil, price: nil, pricing_mode: nil, tax_category: nil, request_options: {})
+      # @!method initialize(id:, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, image_id: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, name: nil, price: nil, pricing_mode: nil, receipt_note: nil, tax_category: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::ProductUpdateParams} for more details.
       #
@@ -182,6 +190,8 @@ module Dodopayments
       #   @param price [Dodopayments::Models::Price::OneTimePrice, Dodopayments::Models::Price::RecurringPrice, Dodopayments::Models::Price::UsageBasedPrice, nil] Price details of the product.
       #
       #   @param pricing_mode [Symbol, Dodopayments::Models::Products::PricingMode, nil] Update the pricing mode. Omit to leave unchanged; set to null to clear
+      #
+      #   @param receipt_note [String, nil] The note that the receipt email and the receipt PDF of a purchase show for this
       #
       #   @param tax_category [Symbol, Dodopayments::Models::TaxCategory, nil] Tax category of the product.
       #

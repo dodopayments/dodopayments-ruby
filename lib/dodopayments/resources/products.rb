@@ -3,6 +3,9 @@
 module Dodopayments
   module Resources
     class Products
+      # @return [Dodopayments::Resources::Products::Translations]
+      attr_reader :translations
+
       # @return [Dodopayments::Resources::Products::Images]
       attr_reader :images
 
@@ -15,7 +18,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::ProductCreateParams} for more details.
       #
-      # @overload create(name:, price:, tax_category:, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, pricing_mode: nil, request_options: {})
+      # @overload create(name:, price:, tax_category:, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, pricing_mode: nil, receipt_note: nil, request_options: {})
       #
       # @param name [String] Name of the product
       #
@@ -47,6 +50,8 @@ module Dodopayments
       #
       # @param pricing_mode [Symbol, Dodopayments::Models::Products::PricingMode, nil] Pricing mode for localized pricing. When set, rules from
       #
+      # @param receipt_note [String, nil] The note that the receipt email and the receipt PDF of a purchase show for this
+      #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [Dodopayments::Models::Product]
@@ -63,9 +68,14 @@ module Dodopayments
         )
       end
 
-      # @overload retrieve(id, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::ProductRetrieveParams} for more details.
+      #
+      # @overload retrieve(id, locale: nil, request_options: {})
       #
       # @param id [String] Product Id
+      #
+      # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -73,18 +83,21 @@ module Dodopayments
       #
       # @see Dodopayments::Models::ProductRetrieveParams
       def retrieve(id, params = {})
+        parsed, options = Dodopayments::ProductRetrieveParams.dump_request(params)
+        query = Dodopayments::Internal::Util.encode_query_params(parsed)
         @client.request(
           method: :get,
           path: ["products/%1$s", id],
+          query: query,
           model: Dodopayments::Product,
-          options: params[:request_options]
+          options: options
         )
       end
 
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::ProductUpdateParams} for more details.
       #
-      # @overload update(id, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, image_id: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, name: nil, price: nil, pricing_mode: nil, tax_category: nil, request_options: {})
+      # @overload update(id, addons: nil, brand_id: nil, credit_entitlements: nil, description: nil, digital_product_delivery: nil, entitlements: nil, image_id: nil, license_key_activation_message: nil, license_key_activations_limit: nil, license_key_duration: nil, license_key_enabled: nil, metadata: nil, name: nil, price: nil, pricing_mode: nil, receipt_note: nil, tax_category: nil, request_options: {})
       #
       # @param id [String] Product Id
       #
@@ -118,6 +131,8 @@ module Dodopayments
       #
       # @param pricing_mode [Symbol, Dodopayments::Models::Products::PricingMode, nil] Update the pricing mode. Omit to leave unchanged; set to null to clear
       #
+      # @param receipt_note [String, nil] The note that the receipt email and the receipt PDF of a purchase show for this
+      #
       # @param tax_category [Symbol, Dodopayments::Models::TaxCategory, nil] Tax category of the product.
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
@@ -139,11 +154,13 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::ProductListParams} for more details.
       #
-      # @overload list(archived: nil, brand_id: nil, page_number: nil, page_size: nil, recurring: nil, request_options: {})
+      # @overload list(archived: nil, brand_id: nil, locale: nil, page_number: nil, page_size: nil, recurring: nil, request_options: {})
       #
       # @param archived [Boolean] List archived products
       #
       # @param brand_id [String] filter by Brand id
+      #
+      # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #
       # @param page_number [Integer] Page number default is 0
       #
@@ -232,6 +249,7 @@ module Dodopayments
       # @param client [Dodopayments::Client]
       def initialize(client:)
         @client = client
+        @translations = Dodopayments::Resources::Products::Translations.new(client: client)
         @images = Dodopayments::Resources::Products::Images.new(client: client)
         @short_links = Dodopayments::Resources::Products::ShortLinks.new(client: client)
         @localized_prices = Dodopayments::Resources::Products::LocalizedPrices.new(client: client)

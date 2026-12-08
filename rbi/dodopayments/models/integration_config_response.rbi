@@ -388,6 +388,14 @@ module Dodopayments
             sig { returns(String) }
             attr_accessor :filename
 
+            # The type of the file. Use it to select the route that reads the file.
+            sig do
+              returns(
+                Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source::TaggedSymbol
+              )
+            end
+            attr_accessor :source
+
             # Optional content-type declared at upload.
             sig { returns(T.nilable(String)) }
             attr_accessor :content_type
@@ -403,6 +411,8 @@ module Dodopayments
                 expires_in: Integer,
                 file_id: String,
                 filename: String,
+                source:
+                  Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source::OrSymbol,
                 content_type: T.nilable(String),
                 file_size: T.nilable(Integer)
               ).returns(T.attached_class)
@@ -416,6 +426,8 @@ module Dodopayments
               file_id:,
               # Original filename of the attached file.
               filename:,
+              # The type of the file. Use it to select the route that reads the file.
+              source:,
               # Optional content-type declared at upload.
               content_type: nil,
               # Optional size of the file in bytes.
@@ -430,12 +442,49 @@ module Dodopayments
                   expires_in: Integer,
                   file_id: String,
                   filename: String,
+                  source:
+                    Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source::TaggedSymbol,
                   content_type: T.nilable(String),
                   file_size: T.nilable(Integer)
                 }
               )
             end
             def to_hash
+            end
+
+            # The type of the file. Use it to select the route that reads the file.
+            module Source
+              extend Dodopayments::Internal::Type::Enum
+
+              TaggedSymbol =
+                T.type_alias do
+                  T.all(
+                    Symbol,
+                    Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source
+                  )
+                end
+              OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+              LEGACY =
+                T.let(
+                  :legacy,
+                  Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source::TaggedSymbol
+                )
+              DIGITAL =
+                T.let(
+                  :digital,
+                  Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source::TaggedSymbol
+                )
+
+              sig do
+                override.returns(
+                  T::Array[
+                    Dodopayments::IntegrationConfigResponse::DigitalFilesConfig::DigitalFiles::File::Source::TaggedSymbol
+                  ]
+                )
+              end
+              def self.values
+              end
             end
           end
         end

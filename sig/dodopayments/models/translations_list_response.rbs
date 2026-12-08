@@ -1,0 +1,14 @@
+module Dodopayments
+  module Models
+    type translations_list_response =
+      { items: ::Array[Dodopayments::Translation] }
+
+    class TranslationsListResponse < Dodopayments::Internal::Type::BaseModel
+      attr_accessor items: ::Array[Dodopayments::Translation]
+
+      def initialize: (items: ::Array[Dodopayments::Translation]) -> void
+
+      def to_hash: -> { items: ::Array[Dodopayments::Translation] }
+    end
+  end
+end
