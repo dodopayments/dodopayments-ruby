@@ -6,8 +6,12 @@ module Dodopayments
         currency: Dodopayments::Models::currency?,
         description: String?,
         image_id: String?,
+        max_quantity: Integer?,
+        min_quantity: Integer?,
         name: String?,
         price: Integer?,
+        price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        pricing_model: Dodopayments::Models::addon_pricing_model?,
         tax_category: Dodopayments::Models::tax_category?
       }
       & Dodopayments::Internal::Type::request_parameters
@@ -24,9 +28,17 @@ module Dodopayments
 
       attr_accessor image_id: String?
 
+      attr_accessor max_quantity: Integer?
+
+      attr_accessor min_quantity: Integer?
+
       attr_accessor name: String?
 
       attr_accessor price: Integer?
+
+      attr_accessor price_tiers: ::Array[Dodopayments::AddonPriceTier]?
+
+      attr_accessor pricing_model: Dodopayments::Models::addon_pricing_model?
 
       attr_accessor tax_category: Dodopayments::Models::tax_category?
 
@@ -35,8 +47,12 @@ module Dodopayments
         ?currency: Dodopayments::Models::currency?,
         ?description: String?,
         ?image_id: String?,
+        ?max_quantity: Integer?,
+        ?min_quantity: Integer?,
         ?name: String?,
         ?price: Integer?,
+        ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        ?pricing_model: Dodopayments::Models::addon_pricing_model?,
         ?tax_category: Dodopayments::Models::tax_category?,
         ?request_options: Dodopayments::request_opts
       ) -> void
@@ -46,8 +62,12 @@ module Dodopayments
         currency: Dodopayments::Models::currency?,
         description: String?,
         image_id: String?,
+        max_quantity: Integer?,
+        min_quantity: Integer?,
         name: String?,
         price: Integer?,
+        price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
+        pricing_model: Dodopayments::Models::addon_pricing_model?,
         tax_category: Dodopayments::Models::tax_category?,
         request_options: Dodopayments::RequestOptions
       }

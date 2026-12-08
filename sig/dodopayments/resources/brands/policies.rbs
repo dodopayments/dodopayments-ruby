@@ -1,0 +1,22 @@
+module Dodopayments
+  module Resources
+    class Brands
+      class Policies
+        def retrieve: (
+          String id,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Brands::BrandPolicies
+
+        def update: (
+          String id,
+          terms_of_service: String,
+          ?privacy_policy: String?,
+          ?refund_policy: String?,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Brands::BrandPolicies
+
+        def initialize: (client: Dodopayments::Client) -> void
+      end
+    end
+  end
+end

@@ -64,7 +64,9 @@ module Dodopayments
         required :item_id, String
 
         # @!attribute amount
-        #   The amount to refund. if None the whole item is refunded
+        #   The amount to refund, in the smallest unit of the request `currency`. Without
+        #   `currency`, the amount is in the settlement currency. If null, the whole item is
+        #   refunded.
         #
         #   @return [Integer, nil]
         optional :amount, Integer, nil?: true
@@ -76,9 +78,12 @@ module Dodopayments
         optional :tax_inclusive, Dodopayments::Internal::Type::Boolean
 
         # @!method initialize(item_id:, amount: nil, tax_inclusive: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Dodopayments::Models::RefundCreateParams::Item} for more details.
+        #
         #   @param item_id [String] The id of the item (i.e. `product_id` or `addon_id`)
         #
-        #   @param amount [Integer, nil] The amount to refund. if None the whole item is refunded
+        #   @param amount [Integer, nil] The amount to refund, in the smallest unit of the request `currency`. Without `c
         #
         #   @param tax_inclusive [Boolean] Specify if tax is inclusive of the refund. Default true.
       end

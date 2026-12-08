@@ -21,6 +21,13 @@ module Dodopayments
       #   @return [Boolean]
       required :is_partial, Dodopayments::Internal::Type::Boolean
 
+      # @!attribute is_refunded_by_ethoca
+      #   True when Dodo Payments made this refund automatically because of an Ethoca
+      #   alert on the payment. An Ethoca alert refund is always a full refund.
+      #
+      #   @return [Boolean]
+      required :is_refunded_by_ethoca, Dodopayments::Internal::Type::Boolean
+
       # @!attribute payment_id
       #   The unique identifier of the payment associated with the refund.
       #
@@ -79,7 +86,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :reason, String, nil?: true
 
-      # @!method initialize(business_id:, created_at:, is_partial:, payment_id:, refund_id:, status:, amount: nil, currency: nil, network_reference: nil, network_reference_type: nil, network_reference_updated_at: nil, reason: nil)
+      # @!method initialize(business_id:, created_at:, is_partial:, is_refunded_by_ethoca:, payment_id:, refund_id:, status:, amount: nil, currency: nil, network_reference: nil, network_reference_type: nil, network_reference_updated_at: nil, reason: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::RefundListItem} for more details.
       #
@@ -88,6 +95,8 @@ module Dodopayments
       #   @param created_at [Time] The timestamp of when the refund was created in UTC.
       #
       #   @param is_partial [Boolean] If true the refund is a partial refund
+      #
+      #   @param is_refunded_by_ethoca [Boolean] True when Dodo Payments made this refund automatically because of an Ethoca aler
       #
       #   @param payment_id [String] The unique identifier of the payment associated with the refund.
       #

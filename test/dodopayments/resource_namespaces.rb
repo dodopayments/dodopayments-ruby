@@ -3,9 +3,15 @@
 module Dodopayments
   module Test
     module Resources
+      module Addons
+      end
+
       module Blocklist
         module Customers
         end
+      end
+
+      module Brands
       end
 
       module Breakup
@@ -26,6 +32,9 @@ module Dodopayments
       end
 
       module Invoices
+      end
+
+      module Meters
       end
 
       module Payouts

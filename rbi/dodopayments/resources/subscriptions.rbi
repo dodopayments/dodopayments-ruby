@@ -116,12 +116,20 @@ module Dodopayments
       sig do
         params(
           subscription_id: String,
+          locale: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(Dodopayments::Subscription)
       end
       def retrieve(
         # Subscription Id
         subscription_id,
+        # Shows the translated name, description and unit of the catalog entities in this
+        # locale. The value must be a code from `GET /locales`, for example `fr`. A field
+        # with no translation, an unknown code, or no code shows the base text.
+        #
+        # Do not send a text from a localized response back in a create or update request.
+        # The base text then changes to the translated text.
+        locale: nil,
         request_options: {}
       )
       end
@@ -224,6 +232,7 @@ module Dodopayments
           created_at_gte: Time,
           created_at_lte: Time,
           customer_id: String,
+          locale: String,
           page_number: Integer,
           page_size: Integer,
           product_id: String,
@@ -246,6 +255,13 @@ module Dodopayments
         created_at_lte: nil,
         # Filter by customer id
         customer_id: nil,
+        # Shows the translated name, description and unit of the catalog entities in this
+        # locale. The value must be a code from `GET /locales`, for example `fr`. A field
+        # with no translation, an unknown code, or no code shows the base text.
+        #
+        # Do not send a text from a localized response back in a create or update request.
+        # The base text then changes to the translated text.
+        locale: nil,
         # Page number default is 0
         page_number: nil,
         # Page size default is 10 max is 100
@@ -677,8 +693,10 @@ module Dodopayments
       )
       end
 
-      # Creates an invoice-led subscription and a paid $0 invoice for the trial. The
-      # first invoice after the trial bills at `trial_ends_at`.
+      # Creates an invoice-led subscription and a first invoice for the trial. A free
+      # trial gets a paid $0 invoice. A paid trial gets an open invoice for the trial
+      # fee, and the subscription starts when the customer pays it. The first invoice
+      # after the trial bills the full price at `trial_ends_at`.
       sig do
         params(
           collection_method: Dodopayments::CollectionMethod::OrSymbol,
@@ -718,7 +736,8 @@ module Dodopayments
         billing_address: nil,
         # Body param: A saved card of the customer. Automatic charge needs it.
         payment_method_id: nil,
-        # Body param: The terms of the invoices after the trial.
+        # Body param: The terms of the trial fee invoice and of the invoices after the
+        # trial.
         payment_terms: nil,
         # Body param
         quantity: nil,

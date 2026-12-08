@@ -2,6 +2,7 @@ module Dodopayments
   module Models
     type payment =
       {
+        accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         billing: Dodopayments::BillingAddress,
         brand_id: String,
         business_id: String,
@@ -22,6 +23,7 @@ module Dodopayments
         settlement_amount: Integer,
         settlement_currency: Dodopayments::Models::currency,
         subscription_ids: ::Array[String],
+        terms_accepted: bool,
         total_amount: Integer,
         card_exp_month: String?,
         card_exp_year: String?,
@@ -49,6 +51,7 @@ module Dodopayments
         status: Dodopayments::Models::intent_status?,
         subscription_id: String?,
         tax: Integer?,
+        terms_accepted_at: Time?,
         three_ds_flow: Dodopayments::Models::three_ds_flow?,
         three_ds_status: Dodopayments::Models::three_ds_status?,
         three_ds_version: String?,
@@ -56,6 +59,8 @@ module Dodopayments
       }
 
     class Payment < Dodopayments::Internal::Type::BaseModel
+      attr_accessor accepted_policies: ::Array[Dodopayments::AcceptedPolicy]
+
       attr_accessor billing: Dodopayments::BillingAddress
 
       attr_accessor brand_id: String
@@ -95,6 +100,8 @@ module Dodopayments
       attr_accessor settlement_currency: Dodopayments::Models::currency
 
       attr_accessor subscription_ids: ::Array[String]
+
+      attr_accessor terms_accepted: bool
 
       attr_accessor total_amount: Integer
 
@@ -150,6 +157,8 @@ module Dodopayments
 
       attr_accessor tax: Integer?
 
+      attr_accessor terms_accepted_at: Time?
+
       attr_accessor three_ds_flow: Dodopayments::Models::three_ds_flow?
 
       attr_accessor three_ds_status: Dodopayments::Models::three_ds_status?
@@ -159,6 +168,7 @@ module Dodopayments
       attr_accessor updated_at: Time?
 
       def initialize: (
+        accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         billing: Dodopayments::BillingAddress,
         brand_id: String,
         business_id: String,
@@ -179,6 +189,7 @@ module Dodopayments
         settlement_amount: Integer,
         settlement_currency: Dodopayments::Models::currency,
         subscription_ids: ::Array[String],
+        terms_accepted: bool,
         total_amount: Integer,
         ?card_exp_month: String?,
         ?card_exp_year: String?,
@@ -206,6 +217,7 @@ module Dodopayments
         ?status: Dodopayments::Models::intent_status?,
         ?subscription_id: String?,
         ?tax: Integer?,
+        ?terms_accepted_at: Time?,
         ?three_ds_flow: Dodopayments::Models::three_ds_flow?,
         ?three_ds_status: Dodopayments::Models::three_ds_status?,
         ?three_ds_version: String?,
@@ -213,6 +225,7 @@ module Dodopayments
       ) -> void
 
       def to_hash: -> {
+        accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         billing: Dodopayments::BillingAddress,
         brand_id: String,
         business_id: String,
@@ -233,6 +246,7 @@ module Dodopayments
         settlement_amount: Integer,
         settlement_currency: Dodopayments::Models::currency,
         subscription_ids: ::Array[String],
+        terms_accepted: bool,
         total_amount: Integer,
         card_exp_month: String?,
         card_exp_year: String?,
@@ -260,6 +274,7 @@ module Dodopayments
         status: Dodopayments::Models::intent_status?,
         subscription_id: String?,
         tax: Integer?,
+        terms_accepted_at: Time?,
         three_ds_flow: Dodopayments::Models::three_ds_flow?,
         three_ds_status: Dodopayments::Models::three_ds_status?,
         three_ds_version: String?,
@@ -278,16 +293,35 @@ module Dodopayments
         def self?.values: -> ::Array[Dodopayments::Models::Payment::payment_provider]
       end
 
-      type product_cart = { product_id: String, quantity: Integer }
+      type product_cart =
+        {
+          product_id: String,
+          quantity: Integer,
+          addons: ::Array[Dodopayments::AddonCartResponseItem]
+        }
 
       class ProductCart < Dodopayments::Internal::Type::BaseModel
         attr_accessor product_id: String
 
         attr_accessor quantity: Integer
 
-        def initialize: (product_id: String, quantity: Integer) -> void
+        attr_reader addons: ::Array[Dodopayments::AddonCartResponseItem]?
 
-        def to_hash: -> { product_id: String, quantity: Integer }
+        def addons=: (
+          ::Array[Dodopayments::AddonCartResponseItem]
+        ) -> ::Array[Dodopayments::AddonCartResponseItem]
+
+        def initialize: (
+          product_id: String,
+          quantity: Integer,
+          ?addons: ::Array[Dodopayments::AddonCartResponseItem]
+        ) -> void
+
+        def to_hash: -> {
+          product_id: String,
+          quantity: Integer,
+          addons: ::Array[Dodopayments::AddonCartResponseItem]
+        }
       end
     end
   end

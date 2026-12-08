@@ -213,6 +213,9 @@ module Dodopayments
       PAYCO = T.let(:payco, Dodopayments::PaymentMethodTypes::TaggedSymbol)
       SATISPAY =
         T.let(:satispay, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      SPLITIT = T.let(:splitit, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      STRIPE_LINK =
+        T.let(:stripe_link, Dodopayments::PaymentMethodTypes::TaggedSymbol)
 
       sig do
         override.returns(
