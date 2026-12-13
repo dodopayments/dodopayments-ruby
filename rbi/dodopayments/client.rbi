@@ -116,6 +116,9 @@ module Dodopayments
     sig { returns(Dodopayments::Resources::SecurityHistory) }
     attr_reader :security_history
 
+    sig { returns(Dodopayments::Resources::Me) }
+    attr_reader :me
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers
