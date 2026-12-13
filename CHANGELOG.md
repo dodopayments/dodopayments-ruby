@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.42.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.41.0...v2.42.0) (2026-12-13)
+
+
+### Features
+
+* expose GET /me as client.me.retrieve() ([e30cf90](https://github.com/dodopayments/dodopayments-ruby/commit/e30cf9028d6610b1f457080932a06bbe9283d98a))
+* expose GET /me as client.me.retrieve() ([a181763](https://github.com/dodopayments/dodopayments-ruby/commit/a181763f323893baa6c7c1ac2596afe7a124de6b))
+
 ## [2.41.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.40.0...v2.41.0) (2026-12-08)
 
 
