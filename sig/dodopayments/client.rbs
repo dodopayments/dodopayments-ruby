@@ -77,6 +77,8 @@ module Dodopayments
 
     attr_reader security_history: Dodopayments::Resources::SecurityHistory
 
+    attr_reader me: Dodopayments::Resources::Me
+
     private def auth_headers: -> ::Hash[String, String]
 
     def initialize: (
