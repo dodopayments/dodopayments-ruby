@@ -107,6 +107,8 @@ module Dodopayments
 
   class CreateNewCustomer = Dodopayments::Models::CreateNewCustomer
 
+  module CredentialKind = Dodopayments::Models::CredentialKind
+
   class CreditAddedWebhookEvent = Dodopayments::Models::CreditAddedWebhookEvent
 
   class CreditBalanceLowWebhookEvent = Dodopayments::Models::CreditBalanceLowWebhookEvent
@@ -374,6 +376,12 @@ module Dodopayments
   class ManualRetry = Dodopayments::Models::ManualRetry
 
   class ManualRetryState = Dodopayments::Models::ManualRetryState
+
+  class MeCredential = Dodopayments::Models::MeCredential
+
+  class MeResponse = Dodopayments::Models::MeResponse
+
+  class MeRetrieveParams = Dodopayments::Models::MeRetrieveParams
 
   Metadata: Dodopayments::Internal::Type::Converter
 

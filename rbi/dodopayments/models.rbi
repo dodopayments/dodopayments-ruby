@@ -118,6 +118,8 @@ module Dodopayments
 
   CreateNewCustomer = Dodopayments::Models::CreateNewCustomer
 
+  CredentialKind = Dodopayments::Models::CredentialKind
+
   CreditAddedWebhookEvent = Dodopayments::Models::CreditAddedWebhookEvent
 
   CreditBalanceLowWebhookEvent =
@@ -424,6 +426,12 @@ module Dodopayments
   ManualRetry = Dodopayments::Models::ManualRetry
 
   ManualRetryState = Dodopayments::Models::ManualRetryState
+
+  MeCredential = Dodopayments::Models::MeCredential
+
+  MeResponse = Dodopayments::Models::MeResponse
+
+  MeRetrieveParams = Dodopayments::Models::MeRetrieveParams
 
   Metadata =
     T.let(

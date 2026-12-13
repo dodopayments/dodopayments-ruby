@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type me_response =
+      {
+        business_id: String,
+        credential: Dodopayments::MeCredential,
+        live_mode: bool,
+        business_name: String?
+      }
+
+    class MeResponse < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor credential: Dodopayments::MeCredential
+
+      attr_accessor live_mode: bool
+
+      attr_accessor business_name: String?
+
+      def initialize: (
+        business_id: String,
+        credential: Dodopayments::MeCredential,
+        live_mode: bool,
+        ?business_name: String?
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        credential: Dodopayments::MeCredential,
+        live_mode: bool,
+        business_name: String?
+      }
+    end
+  end
+end
