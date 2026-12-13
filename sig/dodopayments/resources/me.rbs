@@ -1,0 +1,11 @@
+module Dodopayments
+  module Resources
+    class Me
+      def retrieve: (
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::MeResponse
+
+      def initialize: (client: Dodopayments::Client) -> void
+    end
+  end
+end
