@@ -18,6 +18,7 @@ module Dodopayments
           price_tiers:
             T.nilable(T::Array[Dodopayments::AddonPriceTier::OrHash]),
           pricing_model: Dodopayments::AddonPricingModel::OrSymbol,
+          trial_billing: Dodopayments::AddonTrialBilling::OrSymbol,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(Dodopayments::AddonResponse)
       end
@@ -46,6 +47,10 @@ module Dodopayments
         price_tiers: nil,
         # The pricing model of the addon. The default is `flat`.
         pricing_model: nil,
+        # When the addon bills in a trial of its subscription. `at_trial_end` (the
+        # default) bills it with the plan at the trial end. `upfront` charges it at signup
+        # and at each change in the trial, for the time until the trial end.
+        trial_billing: nil,
         request_options: {}
       )
       end
@@ -85,6 +90,7 @@ module Dodopayments
             T.nilable(T::Array[Dodopayments::AddonPriceTier::OrHash]),
           pricing_model: T.nilable(Dodopayments::AddonPricingModel::OrSymbol),
           tax_category: T.nilable(Dodopayments::TaxCategory::OrSymbol),
+          trial_billing: T.nilable(Dodopayments::AddonTrialBilling::OrSymbol),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(Dodopayments::AddonResponse)
       end
@@ -119,6 +125,10 @@ module Dodopayments
         pricing_model: nil,
         # Tax category of the Addon.
         tax_category: nil,
+        # When the addon bills in a trial of its subscription. Omit it to keep the current
+        # value. A change applies to new signups and later changes, not to complete
+        # charges.
+        trial_billing: nil,
         request_options: {}
       )
       end

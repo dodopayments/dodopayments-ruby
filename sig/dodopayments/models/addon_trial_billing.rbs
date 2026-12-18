@@ -1,0 +1,14 @@
+module Dodopayments
+  module Models
+    type addon_trial_billing = :at_trial_end | :upfront
+
+    module AddonTrialBilling
+      extend Dodopayments::Internal::Type::Enum
+
+      AT_TRIAL_END: :at_trial_end
+      UPFRONT: :upfront
+
+      def self?.values: -> ::Array[Dodopayments::Models::addon_trial_billing]
+    end
+  end
+end

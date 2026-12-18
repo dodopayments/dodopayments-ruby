@@ -25,6 +25,13 @@ module Dodopayments
         sig { params(customer_id: String).void }
         attr_writer :customer_id
 
+        # Filter by the ID of the license key on the platform that you used before Dodo
+        sig { returns(T.nilable(String)) }
+        attr_reader :external_license_id
+
+        sig { params(external_license_id: String).void }
+        attr_writer :external_license_id
+
         # Page number (default 0)
         sig { returns(T.nilable(Integer)) }
         attr_reader :page_number
@@ -61,6 +68,7 @@ module Dodopayments
           params(
             id: String,
             customer_id: String,
+            external_license_id: String,
             page_number: Integer,
             page_size: Integer,
             status:
@@ -72,6 +80,8 @@ module Dodopayments
           id:,
           # Filter by customer ID
           customer_id: nil,
+          # Filter by the ID of the license key on the platform that you used before Dodo
+          external_license_id: nil,
           # Page number (default 0)
           page_number: nil,
           # Page size (default 10, max 100)
@@ -87,6 +97,7 @@ module Dodopayments
             {
               id: String,
               customer_id: String,
+              external_license_id: String,
               page_number: Integer,
               page_size: Integer,
               status:

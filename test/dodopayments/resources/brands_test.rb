@@ -90,7 +90,8 @@ class Dodopayments::Test::Resources::BrandsTest < Dodopayments::Test::ResourceTe
 
     assert_pattern do
       response => {
-        items: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Brand])
+        items: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Brand]),
+        website_domains: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::BrandListResponse::WebsiteDomain]) | nil
       }
     end
   end
@@ -109,6 +110,7 @@ class Dodopayments::Test::Resources::BrandsTest < Dodopayments::Test::ResourceTe
         collections_moved: Integer,
         products_moved: Integer,
         subscriptions_moved: Integer,
+        website_domains_moved: Integer,
         moved_to_brand_id: String | nil
       }
     end

@@ -11,7 +11,7 @@ module Dodopayments
       # @!attribute data
       #   The latest data at the time of delivery attempt
       #
-      #   @return [Dodopayments::Models::WebhookPayload::Data::Payment, Dodopayments::Models::WebhookPayload::Data::Subscription, Dodopayments::Models::WebhookPayload::Data::Refund, Dodopayments::Models::WebhookPayload::Data::Dispute, Dodopayments::Models::WebhookPayload::Data::LicenseKey, Dodopayments::Models::WebhookPayload::Data::Payout, Dodopayments::Models::WebhookPayload::Data::CreditLedgerEntry, Dodopayments::Models::WebhookPayload::Data::CreditBalanceLow, Dodopayments::Models::WebhookPayload::Data::AbandonedCheckout, Dodopayments::Models::WebhookPayload::Data::DunningAttempt, Dodopayments::Models::WebhookPayload::Data::EntitlementGrant, Dodopayments::Models::WebhookPayload::Data::Invoice]
+      #   @return [Dodopayments::Models::WebhookPayload::Data::Payment, Dodopayments::Models::WebhookPayload::Data::Subscription, Dodopayments::Models::WebhookPayload::Data::Refund, Dodopayments::Models::WebhookPayload::Data::Dispute, Dodopayments::Models::WebhookPayload::Data::LicenseKey, Dodopayments::Models::WebhookPayload::Data::Payout, Dodopayments::Models::WebhookPayload::Data::CreditLedgerEntry, Dodopayments::Models::WebhookPayload::Data::CreditBalanceLow, Dodopayments::Models::WebhookPayload::Data::CreditAutoTopUp, Dodopayments::Models::WebhookPayload::Data::AbandonedCheckout, Dodopayments::Models::WebhookPayload::Data::DunningAttempt, Dodopayments::Models::WebhookPayload::Data::EntitlementGrant, Dodopayments::Models::WebhookPayload::Data::Invoice, Dodopayments::Models::WebhookPayload::Data::CheckoutSessionBlocked]
       required :data, union: -> { Dodopayments::WebhookPayload::Data }
 
       # @!attribute timestamp
@@ -33,7 +33,7 @@ module Dodopayments
       #
       #   @param business_id [String]
       #
-      #   @param data [Dodopayments::Models::WebhookPayload::Data::Payment, Dodopayments::Models::WebhookPayload::Data::Subscription, Dodopayments::Models::WebhookPayload::Data::Refund, Dodopayments::Models::WebhookPayload::Data::Dispute, Dodopayments::Models::WebhookPayload::Data::LicenseKey, Dodopayments::Models::WebhookPayload::Data::Payout, Dodopayments::Models::WebhookPayload::Data::CreditLedgerEntry, Dodopayments::Models::WebhookPayload::Data::CreditBalanceLow, Dodopayments::Models::WebhookPayload::Data::AbandonedCheckout, Dodopayments::Models::WebhookPayload::Data::DunningAttempt, Dodopayments::Models::WebhookPayload::Data::EntitlementGrant, Dodopayments::Models::WebhookPayload::Data::Invoice] The latest data at the time of delivery attempt
+      #   @param data [Dodopayments::Models::WebhookPayload::Data::Payment, Dodopayments::Models::WebhookPayload::Data::Subscription, Dodopayments::Models::WebhookPayload::Data::Refund, Dodopayments::Models::WebhookPayload::Data::Dispute, Dodopayments::Models::WebhookPayload::Data::LicenseKey, Dodopayments::Models::WebhookPayload::Data::Payout, Dodopayments::Models::WebhookPayload::Data::CreditLedgerEntry, Dodopayments::Models::WebhookPayload::Data::CreditBalanceLow, Dodopayments::Models::WebhookPayload::Data::CreditAutoTopUp, Dodopayments::Models::WebhookPayload::Data::AbandonedCheckout, Dodopayments::Models::WebhookPayload::Data::DunningAttempt, Dodopayments::Models::WebhookPayload::Data::EntitlementGrant, Dodopayments::Models::WebhookPayload::Data::Invoice, Dodopayments::Models::WebhookPayload::Data::CheckoutSessionBlocked] The latest data at the time of delivery attempt
       #
       #   @param timestamp [Time] The timestamp of when the event occurred (not necessarily the same of when it wa
       #
@@ -65,6 +65,8 @@ module Dodopayments
 
         variant :CreditBalanceLow, -> { Dodopayments::WebhookPayload::Data::CreditBalanceLow }
 
+        variant :CreditAutoTopUp, -> { Dodopayments::WebhookPayload::Data::CreditAutoTopUp }
+
         variant :AbandonedCheckout, -> { Dodopayments::WebhookPayload::Data::AbandonedCheckout }
 
         variant :DunningAttempt, -> { Dodopayments::WebhookPayload::Data::DunningAttempt }
@@ -75,6 +77,8 @@ module Dodopayments
 
         # An invoice-led invoice. Every read and every `invoice.*` webhook uses this schema.
         variant :Invoice, -> { Dodopayments::WebhookPayload::Data::Invoice }
+
+        variant :CheckoutSessionBlocked, -> { Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked }
 
         class Payment < Dodopayments::Models::Payment
           # @!attribute payload_type
@@ -395,6 +399,97 @@ module Dodopayments
           #   @param payload_type [Symbol, :CreditBalanceLow]
         end
 
+        class CreditAutoTopUp < Dodopayments::Internal::Type::BaseModel
+          # @!attribute brand_id
+          #   Brand id of the subscription
+          #
+          #   @return [String]
+          required :brand_id, String
+
+          # @!attribute credit_entitlement_id
+          #
+          #   @return [String]
+          required :credit_entitlement_id, String
+
+          # @!attribute credit_entitlement_name
+          #
+          #   @return [String]
+          required :credit_entitlement_name, String
+
+          # @!attribute customer_id
+          #
+          #   @return [String]
+          required :customer_id, String
+
+          # @!attribute payload_type
+          #
+          #   @return [Symbol, :CreditAutoTopUp]
+          required :payload_type, const: :CreditAutoTopUp
+
+          # @!attribute subscription_id
+          #
+          #   @return [String]
+          required :subscription_id, String
+
+          # @!attribute amount
+          #   The charged amount in minor units of `currency`.
+          #
+          #   @return [Integer, nil]
+          optional :amount, Integer, nil?: true
+
+          # @!attribute credits
+          #   The credits of the refill. Null when no charge was written.
+          #
+          #   @return [String, nil]
+          optional :credits, String, nil?: true
+
+          # @!attribute currency
+          #
+          #   @return [Symbol, Dodopayments::Models::Currency, nil]
+          optional :currency, enum: -> { Dodopayments::Currency }, nil?: true
+
+          # @!attribute failure_reason
+          #   The reason of the processor for a failed charge.
+          #
+          #   @return [String, nil]
+          optional :failure_reason, String, nil?: true
+
+          # @!attribute invoice_id
+          #
+          #   @return [String, nil]
+          optional :invoice_id, String, nil?: true
+
+          # @!attribute payment_id
+          #
+          #   @return [String, nil]
+          optional :payment_id, String, nil?: true
+
+          # @!method initialize(brand_id:, credit_entitlement_id:, credit_entitlement_name:, customer_id:, subscription_id:, amount: nil, credits: nil, currency: nil, failure_reason: nil, invoice_id: nil, payment_id: nil, payload_type: :CreditAutoTopUp)
+          #   @param brand_id [String] Brand id of the subscription
+          #
+          #   @param credit_entitlement_id [String]
+          #
+          #   @param credit_entitlement_name [String]
+          #
+          #   @param customer_id [String]
+          #
+          #   @param subscription_id [String]
+          #
+          #   @param amount [Integer, nil] The charged amount in minor units of `currency`.
+          #
+          #   @param credits [String, nil] The credits of the refill. Null when no charge was written.
+          #
+          #   @param currency [Symbol, Dodopayments::Models::Currency, nil]
+          #
+          #   @param failure_reason [String, nil] The reason of the processor for a failed charge.
+          #
+          #   @param invoice_id [String, nil]
+          #
+          #   @param payment_id [String, nil]
+          #
+          #   @param payload_type [Symbol, :CreditAutoTopUp]
+        end
+
         class AbandonedCheckout < Dodopayments::Internal::Type::BaseModel
           # @!attribute abandoned_at
           #
@@ -591,8 +686,50 @@ module Dodopayments
           #   @param payload_type [Symbol, :Invoice]
         end
 
+        class CheckoutSessionBlocked < Dodopayments::Internal::Type::BaseModel
+          # @!attribute checkout_session_id
+          #
+          #   @return [String]
+          required :checkout_session_id, String
+
+          # @!attribute message
+          #   The reason that the checkout cannot start a live payment.
+          #
+          #   @return [String]
+          required :message, String
+
+          # @!attribute payload_type
+          #
+          #   @return [Symbol, :CheckoutSessionBlocked]
+          required :payload_type, const: :CheckoutSessionBlocked
+
+          # @!attribute domain
+          #   The origin host that the session has when Dodo Payments sends the webhook. When
+          #   the host of `return_url` is the reason, it is that host, and `message` tells
+          #   this. Null when the checkout has no host, or has a host of Dodo Payments, a host
+          #   of a site for links (for example `l.instagram.com`) or a private address. After
+          #   the refusal, a page load from a different site can set the host, if the session
+          #   had no host or a host of Dodo Payments.
+          #
+          #   @return [String, nil]
+          optional :domain, String, nil?: true
+
+          # @!method initialize(checkout_session_id:, message:, domain: nil, payload_type: :CheckoutSessionBlocked)
+          #   Some parameter documentations has been truncated, see
+          #   {Dodopayments::Models::WebhookPayload::Data::CheckoutSessionBlocked} for more
+          #   details.
+          #
+          #   @param checkout_session_id [String]
+          #
+          #   @param message [String] The reason that the checkout cannot start a live payment.
+          #
+          #   @param domain [String, nil] The origin host that the session has when Dodo Payments sends the webhook. When
+          #
+          #   @param payload_type [Symbol, :CheckoutSessionBlocked]
+        end
+
         # @!method self.variants
-        #   @return [Array(Dodopayments::Models::WebhookPayload::Data::Payment, Dodopayments::Models::WebhookPayload::Data::Subscription, Dodopayments::Models::WebhookPayload::Data::Refund, Dodopayments::Models::WebhookPayload::Data::Dispute, Dodopayments::Models::WebhookPayload::Data::LicenseKey, Dodopayments::Models::WebhookPayload::Data::Payout, Dodopayments::Models::WebhookPayload::Data::CreditLedgerEntry, Dodopayments::Models::WebhookPayload::Data::CreditBalanceLow, Dodopayments::Models::WebhookPayload::Data::AbandonedCheckout, Dodopayments::Models::WebhookPayload::Data::DunningAttempt, Dodopayments::Models::WebhookPayload::Data::EntitlementGrant, Dodopayments::Models::WebhookPayload::Data::Invoice)]
+        #   @return [Array(Dodopayments::Models::WebhookPayload::Data::Payment, Dodopayments::Models::WebhookPayload::Data::Subscription, Dodopayments::Models::WebhookPayload::Data::Refund, Dodopayments::Models::WebhookPayload::Data::Dispute, Dodopayments::Models::WebhookPayload::Data::LicenseKey, Dodopayments::Models::WebhookPayload::Data::Payout, Dodopayments::Models::WebhookPayload::Data::CreditLedgerEntry, Dodopayments::Models::WebhookPayload::Data::CreditBalanceLow, Dodopayments::Models::WebhookPayload::Data::CreditAutoTopUp, Dodopayments::Models::WebhookPayload::Data::AbandonedCheckout, Dodopayments::Models::WebhookPayload::Data::DunningAttempt, Dodopayments::Models::WebhookPayload::Data::EntitlementGrant, Dodopayments::Models::WebhookPayload::Data::Invoice, Dodopayments::Models::WebhookPayload::Data::CheckoutSessionBlocked)]
       end
     end
   end
