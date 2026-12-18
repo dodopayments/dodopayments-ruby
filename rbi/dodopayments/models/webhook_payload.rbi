@@ -23,10 +23,12 @@ module Dodopayments
             Dodopayments::WebhookPayload::Data::Payout,
             Dodopayments::WebhookPayload::Data::CreditLedgerEntry,
             Dodopayments::WebhookPayload::Data::CreditBalanceLow,
+            Dodopayments::WebhookPayload::Data::CreditAutoTopUp,
             Dodopayments::WebhookPayload::Data::AbandonedCheckout,
             Dodopayments::WebhookPayload::Data::DunningAttempt,
             Dodopayments::WebhookPayload::Data::EntitlementGrant,
-            Dodopayments::WebhookPayload::Data::Invoice
+            Dodopayments::WebhookPayload::Data::Invoice,
+            Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked
           )
         )
       end
@@ -54,10 +56,12 @@ module Dodopayments
               Dodopayments::WebhookPayload::Data::Payout::OrHash,
               Dodopayments::WebhookPayload::Data::CreditLedgerEntry::OrHash,
               Dodopayments::WebhookPayload::Data::CreditBalanceLow::OrHash,
+              Dodopayments::WebhookPayload::Data::CreditAutoTopUp::OrHash,
               Dodopayments::WebhookPayload::Data::AbandonedCheckout::OrHash,
               Dodopayments::WebhookPayload::Data::DunningAttempt::OrHash,
               Dodopayments::WebhookPayload::Data::EntitlementGrant::OrHash,
-              Dodopayments::WebhookPayload::Data::Invoice::OrHash
+              Dodopayments::WebhookPayload::Data::Invoice::OrHash,
+              Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked::OrHash
             ),
           timestamp: Time,
           type: Dodopayments::WebhookEventType::OrSymbol
@@ -89,10 +93,12 @@ module Dodopayments
                 Dodopayments::WebhookPayload::Data::Payout,
                 Dodopayments::WebhookPayload::Data::CreditLedgerEntry,
                 Dodopayments::WebhookPayload::Data::CreditBalanceLow,
+                Dodopayments::WebhookPayload::Data::CreditAutoTopUp,
                 Dodopayments::WebhookPayload::Data::AbandonedCheckout,
                 Dodopayments::WebhookPayload::Data::DunningAttempt,
                 Dodopayments::WebhookPayload::Data::EntitlementGrant,
-                Dodopayments::WebhookPayload::Data::Invoice
+                Dodopayments::WebhookPayload::Data::Invoice,
+                Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked
               ),
             timestamp: Time,
             type: Dodopayments::WebhookEventType::OrSymbol
@@ -117,10 +123,12 @@ module Dodopayments
               Dodopayments::WebhookPayload::Data::Payout,
               Dodopayments::WebhookPayload::Data::CreditLedgerEntry,
               Dodopayments::WebhookPayload::Data::CreditBalanceLow,
+              Dodopayments::WebhookPayload::Data::CreditAutoTopUp,
               Dodopayments::WebhookPayload::Data::AbandonedCheckout,
               Dodopayments::WebhookPayload::Data::DunningAttempt,
               Dodopayments::WebhookPayload::Data::EntitlementGrant,
-              Dodopayments::WebhookPayload::Data::Invoice
+              Dodopayments::WebhookPayload::Data::Invoice,
+              Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked
             )
           end
 
@@ -592,6 +600,113 @@ module Dodopayments
           end
         end
 
+        class CreditAutoTopUp < Dodopayments::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Dodopayments::WebhookPayload::Data::CreditAutoTopUp,
+                Dodopayments::Internal::AnyHash
+              )
+            end
+
+          # Brand id of the subscription
+          sig { returns(String) }
+          attr_accessor :brand_id
+
+          sig { returns(String) }
+          attr_accessor :credit_entitlement_id
+
+          sig { returns(String) }
+          attr_accessor :credit_entitlement_name
+
+          sig { returns(String) }
+          attr_accessor :customer_id
+
+          sig { returns(Symbol) }
+          attr_accessor :payload_type
+
+          sig { returns(String) }
+          attr_accessor :subscription_id
+
+          # The charged amount in minor units of `currency`.
+          sig { returns(T.nilable(Integer)) }
+          attr_accessor :amount
+
+          # The credits of the refill. Null when no charge was written.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :credits
+
+          sig { returns(T.nilable(Dodopayments::Currency::OrSymbol)) }
+          attr_accessor :currency
+
+          # The reason of the processor for a failed charge.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :failure_reason
+
+          sig { returns(T.nilable(String)) }
+          attr_accessor :invoice_id
+
+          sig { returns(T.nilable(String)) }
+          attr_accessor :payment_id
+
+          sig do
+            params(
+              brand_id: String,
+              credit_entitlement_id: String,
+              credit_entitlement_name: String,
+              customer_id: String,
+              subscription_id: String,
+              amount: T.nilable(Integer),
+              credits: T.nilable(String),
+              currency: T.nilable(Dodopayments::Currency::OrSymbol),
+              failure_reason: T.nilable(String),
+              invoice_id: T.nilable(String),
+              payment_id: T.nilable(String),
+              payload_type: Symbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # Brand id of the subscription
+            brand_id:,
+            credit_entitlement_id:,
+            credit_entitlement_name:,
+            customer_id:,
+            subscription_id:,
+            # The charged amount in minor units of `currency`.
+            amount: nil,
+            # The credits of the refill. Null when no charge was written.
+            credits: nil,
+            currency: nil,
+            # The reason of the processor for a failed charge.
+            failure_reason: nil,
+            invoice_id: nil,
+            payment_id: nil,
+            payload_type: :CreditAutoTopUp
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                brand_id: String,
+                credit_entitlement_id: String,
+                credit_entitlement_name: String,
+                customer_id: String,
+                payload_type: Symbol,
+                subscription_id: String,
+                amount: T.nilable(Integer),
+                credits: T.nilable(String),
+                currency: T.nilable(Dodopayments::Currency::OrSymbol),
+                failure_reason: T.nilable(String),
+                invoice_id: T.nilable(String),
+                payment_id: T.nilable(String)
+              }
+            )
+          end
+          def to_hash
+          end
+        end
+
         class AbandonedCheckout < Dodopayments::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
@@ -973,6 +1088,71 @@ module Dodopayments
           end
 
           sig { override.returns({ payload_type: Symbol }) }
+          def to_hash
+          end
+        end
+
+        class CheckoutSessionBlocked < Dodopayments::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked,
+                Dodopayments::Internal::AnyHash
+              )
+            end
+
+          sig { returns(String) }
+          attr_accessor :checkout_session_id
+
+          # The reason that the checkout cannot start a live payment.
+          sig { returns(String) }
+          attr_accessor :message
+
+          sig { returns(Symbol) }
+          attr_accessor :payload_type
+
+          # The origin host that the session has when Dodo Payments sends the webhook. When
+          # the host of `return_url` is the reason, it is that host, and `message` tells
+          # this. Null when the checkout has no host, or has a host of Dodo Payments, a host
+          # of a site for links (for example `l.instagram.com`) or a private address. After
+          # the refusal, a page load from a different site can set the host, if the session
+          # had no host or a host of Dodo Payments.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :domain
+
+          sig do
+            params(
+              checkout_session_id: String,
+              message: String,
+              domain: T.nilable(String),
+              payload_type: Symbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            checkout_session_id:,
+            # The reason that the checkout cannot start a live payment.
+            message:,
+            # The origin host that the session has when Dodo Payments sends the webhook. When
+            # the host of `return_url` is the reason, it is that host, and `message` tells
+            # this. Null when the checkout has no host, or has a host of Dodo Payments, a host
+            # of a site for links (for example `l.instagram.com`) or a private address. After
+            # the refusal, a page load from a different site can set the host, if the session
+            # had no host or a host of Dodo Payments.
+            domain: nil,
+            payload_type: :CheckoutSessionBlocked
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                checkout_session_id: String,
+                message: String,
+                payload_type: Symbol,
+                domain: T.nilable(String)
+              }
+            )
+          end
           def to_hash
           end
         end

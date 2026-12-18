@@ -51,7 +51,7 @@ module Dodopayments
       sig { params(page_size: Integer).void }
       attr_writer :page_size
 
-      # Filter by product restriction (only discounts that apply to this product)
+      # Filter by restriction: only the discounts that list this product ID or add-on ID
       sig { returns(T.nilable(String)) }
       attr_reader :product_id
 
@@ -82,7 +82,7 @@ module Dodopayments
         page_number: nil,
         # Page size (default = 10, max = 100).
         page_size: nil,
-        # Filter by product restriction (only discounts that apply to this product)
+        # Filter by restriction: only the discounts that list this product ID or add-on ID
         product_id: nil,
         request_options: {}
       )

@@ -10,7 +10,8 @@ module Dodopayments
         min_quantity: Integer,
         price: Integer?,
         price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
-        pricing_model: Dodopayments::Models::addon_pricing_model
+        pricing_model: Dodopayments::Models::addon_pricing_model,
+        trial_billing: Dodopayments::Models::addon_trial_billing
       }
       & Dodopayments::Internal::Type::request_parameters
 
@@ -42,6 +43,12 @@ module Dodopayments
         Dodopayments::Models::addon_pricing_model
       ) -> Dodopayments::Models::addon_pricing_model
 
+      attr_reader trial_billing: Dodopayments::Models::addon_trial_billing?
+
+      def trial_billing=: (
+        Dodopayments::Models::addon_trial_billing
+      ) -> Dodopayments::Models::addon_trial_billing
+
       def initialize: (
         currency: Dodopayments::Models::currency,
         name: String,
@@ -52,6 +59,7 @@ module Dodopayments
         ?price: Integer?,
         ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
         ?pricing_model: Dodopayments::Models::addon_pricing_model,
+        ?trial_billing: Dodopayments::Models::addon_trial_billing,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
@@ -65,6 +73,7 @@ module Dodopayments
         price: Integer?,
         price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
         pricing_model: Dodopayments::Models::addon_pricing_model,
+        trial_billing: Dodopayments::Models::addon_trial_billing,
         request_options: Dodopayments::RequestOptions
       }
     end

@@ -193,6 +193,21 @@ module Dodopayments
       sig { returns(T.nilable(Integer)) }
       attr_accessor :trial_amount
 
+      # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+      # usage at once. Represented in the lowest denomination of the subscription
+      # currency. `null` when the subscription has no usage threshold.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :usage_threshold_amount
+
+      # The subscription status after a failed threshold payment. `null` when the
+      # subscription has no usage threshold.
+      sig do
+        returns(
+          T.nilable(Dodopayments::UsageThresholdFailureAction::TaggedSymbol)
+        )
+      end
+      attr_accessor :usage_threshold_failure_action
+
       # Response struct representing subscription details
       sig do
         params(
@@ -238,7 +253,10 @@ module Dodopayments
           scheduled_change:
             T.nilable(Dodopayments::ScheduledPlanChange::OrHash),
           tax_id: T.nilable(String),
-          trial_amount: T.nilable(Integer)
+          trial_amount: T.nilable(Integer),
+          usage_threshold_amount: T.nilable(Integer),
+          usage_threshold_failure_action:
+            T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -321,7 +339,14 @@ module Dodopayments
         # Per-unit trial amount after discounts, snapshotted at subscription creation
         # (price currency minor units, pre-quantity, pre-tax). Null for a free trial or no
         # trial.
-        trial_amount: nil
+        trial_amount: nil,
+        # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+        # usage at once. Represented in the lowest denomination of the subscription
+        # currency. `null` when the subscription has no usage threshold.
+        usage_threshold_amount: nil,
+        # The subscription status after a failed threshold payment. `null` when the
+        # subscription has no usage threshold.
+        usage_threshold_failure_action: nil
       )
       end
 
@@ -370,7 +395,10 @@ module Dodopayments
             product_name: T.nilable(String),
             scheduled_change: T.nilable(Dodopayments::ScheduledPlanChange),
             tax_id: T.nilable(String),
-            trial_amount: T.nilable(Integer)
+            trial_amount: T.nilable(Integer),
+            usage_threshold_amount: T.nilable(Integer),
+            usage_threshold_failure_action:
+              T.nilable(Dodopayments::UsageThresholdFailureAction::TaggedSymbol)
           }
         )
       end

@@ -1,0 +1,45 @@
+module Dodopayments
+  module Models
+    type applied_discount =
+      {
+        amount: Integer,
+        amount_saved: Integer,
+        code: String,
+        discount_id: String,
+        type: Dodopayments::Models::discount_type,
+        cycles: Integer?
+      }
+
+    class AppliedDiscount < Dodopayments::Internal::Type::BaseModel
+      attr_accessor amount: Integer
+
+      attr_accessor amount_saved: Integer
+
+      attr_accessor code: String
+
+      attr_accessor discount_id: String
+
+      attr_accessor type: Dodopayments::Models::discount_type
+
+      attr_accessor cycles: Integer?
+
+      def initialize: (
+        amount: Integer,
+        amount_saved: Integer,
+        code: String,
+        discount_id: String,
+        type: Dodopayments::Models::discount_type,
+        ?cycles: Integer?
+      ) -> void
+
+      def to_hash: -> {
+        amount: Integer,
+        amount_saved: Integer,
+        code: String,
+        discount_id: String,
+        type: Dodopayments::Models::discount_type,
+        cycles: Integer?
+      }
+    end
+  end
+end

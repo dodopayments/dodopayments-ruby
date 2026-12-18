@@ -88,7 +88,9 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         payment_terms_days: Integer | nil,
         scheduled_change: Dodopayments::ScheduledPlanChange | nil,
         tax_id: String | nil,
-        trial_amount: Integer | nil
+        trial_amount: Integer | nil,
+        usage_threshold_amount: Integer | nil,
+        usage_threshold_failure_action: Dodopayments::UsageThresholdFailureAction | nil
       }
     end
   end
@@ -145,7 +147,9 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         payment_terms_days: Integer | nil,
         scheduled_change: Dodopayments::ScheduledPlanChange | nil,
         tax_id: String | nil,
-        trial_amount: Integer | nil
+        trial_amount: Integer | nil,
+        usage_threshold_amount: Integer | nil,
+        usage_threshold_failure_action: Dodopayments::UsageThresholdFailureAction | nil
       }
     end
   end
@@ -201,7 +205,9 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         product_name: String | nil,
         scheduled_change: Dodopayments::ScheduledPlanChange | nil,
         tax_id: String | nil,
-        trial_amount: Integer | nil
+        trial_amount: Integer | nil,
+        usage_threshold_amount: Integer | nil,
+        usage_threshold_failure_action: Dodopayments::UsageThresholdFailureAction | nil
       }
     end
   end
@@ -269,7 +275,8 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
     assert_pattern do
       response => {
         immediate_charge: Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge,
-        new_plan: Dodopayments::Subscription
+        new_plan: Dodopayments::Subscription,
+        future_payments: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::FuturePayment]) | nil
       }
     end
   end

@@ -8,7 +8,8 @@ module Dodopayments
           key: String,
           status: Dodopayments::Models::license_key_status,
           activations_limit: Integer?,
-          expires_at: Time?
+          expires_at: Time?,
+          external_license_id: String?
         }
 
       class LicenseKeyGrant < Dodopayments::Internal::Type::BaseModel
@@ -24,13 +25,16 @@ module Dodopayments
 
         attr_accessor expires_at: Time?
 
+        attr_accessor external_license_id: String?
+
         def initialize: (
           id: String,
           activations_used: Integer,
           key: String,
           status: Dodopayments::Models::license_key_status,
           ?activations_limit: Integer?,
-          ?expires_at: Time?
+          ?expires_at: Time?,
+          ?external_license_id: String?
         ) -> void
 
         def to_hash: -> {
@@ -39,7 +43,8 @@ module Dodopayments
           key: String,
           status: Dodopayments::Models::license_key_status,
           activations_limit: Integer?,
-          expires_at: Time?
+          expires_at: Time?,
+          external_license_id: String?
         }
       end
     end

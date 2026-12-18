@@ -3,7 +3,8 @@ module Dodopayments
     type subscription_preview_change_plan_response =
       {
         immediate_charge: Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge,
-        new_plan: Dodopayments::Subscription
+        new_plan: Dodopayments::Subscription,
+        future_payments: ::Array[Dodopayments::FuturePayment]?
       }
 
     class SubscriptionPreviewChangePlanResponse < Dodopayments::Internal::Type::BaseModel
@@ -11,14 +12,18 @@ module Dodopayments
 
       attr_accessor new_plan: Dodopayments::Subscription
 
+      attr_accessor future_payments: ::Array[Dodopayments::FuturePayment]?
+
       def initialize: (
         immediate_charge: Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge,
-        new_plan: Dodopayments::Subscription
+        new_plan: Dodopayments::Subscription,
+        ?future_payments: ::Array[Dodopayments::FuturePayment]?
       ) -> void
 
       def to_hash: -> {
         immediate_charge: Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge,
-        new_plan: Dodopayments::Subscription
+        new_plan: Dodopayments::Subscription,
+        future_payments: ::Array[Dodopayments::FuturePayment]?
       }
 
       type immediate_charge =
@@ -141,6 +146,7 @@ module Dodopayments
               type: :addon,
               unit_price: Integer,
               description: String?,
+              line_total: Integer?,
               price_breakdown: Dodopayments::PriceBreakdown?,
               tax: Integer?
             }
@@ -170,6 +176,8 @@ module Dodopayments
 
             attr_accessor description: String?
 
+            attr_accessor line_total: Integer?
+
             attr_accessor price_breakdown: Dodopayments::PriceBreakdown?
 
             attr_accessor tax: Integer?
@@ -186,6 +194,7 @@ module Dodopayments
               tax_rate: Float,
               unit_price: Integer,
               ?description: String?,
+              ?line_total: Integer?,
               ?price_breakdown: Dodopayments::PriceBreakdown?,
               ?tax: Integer?,
               ?type: :addon
@@ -204,6 +213,7 @@ module Dodopayments
               type: :addon,
               unit_price: Integer,
               description: String?,
+              line_total: Integer?,
               price_breakdown: Dodopayments::PriceBreakdown?,
               tax: Integer?
             }

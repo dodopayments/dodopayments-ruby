@@ -60,6 +60,12 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::TaxCategory]
       required :tax_category, enum: -> { Dodopayments::TaxCategory }
 
+      # @!attribute trial_billing
+      #   When the addon bills in a trial of its subscription.
+      #
+      #   @return [Symbol, Dodopayments::Models::AddonTrialBilling]
+      required :trial_billing, enum: -> { Dodopayments::AddonTrialBilling }
+
       # @!attribute updated_at
       #   Updated time
       #
@@ -93,7 +99,7 @@ module Dodopayments
                -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AddonPriceTier] },
                nil?: true
 
-      # @!method initialize(id:, business_id:, created_at:, currency:, min_quantity:, name:, price:, pricing_model:, tax_category:, updated_at:, description: nil, image: nil, max_quantity: nil, price_tiers: nil)
+      # @!method initialize(id:, business_id:, created_at:, currency:, min_quantity:, name:, price:, pricing_model:, tax_category:, trial_billing:, updated_at:, description: nil, image: nil, max_quantity: nil, price_tiers: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::AddonResponse} for more details.
       #
@@ -114,6 +120,8 @@ module Dodopayments
       #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel] The pricing model of the addon.
       #
       #   @param tax_category [Symbol, Dodopayments::Models::TaxCategory] Tax category applied to this Addon
+      #
+      #   @param trial_billing [Symbol, Dodopayments::Models::AddonTrialBilling] When the addon bills in a trial of its subscription.
       #
       #   @param updated_at [Time] Updated time
       #

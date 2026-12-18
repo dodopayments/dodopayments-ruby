@@ -25,6 +25,7 @@ class Dodopayments::Test::Resources::LicenseKeysTest < Dodopayments::Test::Resou
         status: Dodopayments::LicenseKeyStatus,
         activations_limit: Integer | nil,
         expires_at: Time | nil,
+        external_license_id: String | nil,
         payment_id: String | nil,
         subscription_id: String | nil
       }
@@ -52,6 +53,7 @@ class Dodopayments::Test::Resources::LicenseKeysTest < Dodopayments::Test::Resou
         status: Dodopayments::LicenseKeyStatus,
         activations_limit: Integer | nil,
         expires_at: Time | nil,
+        external_license_id: String | nil,
         payment_id: String | nil,
         subscription_id: String | nil
       }
@@ -79,6 +81,7 @@ class Dodopayments::Test::Resources::LicenseKeysTest < Dodopayments::Test::Resou
         status: Dodopayments::LicenseKeyStatus,
         activations_limit: Integer | nil,
         expires_at: Time | nil,
+        external_license_id: String | nil,
         payment_id: String | nil,
         subscription_id: String | nil
       }
@@ -113,6 +116,7 @@ class Dodopayments::Test::Resources::LicenseKeysTest < Dodopayments::Test::Resou
         status: Dodopayments::LicenseKeyStatus,
         activations_limit: Integer | nil,
         expires_at: Time | nil,
+        external_license_id: String | nil,
         payment_id: String | nil,
         subscription_id: String | nil
       }

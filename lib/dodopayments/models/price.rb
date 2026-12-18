@@ -392,7 +392,26 @@ module Dodopayments
         #   @return [Boolean, nil]
         optional :tax_inclusive, Dodopayments::Internal::Type::Boolean, nil?: true
 
-        # @!method initialize(currency:, fixed_price:, payment_frequency_count:, payment_frequency_interval:, subscription_period_count:, subscription_period_interval:, discount: nil, discount_bps: nil, meters: nil, purchasing_power_parity: nil, tax_inclusive: nil, type: :usage_based_price)
+        # @!attribute usage_threshold_amount
+        #   When the unbilled usage of a subscription reaches this amount, Dodo Payments
+        #   charges the unbilled usage at once. Represented in the lowest denomination of
+        #   the currency. A new subscription copies this value. Null turns it off. In a
+        #   `PATCH`, no field keeps the current value.
+        #
+        #   @return [Integer, nil]
+        optional :usage_threshold_amount, Integer, nil?: true
+
+        # @!attribute usage_threshold_failure_action
+        #   The subscription status after a failed threshold payment. A new subscription
+        #   copies this value. Defaults to `continue`. In a `PATCH`, no field keeps the
+        #   current value.
+        #
+        #   @return [Symbol, Dodopayments::Models::UsageThresholdFailureAction, nil]
+        optional :usage_threshold_failure_action,
+                 enum: -> { Dodopayments::UsageThresholdFailureAction },
+                 nil?: true
+
+        # @!method initialize(currency:, fixed_price:, payment_frequency_count:, payment_frequency_interval:, subscription_period_count:, subscription_period_interval:, discount: nil, discount_bps: nil, meters: nil, purchasing_power_parity: nil, tax_inclusive: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil, type: :usage_based_price)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::Price::UsageBasedPrice} for more details.
         #
@@ -419,6 +438,10 @@ module Dodopayments
         #   @param purchasing_power_parity [Boolean] Opts this price in to purchasing power parity. The business must also
         #
         #   @param tax_inclusive [Boolean, nil] Indicates if the price is tax inclusive
+        #
+        #   @param usage_threshold_amount [Integer, nil] When the unbilled usage of a subscription reaches this amount, Dodo Payments cha
+        #
+        #   @param usage_threshold_failure_action [Symbol, Dodopayments::Models::UsageThresholdFailureAction, nil] The subscription status after a failed threshold payment. A new subscription cop
         #
         #   @param type [Symbol, :usage_based_price]
       end

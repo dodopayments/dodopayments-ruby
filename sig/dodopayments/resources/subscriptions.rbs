@@ -53,6 +53,8 @@ module Dodopayments
         ?subscription_period_count: Integer?,
         ?subscription_period_interval: Dodopayments::Models::time_interval?,
         ?tax_id: String?,
+        ?usage_threshold_amount: Integer?,
+        ?usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Subscription
 

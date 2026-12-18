@@ -15,6 +15,13 @@ module Dodopayments
       #   @return [String]
       required :credits_amount, String
 
+      # @!attribute auto_top_up
+      #   Auto top-up defaults. A new subscription copies them. Null turns auto top-up
+      #   off.
+      #
+      #   @return [Dodopayments::Models::AutoTopUpRequest, nil]
+      optional :auto_top_up, -> { Dodopayments::AutoTopUpRequest }, nil?: true
+
       # @!attribute currency
       #   Currency for credit-related pricing
       #
@@ -105,12 +112,17 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :trial_credits_expire_after_trial, Dodopayments::Internal::Type::Boolean, nil?: true
 
-      # @!method initialize(credit_entitlement_id:, credits_amount:, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_behavior: nil, overage_enabled: nil, overage_limit: nil, price_per_unit: nil, proration_behavior: nil, rollover_enabled: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil, trial_credits_expire_after_trial: nil)
+      # @!method initialize(credit_entitlement_id:, credits_amount:, auto_top_up: nil, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_behavior: nil, overage_enabled: nil, overage_limit: nil, price_per_unit: nil, proration_behavior: nil, rollover_enabled: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil, trial_credits_expire_after_trial: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Dodopayments::Models::AttachCreditEntitlement} for more details.
+      #
       #   Request struct for attaching a credit entitlement to a product
       #
       #   @param credit_entitlement_id [String] ID of the credit entitlement to attach
       #
       #   @param credits_amount [String] Number of credits to grant when this product is purchased
+      #
+      #   @param auto_top_up [Dodopayments::Models::AutoTopUpRequest, nil] Auto top-up defaults. A new subscription copies them. Null turns auto top-up off
       #
       #   @param currency [Symbol, Dodopayments::Models::Currency, nil] Currency for credit-related pricing
       #

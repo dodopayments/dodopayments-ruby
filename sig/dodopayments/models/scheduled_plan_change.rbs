@@ -6,8 +6,12 @@ module Dodopayments
         addons: ::Array[Dodopayments::ScheduledPlanChange::Addon],
         created_at: Time,
         effective_at: Time,
+        payment_frequency_count: Integer,
+        payment_frequency_interval: Dodopayments::Models::time_interval,
         product_id: String,
         quantity: Integer,
+        recurring_pre_tax_amount: Integer,
+        tax_inclusive: bool,
         product_description: String?,
         product_name: String?
       }
@@ -21,9 +25,17 @@ module Dodopayments
 
       attr_accessor effective_at: Time
 
+      attr_accessor payment_frequency_count: Integer
+
+      attr_accessor payment_frequency_interval: Dodopayments::Models::time_interval
+
       attr_accessor product_id: String
 
       attr_accessor quantity: Integer
+
+      attr_accessor recurring_pre_tax_amount: Integer
+
+      attr_accessor tax_inclusive: bool
 
       attr_accessor product_description: String?
 
@@ -34,8 +46,12 @@ module Dodopayments
         addons: ::Array[Dodopayments::ScheduledPlanChange::Addon],
         created_at: Time,
         effective_at: Time,
+        payment_frequency_count: Integer,
+        payment_frequency_interval: Dodopayments::Models::time_interval,
         product_id: String,
         quantity: Integer,
+        recurring_pre_tax_amount: Integer,
+        tax_inclusive: bool,
         ?product_description: String?,
         ?product_name: String?
       ) -> void
@@ -45,8 +61,12 @@ module Dodopayments
         addons: ::Array[Dodopayments::ScheduledPlanChange::Addon],
         created_at: Time,
         effective_at: Time,
+        payment_frequency_count: Integer,
+        payment_frequency_interval: Dodopayments::Models::time_interval,
         product_id: String,
         quantity: Integer,
+        recurring_pre_tax_amount: Integer,
+        tax_inclusive: bool,
         product_description: String?,
         product_name: String?
       }

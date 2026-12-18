@@ -42,7 +42,14 @@ module Dodopayments
         #   @return [Time, nil]
         optional :expires_at, Time, nil?: true
 
-        # @!method initialize(id:, activations_used:, key:, status:, activations_limit: nil, expires_at: nil)
+        # @!attribute external_license_id
+        #   The ID of the license key on the platform that the business used before Dodo, if
+        #   it gave one. The customer portal always sends null.
+        #
+        #   @return [String, nil]
+        optional :external_license_id, String, nil?: true
+
+        # @!method initialize(id:, activations_used:, key:, status:, activations_limit: nil, expires_at: nil, external_license_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::Entitlements::LicenseKeyGrant} for more details.
         #
@@ -60,6 +67,8 @@ module Dodopayments
         #   @param activations_limit [Integer, nil] Maximum activations allowed by the entitlement, when set.
         #
         #   @param expires_at [Time, nil] When the license key expires, when applicable.
+        #
+        #   @param external_license_id [String, nil] The ID of the license key on the platform that the business used before Dodo, if
       end
     end
   end
