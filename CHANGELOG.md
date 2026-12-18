@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.43.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.42.0...v2.43.0) (2026-12-18)
+
+
+### Features
+
+* **api:** credit auto top-up, manual entitlement grants and usage thresholds; sync spec to prod 1.128.8 ([296ee9a](https://github.com/dodopayments/dodopayments-ruby/commit/296ee9a3f3211871014dd7d8220b131331d5302f))
+
 ## [2.42.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.41.0...v2.42.0) (2026-12-13)
 
 
