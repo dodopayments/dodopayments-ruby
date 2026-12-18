@@ -65,6 +65,12 @@ module Dodopayments
       sig { returns(T.nilable(Dodopayments::TaxCategory::OrSymbol)) }
       attr_accessor :tax_category
 
+      # When the addon bills in a trial of its subscription. Omit it to keep the current
+      # value. A change applies to new signups and later changes, not to complete
+      # charges.
+      sig { returns(T.nilable(Dodopayments::AddonTrialBilling::OrSymbol)) }
+      attr_accessor :trial_billing
+
       sig do
         params(
           id: String,
@@ -79,6 +85,7 @@ module Dodopayments
             T.nilable(T::Array[Dodopayments::AddonPriceTier::OrHash]),
           pricing_model: T.nilable(Dodopayments::AddonPricingModel::OrSymbol),
           tax_category: T.nilable(Dodopayments::TaxCategory::OrSymbol),
+          trial_billing: T.nilable(Dodopayments::AddonTrialBilling::OrSymbol),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -112,6 +119,10 @@ module Dodopayments
         pricing_model: nil,
         # Tax category of the Addon.
         tax_category: nil,
+        # When the addon bills in a trial of its subscription. Omit it to keep the current
+        # value. A change applies to new signups and later changes, not to complete
+        # charges.
+        trial_billing: nil,
         request_options: {}
       )
       end
@@ -130,6 +141,7 @@ module Dodopayments
             price_tiers: T.nilable(T::Array[Dodopayments::AddonPriceTier]),
             pricing_model: T.nilable(Dodopayments::AddonPricingModel::OrSymbol),
             tax_category: T.nilable(Dodopayments::TaxCategory::OrSymbol),
+            trial_billing: T.nilable(Dodopayments::AddonTrialBilling::OrSymbol),
             request_options: Dodopayments::RequestOptions
           }
         )

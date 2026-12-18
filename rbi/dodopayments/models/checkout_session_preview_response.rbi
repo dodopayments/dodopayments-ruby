@@ -62,6 +62,16 @@ module Dodopayments
       sig { returns(Integer) }
       attr_accessor :total_price
 
+      # The lines that each code covers. Absent when the add-on discounts are off.
+      sig { returns(T.nilable(T::Array[Dodopayments::DiscountCoverage])) }
+      attr_accessor :discount_coverage
+
+      # The renewals of the subscription, one item each time a code ends. Empty for a
+      # cart of more than one subscription: `subscriptions` gives the renewals of each
+      # one. Absent when the add-on discounts are off.
+      sig { returns(T.nilable(T::Array[Dodopayments::FuturePayment])) }
+      attr_accessor :future_payments
+
       # The upcoming billing date for subscriptions, computed relative to now: with a
       # trial it is `now + trial_period_days`, otherwise `now + payment frequency`.
       # `None` for one-time-only carts. This is a preview estimate; the authoritative
@@ -148,6 +158,10 @@ module Dodopayments
               Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::OrHash
             ],
           total_price: Integer,
+          discount_coverage:
+            T.nilable(T::Array[Dodopayments::DiscountCoverage::OrHash]),
+          future_payments:
+            T.nilable(T::Array[Dodopayments::FuturePayment::OrHash]),
           next_billing_date: T.nilable(Time),
           recurring_breakup:
             T.nilable(
@@ -187,6 +201,12 @@ module Dodopayments
         product_cart:,
         # Total calculate price of the product cart
         total_price:,
+        # The lines that each code covers. Absent when the add-on discounts are off.
+        discount_coverage: nil,
+        # The renewals of the subscription, one item each time a code ends. Empty for a
+        # cart of more than one subscription: `subscriptions` gives the renewals of each
+        # one. Absent when the add-on discounts are off.
+        future_payments: nil,
         # The upcoming billing date for subscriptions, computed relative to now: with a
         # trial it is `now + trial_period_days`, otherwise `now + payment frequency`.
         # `None` for one-time-only carts. This is a preview estimate; the authoritative
@@ -234,6 +254,9 @@ module Dodopayments
                 Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart
               ],
             total_price: Integer,
+            discount_coverage:
+              T.nilable(T::Array[Dodopayments::DiscountCoverage]),
+            future_payments: T.nilable(T::Array[Dodopayments::FuturePayment]),
             next_billing_date: T.nilable(Time),
             recurring_breakup:
               T.nilable(
@@ -399,6 +422,11 @@ module Dodopayments
         end
         attr_accessor :addons
 
+        # The codes that reduce the product line, with the deduction of each code on the
+        # line. Absent when the add-on discounts are off.
+        sig { returns(T.nilable(T::Array[Dodopayments::AppliedDiscount])) }
+        attr_accessor :applied_discounts
+
         sig { returns(T.nilable(String)) }
         attr_accessor :description
 
@@ -421,6 +449,11 @@ module Dodopayments
         # name of the product
         sig { returns(T.nilable(String)) }
         attr_accessor :name
+
+        # The saving of all the applied discount codes together, in basis points of the
+        # unit price before the codes, rounded down. Null when no code changes the price.
+        sig { returns(T.nilable(Integer)) }
+        attr_accessor :stacked_discount_bps
 
         # total tax
         sig { returns(T.nilable(Integer)) }
@@ -453,11 +486,14 @@ module Dodopayments
                   Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Addon::OrHash
                 ]
               ),
+            applied_discounts:
+              T.nilable(T::Array[Dodopayments::AppliedDiscount::OrHash]),
             description: T.nilable(String),
             discount_amount: T.nilable(Integer),
             discount_cycle: T.nilable(Integer),
             monthly_equivalent: T.nilable(Integer),
             name: T.nilable(String),
+            stacked_discount_bps: T.nilable(Integer),
             tax: T.nilable(Integer)
           ).returns(T.attached_class)
         end
@@ -487,6 +523,9 @@ module Dodopayments
           # tax rate
           tax_rate:,
           addons: nil,
+          # The codes that reduce the product line, with the deduction of each code on the
+          # line. Absent when the add-on discounts are off.
+          applied_discounts: nil,
           description: nil,
           # Percentage rate (basis points) of the applicable percentage code; null for flat
           # codes (their deduction is `og_price - discounted_price`).
@@ -500,6 +539,9 @@ module Dodopayments
           monthly_equivalent: nil,
           # name of the product
           name: nil,
+          # The saving of all the applied discount codes together, in basis points of the
+          # unit price before the codes, rounded down. Null when no code changes the price.
+          stacked_discount_bps: nil,
           # total tax
           tax: nil
         )
@@ -533,11 +575,14 @@ module Dodopayments
                     Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Addon
                   ]
                 ),
+              applied_discounts:
+                T.nilable(T::Array[Dodopayments::AppliedDiscount]),
               description: T.nilable(String),
               discount_amount: T.nilable(Integer),
               discount_cycle: T.nilable(Integer),
               monthly_equivalent: T.nilable(Integer),
               name: T.nilable(String),
+              stacked_discount_bps: T.nilable(Integer),
               tax: T.nilable(Integer)
             }
           )
@@ -570,6 +615,26 @@ module Dodopayments
           sig { returns(String) }
           attr_accessor :credits_amount
 
+          # Price of each credit used beyond the balance. Null when overage is not billed.
+          sig do
+            returns(
+              T.nilable(
+                Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage
+              )
+            )
+          end
+          attr_reader :overage
+
+          sig do
+            params(
+              overage:
+                T.nilable(
+                  Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage::OrHash
+                )
+            ).void
+          end
+          attr_writer :overage
+
           # Minimal credit entitlement info shown at checkout — what credits the customer
           # will receive
           sig do
@@ -577,7 +642,11 @@ module Dodopayments
               credit_entitlement_id: String,
               credit_entitlement_name: String,
               credit_entitlement_unit: String,
-              credits_amount: String
+              credits_amount: String,
+              overage:
+                T.nilable(
+                  Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage::OrHash
+                )
             ).returns(T.attached_class)
           end
           def self.new(
@@ -588,7 +657,9 @@ module Dodopayments
             # Unit label (e.g. "API Calls", "Tokens")
             credit_entitlement_unit:,
             # Number of credits granted
-            credits_amount:
+            credits_amount:,
+            # Price of each credit used beyond the balance. Null when overage is not billed.
+            overage: nil
           )
           end
 
@@ -598,11 +669,57 @@ module Dodopayments
                 credit_entitlement_id: String,
                 credit_entitlement_name: String,
                 credit_entitlement_unit: String,
-                credits_amount: String
+                credits_amount: String,
+                overage:
+                  T.nilable(
+                    Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage
+                  )
               }
             )
           end
           def to_hash
+          end
+
+          class Overage < Dodopayments::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage,
+                  Dodopayments::Internal::AnyHash
+                )
+              end
+
+            sig { returns(Dodopayments::Currency::TaggedSymbol) }
+            attr_accessor :currency
+
+            # Price of one credit, in the lowest denomination of `currency`
+            sig { returns(String) }
+            attr_accessor :price_per_unit
+
+            # Price of each credit used beyond the balance. Null when overage is not billed.
+            sig do
+              params(
+                currency: Dodopayments::Currency::OrSymbol,
+                price_per_unit: String
+              ).returns(T.attached_class)
+            end
+            def self.new(
+              currency:,
+              # Price of one credit, in the lowest denomination of `currency`
+              price_per_unit:
+            )
+            end
+
+            sig do
+              override.returns(
+                {
+                  currency: Dodopayments::Currency::TaggedSymbol,
+                  price_per_unit: String
+                }
+              )
+            end
+            def to_hash
+            end
           end
         end
 
@@ -624,27 +741,43 @@ module Dodopayments
           sig { returns(String) }
           attr_accessor :price_per_unit
 
+          # The credit entitlement that the usage draws from. Null when the meter bills in
+          # money.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :credit_entitlement_id
+
           sig { returns(T.nilable(String)) }
           attr_accessor :description
 
           sig { returns(T.nilable(Integer)) }
           attr_accessor :free_threshold
 
+          # Number of meter units that use one credit
+          sig { returns(T.nilable(String)) }
+          attr_accessor :meter_units_per_credit
+
           sig do
             params(
               measurement_unit: String,
               name: String,
               price_per_unit: String,
+              credit_entitlement_id: T.nilable(String),
               description: T.nilable(String),
-              free_threshold: T.nilable(Integer)
+              free_threshold: T.nilable(Integer),
+              meter_units_per_credit: T.nilable(String)
             ).returns(T.attached_class)
           end
           def self.new(
             measurement_unit:,
             name:,
             price_per_unit:,
+            # The credit entitlement that the usage draws from. Null when the meter bills in
+            # money.
+            credit_entitlement_id: nil,
             description: nil,
-            free_threshold: nil
+            free_threshold: nil,
+            # Number of meter units that use one credit
+            meter_units_per_credit: nil
           )
           end
 
@@ -654,8 +787,10 @@ module Dodopayments
                 measurement_unit: String,
                 name: String,
                 price_per_unit: String,
+                credit_entitlement_id: T.nilable(String),
                 description: T.nilable(String),
-                free_threshold: T.nilable(Integer)
+                free_threshold: T.nilable(Integer),
+                meter_units_per_credit: T.nilable(String)
               }
             )
           end
@@ -720,6 +855,16 @@ module Dodopayments
           sig { returns(Integer) }
           attr_accessor :tax_rate
 
+          # The codes that reduce this add-on line, with the deduction of each code on the
+          # line. Absent when the add-on discounts are off.
+          sig { returns(T.nilable(T::Array[Dodopayments::AppliedDiscount])) }
+          attr_accessor :applied_discounts
+
+          # The trial end, when the add-on bills from the trial end: an At trial end add-on
+          # of a subscription in a trial. Absent in each other case.
+          sig { returns(T.nilable(Time)) }
+          attr_accessor :billing_starts_at
+
           sig { returns(T.nilable(String)) }
           attr_accessor :description
 
@@ -758,6 +903,9 @@ module Dodopayments
               tax_category: Dodopayments::TaxCategory::OrSymbol,
               tax_inclusive: T::Boolean,
               tax_rate: Integer,
+              applied_discounts:
+                T.nilable(T::Array[Dodopayments::AppliedDiscount::OrHash]),
+              billing_starts_at: T.nilable(Time),
               description: T.nilable(String),
               discount_amount: T.nilable(Integer),
               price_breakdown: T.nilable(Dodopayments::PriceBreakdown::OrHash),
@@ -787,6 +935,12 @@ module Dodopayments
             tax_category:,
             tax_inclusive:,
             tax_rate:,
+            # The codes that reduce this add-on line, with the deduction of each code on the
+            # line. Absent when the add-on discounts are off.
+            applied_discounts: nil,
+            # The trial end, when the add-on bills from the trial end: an At trial end add-on
+            # of a subscription in a trial. Absent in each other case.
+            billing_starts_at: nil,
             description: nil,
             # Percentage rate (basis points) of the applicable percentage code; null for flat
             # codes (their deduction is `og_price - discounted_price`).
@@ -814,6 +968,9 @@ module Dodopayments
                 tax_category: Dodopayments::TaxCategory::TaggedSymbol,
                 tax_inclusive: T::Boolean,
                 tax_rate: Integer,
+                applied_discounts:
+                  T.nilable(T::Array[Dodopayments::AppliedDiscount]),
+                billing_starts_at: T.nilable(Time),
                 description: T.nilable(String),
                 discount_amount: T.nilable(Integer),
                 price_breakdown: T.nilable(Dodopayments::PriceBreakdown),
@@ -907,6 +1064,16 @@ module Dodopayments
         sig { returns(Integer) }
         attr_accessor :recurring_amount
 
+        # The lines of this subscription that each code covers. Absent when the add-on
+        # discounts are off.
+        sig { returns(T.nilable(T::Array[Dodopayments::DiscountCoverage])) }
+        attr_accessor :discount_coverage
+
+        # The renewals of this subscription, one item each time a code ends. Absent when
+        # the add-on discounts are off.
+        sig { returns(T.nilable(T::Array[Dodopayments::FuturePayment])) }
+        attr_accessor :future_payments
+
         # A preview of the first renewal date. The date is set when the subscription
         # activates.
         sig { returns(T.nilable(Time)) }
@@ -930,6 +1097,10 @@ module Dodopayments
             amount_due_now: Integer,
             product_id: String,
             recurring_amount: Integer,
+            discount_coverage:
+              T.nilable(T::Array[Dodopayments::DiscountCoverage::OrHash]),
+            future_payments:
+              T.nilable(T::Array[Dodopayments::FuturePayment::OrHash]),
             next_billing_date: T.nilable(Time),
             recurring_tax: T.nilable(Integer),
             tax_due_now: T.nilable(Integer),
@@ -943,6 +1114,12 @@ module Dodopayments
           product_id:,
           # The amount of each renewal, including tax.
           recurring_amount:,
+          # The lines of this subscription that each code covers. Absent when the add-on
+          # discounts are off.
+          discount_coverage: nil,
+          # The renewals of this subscription, one item each time a code ends. Absent when
+          # the add-on discounts are off.
+          future_payments: nil,
           # A preview of the first renewal date. The date is set when the subscription
           # activates.
           next_billing_date: nil,
@@ -961,6 +1138,9 @@ module Dodopayments
               amount_due_now: Integer,
               product_id: String,
               recurring_amount: Integer,
+              discount_coverage:
+                T.nilable(T::Array[Dodopayments::DiscountCoverage]),
+              future_payments: T.nilable(T::Array[Dodopayments::FuturePayment]),
               next_billing_date: T.nilable(Time),
               recurring_tax: T.nilable(Integer),
               tax_due_now: T.nilable(Integer),

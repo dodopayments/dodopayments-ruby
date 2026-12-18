@@ -52,6 +52,24 @@ module Dodopayments
       #   @return [Integer]
       required :total_price, Integer
 
+      # @!attribute discount_coverage
+      #   The lines that each code covers. Absent when the add-on discounts are off.
+      #
+      #   @return [Array<Dodopayments::Models::DiscountCoverage>, nil]
+      optional :discount_coverage,
+               -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::DiscountCoverage] },
+               nil?: true
+
+      # @!attribute future_payments
+      #   The renewals of the subscription, one item each time a code ends. Empty for a
+      #   cart of more than one subscription: `subscriptions` gives the renewals of each
+      #   one. Absent when the add-on discounts are off.
+      #
+      #   @return [Array<Dodopayments::Models::FuturePayment>, nil]
+      optional :future_payments,
+               -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::FuturePayment] },
+               nil?: true
+
       # @!attribute next_billing_date
       #   The upcoming billing date for subscriptions, computed relative to now: with a
       #   trial it is `now + trial_period_days`, otherwise `now + payment frequency`.
@@ -122,7 +140,7 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :trial_period_days, Integer, nil?: true
 
-      # @!method initialize(billing_country:, currency:, current_breakup:, is_byop:, payment_method_required:, product_cart:, total_price:, next_billing_date: nil, recurring_breakup: nil, subscriptions: nil, tax_id_business_name: nil, tax_id_err_msg: nil, tax_id_format_name: nil, total_tax: nil, trial_amount: nil, trial_period_days: nil)
+      # @!method initialize(billing_country:, currency:, current_breakup:, is_byop:, payment_method_required:, product_cart:, total_price:, discount_coverage: nil, future_payments: nil, next_billing_date: nil, recurring_breakup: nil, subscriptions: nil, tax_id_business_name: nil, tax_id_err_msg: nil, tax_id_format_name: nil, total_tax: nil, trial_amount: nil, trial_period_days: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionPreviewResponse} for more details.
       #
@@ -141,6 +159,10 @@ module Dodopayments
       #   @param product_cart [Array<Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart>] The total product cart
       #
       #   @param total_price [Integer] Total calculate price of the product cart
+      #
+      #   @param discount_coverage [Array<Dodopayments::Models::DiscountCoverage>, nil] The lines that each code covers. Absent when the add-on discounts are off.
+      #
+      #   @param future_payments [Array<Dodopayments::Models::FuturePayment>, nil] The renewals of the subscription, one item each time a code ends. Empty for a ca
       #
       #   @param next_billing_date [Time, nil] The upcoming billing date for subscriptions, computed relative to now:
       #
@@ -284,6 +306,15 @@ module Dodopayments
                  -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Addon] },
                  nil?: true
 
+        # @!attribute applied_discounts
+        #   The codes that reduce the product line, with the deduction of each code on the
+        #   line. Absent when the add-on discounts are off.
+        #
+        #   @return [Array<Dodopayments::Models::AppliedDiscount>, nil]
+        optional :applied_discounts,
+                 -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AppliedDiscount] },
+                 nil?: true
+
         # @!attribute description
         #
         #   @return [String, nil]
@@ -317,13 +348,20 @@ module Dodopayments
         #   @return [String, nil]
         optional :name, String, nil?: true
 
+        # @!attribute stacked_discount_bps
+        #   The saving of all the applied discount codes together, in basis points of the
+        #   unit price before the codes, rounded down. Null when no code changes the price.
+        #
+        #   @return [Integer, nil]
+        optional :stacked_discount_bps, Integer, nil?: true
+
         # @!attribute tax
         #   total tax
         #
         #   @return [Integer, nil]
         optional :tax, Integer, nil?: true
 
-        # @!method initialize(credit_entitlements:, currency:, discounted_price:, is_subscription:, is_usage_based:, meters:, og_currency:, og_price:, product_id:, quantity:, tax_category:, tax_inclusive:, tax_rate:, addons: nil, description: nil, discount_amount: nil, discount_cycle: nil, monthly_equivalent: nil, name: nil, tax: nil)
+        # @!method initialize(credit_entitlements:, currency:, discounted_price:, is_subscription:, is_usage_based:, meters:, og_currency:, og_price:, product_id:, quantity:, tax_category:, tax_inclusive:, tax_rate:, addons: nil, applied_discounts: nil, description: nil, discount_amount: nil, discount_cycle: nil, monthly_equivalent: nil, name: nil, stacked_discount_bps: nil, tax: nil)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart} for more
         #   details.
@@ -356,6 +394,8 @@ module Dodopayments
         #
         #   @param addons [Array<Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Addon>, nil]
         #
+        #   @param applied_discounts [Array<Dodopayments::Models::AppliedDiscount>, nil] The codes that reduce the product line, with the deduction of each code on the l
+        #
         #   @param description [String, nil]
         #
         #   @param discount_amount [Integer, nil] Percentage rate (basis points) of the applicable percentage code; null
@@ -365,6 +405,8 @@ module Dodopayments
         #   @param monthly_equivalent [Integer, nil] The monthly equivalent of the yearly unit price after discounts, in minor units
         #
         #   @param name [String, nil] name of the product
+        #
+        #   @param stacked_discount_bps [Integer, nil] The saving of all the applied discount codes together, in basis points of the un
         #
         #   @param tax [Integer, nil] total tax
 
@@ -393,7 +435,15 @@ module Dodopayments
           #   @return [String]
           required :credits_amount, String
 
-          # @!method initialize(credit_entitlement_id:, credit_entitlement_name:, credit_entitlement_unit:, credits_amount:)
+          # @!attribute overage
+          #   Price of each credit used beyond the balance. Null when overage is not billed.
+          #
+          #   @return [Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage, nil]
+          optional :overage,
+                   -> { Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage },
+                   nil?: true
+
+          # @!method initialize(credit_entitlement_id:, credit_entitlement_name:, credit_entitlement_unit:, credits_amount:, overage: nil)
           #   Minimal credit entitlement info shown at checkout — what credits the customer
           #   will receive
           #
@@ -404,6 +454,29 @@ module Dodopayments
           #   @param credit_entitlement_unit [String] Unit label (e.g. "API Calls", "Tokens")
           #
           #   @param credits_amount [String] Number of credits granted
+          #
+          #   @param overage [Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement::Overage, nil] Price of each credit used beyond the balance. Null when overage is not billed.
+
+          # @see Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::CreditEntitlement#overage
+          class Overage < Dodopayments::Internal::Type::BaseModel
+            # @!attribute currency
+            #
+            #   @return [Symbol, Dodopayments::Models::Currency]
+            required :currency, enum: -> { Dodopayments::Currency }
+
+            # @!attribute price_per_unit
+            #   Price of one credit, in the lowest denomination of `currency`
+            #
+            #   @return [String]
+            required :price_per_unit, String
+
+            # @!method initialize(currency:, price_per_unit:)
+            #   Price of each credit used beyond the balance. Null when overage is not billed.
+            #
+            #   @param currency [Symbol, Dodopayments::Models::Currency]
+            #
+            #   @param price_per_unit [String] Price of one credit, in the lowest denomination of `currency`
+          end
         end
 
         class Meter < Dodopayments::Internal::Type::BaseModel
@@ -422,6 +495,13 @@ module Dodopayments
           #   @return [String]
           required :price_per_unit, String
 
+          # @!attribute credit_entitlement_id
+          #   The credit entitlement that the usage draws from. Null when the meter bills in
+          #   money.
+          #
+          #   @return [String, nil]
+          optional :credit_entitlement_id, String, nil?: true
+
           # @!attribute description
           #
           #   @return [String, nil]
@@ -432,12 +512,30 @@ module Dodopayments
           #   @return [Integer, nil]
           optional :free_threshold, Integer, nil?: true
 
-          # @!method initialize(measurement_unit:, name:, price_per_unit:, description: nil, free_threshold: nil)
+          # @!attribute meter_units_per_credit
+          #   Number of meter units that use one credit
+          #
+          #   @return [String, nil]
+          optional :meter_units_per_credit, String, nil?: true
+
+          # @!method initialize(measurement_unit:, name:, price_per_unit:, credit_entitlement_id: nil, description: nil, free_threshold: nil, meter_units_per_credit: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Meter} for
+          #   more details.
+          #
           #   @param measurement_unit [String]
+          #
           #   @param name [String]
+          #
           #   @param price_per_unit [String]
+          #
+          #   @param credit_entitlement_id [String, nil] The credit entitlement that the usage draws from. Null when the meter bills in m
+          #
           #   @param description [String, nil]
+          #
           #   @param free_threshold [Integer, nil]
+          #
+          #   @param meter_units_per_credit [String, nil] Number of meter units that use one credit
         end
 
         class Addon < Dodopayments::Internal::Type::BaseModel
@@ -515,6 +613,22 @@ module Dodopayments
           #   @return [Integer]
           required :tax_rate, Integer
 
+          # @!attribute applied_discounts
+          #   The codes that reduce this add-on line, with the deduction of each code on the
+          #   line. Absent when the add-on discounts are off.
+          #
+          #   @return [Array<Dodopayments::Models::AppliedDiscount>, nil]
+          optional :applied_discounts,
+                   -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AppliedDiscount] },
+                   nil?: true
+
+          # @!attribute billing_starts_at
+          #   The trial end, when the add-on bills from the trial end: an At trial end add-on
+          #   of a subscription in a trial. Absent in each other case.
+          #
+          #   @return [Time, nil]
+          optional :billing_starts_at, Time, nil?: true
+
           # @!attribute description
           #
           #   @return [String, nil]
@@ -539,7 +653,7 @@ module Dodopayments
           #   @return [Integer, nil]
           optional :tax, Integer, nil?: true
 
-          # @!method initialize(addon_id:, currency:, discounted_price:, max_quantity_reached:, name:, og_currency:, og_price:, pricing_model:, quantity:, single_quantity_price:, tax_category:, tax_inclusive:, tax_rate:, description: nil, discount_amount: nil, price_breakdown: nil, tax: nil)
+          # @!method initialize(addon_id:, currency:, discounted_price:, max_quantity_reached:, name:, og_currency:, og_price:, pricing_model:, quantity:, single_quantity_price:, tax_category:, tax_inclusive:, tax_rate:, applied_discounts: nil, billing_starts_at: nil, description: nil, discount_amount: nil, price_breakdown: nil, tax: nil)
           #   Some parameter documentations has been truncated, see
           #   {Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart::Addon} for
           #   more details.
@@ -569,6 +683,10 @@ module Dodopayments
           #   @param tax_inclusive [Boolean]
           #
           #   @param tax_rate [Integer]
+          #
+          #   @param applied_discounts [Array<Dodopayments::Models::AppliedDiscount>, nil] The codes that reduce this add-on line, with the deduction of each code on the l
+          #
+          #   @param billing_starts_at [Time, nil] The trial end, when the add-on bills from the trial end: an At trial end add-on
           #
           #   @param description [String, nil]
           #
@@ -637,6 +755,24 @@ module Dodopayments
         #   @return [Integer]
         required :recurring_amount, Integer
 
+        # @!attribute discount_coverage
+        #   The lines of this subscription that each code covers. Absent when the add-on
+        #   discounts are off.
+        #
+        #   @return [Array<Dodopayments::Models::DiscountCoverage>, nil]
+        optional :discount_coverage,
+                 -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::DiscountCoverage] },
+                 nil?: true
+
+        # @!attribute future_payments
+        #   The renewals of this subscription, one item each time a code ends. Absent when
+        #   the add-on discounts are off.
+        #
+        #   @return [Array<Dodopayments::Models::FuturePayment>, nil]
+        optional :future_payments,
+                 -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::FuturePayment] },
+                 nil?: true
+
         # @!attribute next_billing_date
         #   A preview of the first renewal date. The date is set when the subscription
         #   activates.
@@ -662,7 +798,7 @@ module Dodopayments
         #   @return [Integer, nil]
         optional :trial_period_days, Integer, nil?: true
 
-        # @!method initialize(amount_due_now:, product_id:, recurring_amount:, next_billing_date: nil, recurring_tax: nil, tax_due_now: nil, trial_period_days: nil)
+        # @!method initialize(amount_due_now:, product_id:, recurring_amount:, discount_coverage: nil, future_payments: nil, next_billing_date: nil, recurring_tax: nil, tax_due_now: nil, trial_period_days: nil)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::CheckoutSessionPreviewResponse::Subscription} for more
         #   details.
@@ -674,6 +810,10 @@ module Dodopayments
         #   @param product_id [String] The subscription product.
         #
         #   @param recurring_amount [Integer] The amount of each renewal, including tax.
+        #
+        #   @param discount_coverage [Array<Dodopayments::Models::DiscountCoverage>, nil] The lines of this subscription that each code covers. Absent when the add-on dis
+        #
+        #   @param future_payments [Array<Dodopayments::Models::FuturePayment>, nil] The renewals of this subscription, one item each time a code ends. Absent when t
         #
         #   @param next_billing_date [Time, nil] A preview of the first renewal date. The date is set when the subscription activ
         #

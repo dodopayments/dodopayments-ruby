@@ -57,6 +57,11 @@ module Dodopayments
       sig { returns(T.nilable(Time)) }
       attr_accessor :expires_at
 
+      # The ID of the license key on the platform that you used before Dodo, if you gave
+      # one.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :external_license_id
+
       # The unique identifier of the payment associated with the license key, if any.
       sig { returns(T.nilable(String)) }
       attr_accessor :payment_id
@@ -80,6 +85,7 @@ module Dodopayments
           status: Dodopayments::LicenseKeyStatus::OrSymbol,
           activations_limit: T.nilable(Integer),
           expires_at: T.nilable(Time),
+          external_license_id: T.nilable(String),
           payment_id: T.nilable(String),
           subscription_id: T.nilable(String)
         ).returns(T.attached_class)
@@ -110,6 +116,9 @@ module Dodopayments
         activations_limit: nil,
         # The timestamp indicating when the license key expires, in UTC.
         expires_at: nil,
+        # The ID of the license key on the platform that you used before Dodo, if you gave
+        # one.
+        external_license_id: nil,
         # The unique identifier of the payment associated with the license key, if any.
         payment_id: nil,
         # The unique identifier of the subscription associated with the license key, if
@@ -133,6 +142,7 @@ module Dodopayments
             status: Dodopayments::LicenseKeyStatus::TaggedSymbol,
             activations_limit: T.nilable(Integer),
             expires_at: T.nilable(Time),
+            external_license_id: T.nilable(String),
             payment_id: T.nilable(String),
             subscription_id: T.nilable(String)
           }

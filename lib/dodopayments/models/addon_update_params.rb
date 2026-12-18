@@ -82,7 +82,15 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::TaxCategory, nil]
       optional :tax_category, enum: -> { Dodopayments::TaxCategory }, nil?: true
 
-      # @!method initialize(id:, currency: nil, description: nil, image_id: nil, max_quantity: nil, min_quantity: nil, name: nil, price: nil, price_tiers: nil, pricing_model: nil, tax_category: nil, request_options: {})
+      # @!attribute trial_billing
+      #   When the addon bills in a trial of its subscription. Omit it to keep the current
+      #   value. A change applies to new signups and later changes, not to complete
+      #   charges.
+      #
+      #   @return [Symbol, Dodopayments::Models::AddonTrialBilling, nil]
+      optional :trial_billing, enum: -> { Dodopayments::AddonTrialBilling }, nil?: true
+
+      # @!method initialize(id:, currency: nil, description: nil, image_id: nil, max_quantity: nil, min_quantity: nil, name: nil, price: nil, price_tiers: nil, pricing_model: nil, tax_category: nil, trial_billing: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::AddonUpdateParams} for more details.
       #
@@ -107,6 +115,8 @@ module Dodopayments
       #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel, nil] The pricing model of the addon. Omit it to keep the current model. A change appl
       #
       #   @param tax_category [Symbol, Dodopayments::Models::TaxCategory, nil] Tax category of the Addon.
+      #
+      #   @param trial_billing [Symbol, Dodopayments::Models::AddonTrialBilling, nil] When the addon bills in a trial of its subscription. Omit it to keep the current
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

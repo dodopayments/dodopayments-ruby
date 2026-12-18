@@ -38,6 +38,11 @@ module Dodopayments
         sig { returns(T.nilable(Time)) }
         attr_accessor :expires_at
 
+        # The ID of the license key on the platform that the business used before Dodo, if
+        # it gave one. The customer portal always sends null.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :external_license_id
+
         # License-key delivery payload, present on grants for `license_key` entitlements.
         # The grant's top-level `status` is the source of truth for the grant's lifecycle.
         sig do
@@ -47,7 +52,8 @@ module Dodopayments
             key: String,
             status: Dodopayments::LicenseKeyStatus::OrSymbol,
             activations_limit: T.nilable(Integer),
-            expires_at: T.nilable(Time)
+            expires_at: T.nilable(Time),
+            external_license_id: T.nilable(String)
           ).returns(T.attached_class)
         end
         def self.new(
@@ -64,7 +70,10 @@ module Dodopayments
           # Maximum activations allowed by the entitlement, when set.
           activations_limit: nil,
           # When the license key expires, when applicable.
-          expires_at: nil
+          expires_at: nil,
+          # The ID of the license key on the platform that the business used before Dodo, if
+          # it gave one. The customer portal always sends null.
+          external_license_id: nil
         )
         end
 
@@ -76,7 +85,8 @@ module Dodopayments
               key: String,
               status: Dodopayments::LicenseKeyStatus::TaggedSymbol,
               activations_limit: T.nilable(Integer),
-              expires_at: T.nilable(Time)
+              expires_at: T.nilable(Time),
+              external_license_id: T.nilable(String)
             }
           )
         end

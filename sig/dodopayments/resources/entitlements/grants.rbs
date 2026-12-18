@@ -2,9 +2,25 @@ module Dodopayments
   module Resources
     class Entitlements
       class Grants
+        def create: (
+          String id,
+          customer_id: String,
+          ?subscription_id: String?,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Entitlements::EntitlementGrant
+
+        def update: (
+          String grant_id,
+          id: String,
+          ?license_key: Dodopayments::Entitlements::GrantUpdateParams::LicenseKey?,
+          ?subscription_id: String?,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Entitlements::EntitlementGrant
+
         def list: (
           String id,
           ?customer_id: String,
+          ?external_license_id: String,
           ?page_number: Integer,
           ?page_size: Integer,
           ?status: Dodopayments::Models::Entitlements::GrantListParams::status,
@@ -18,6 +34,13 @@ module Dodopayments
           ?expires_at: Time?,
           ?request_options: Dodopayments::request_opts
         ) -> Dodopayments::Entitlements::EntitlementGrant
+
+        def list_all: (
+          ?external_license_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Entitlements::EntitlementGrant]
 
         def revoke: (
           String grant_id,

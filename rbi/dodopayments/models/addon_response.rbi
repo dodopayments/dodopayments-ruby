@@ -46,6 +46,10 @@ module Dodopayments
       sig { returns(Dodopayments::TaxCategory::TaggedSymbol) }
       attr_accessor :tax_category
 
+      # When the addon bills in a trial of its subscription.
+      sig { returns(Dodopayments::AddonTrialBilling::TaggedSymbol) }
+      attr_accessor :trial_billing
+
       # Updated time
       sig { returns(Time) }
       attr_accessor :updated_at
@@ -78,6 +82,7 @@ module Dodopayments
           price: Integer,
           pricing_model: Dodopayments::AddonPricingModel::OrSymbol,
           tax_category: Dodopayments::TaxCategory::OrSymbol,
+          trial_billing: Dodopayments::AddonTrialBilling::OrSymbol,
           updated_at: Time,
           description: T.nilable(String),
           image: T.nilable(String),
@@ -106,6 +111,8 @@ module Dodopayments
         pricing_model:,
         # Tax category applied to this Addon
         tax_category:,
+        # When the addon bills in a trial of its subscription.
+        trial_billing:,
         # Updated time
         updated_at:,
         # Optional description of the Addon
@@ -132,6 +139,7 @@ module Dodopayments
             price: Integer,
             pricing_model: Dodopayments::AddonPricingModel::TaggedSymbol,
             tax_category: Dodopayments::TaxCategory::TaggedSymbol,
+            trial_billing: Dodopayments::AddonTrialBilling::TaggedSymbol,
             updated_at: Time,
             description: T.nilable(String),
             image: T.nilable(String),

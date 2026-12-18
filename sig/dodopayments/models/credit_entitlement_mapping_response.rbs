@@ -3,6 +3,7 @@ module Dodopayments
     type credit_entitlement_mapping_response =
       {
         id: String,
+        auto_top_up: Dodopayments::AutoTopUpResponse,
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credit_entitlement_unit: String,
@@ -26,6 +27,8 @@ module Dodopayments
 
     class CreditEntitlementMappingResponse < Dodopayments::Internal::Type::BaseModel
       attr_accessor id: String
+
+      attr_accessor auto_top_up: Dodopayments::AutoTopUpResponse
 
       attr_accessor credit_entitlement_id: String
 
@@ -67,6 +70,7 @@ module Dodopayments
 
       def initialize: (
         id: String,
+        auto_top_up: Dodopayments::AutoTopUpResponse,
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credit_entitlement_unit: String,
@@ -90,6 +94,7 @@ module Dodopayments
 
       def to_hash: -> {
         id: String,
+        auto_top_up: Dodopayments::AutoTopUpResponse,
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credit_entitlement_unit: String,

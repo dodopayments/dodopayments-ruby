@@ -1,13 +1,159 @@
 module Dodopayments
   module Models
-    type brand_list_response = { items: ::Array[Dodopayments::Brand] }
+    type brand_list_response =
+      {
+        items: ::Array[Dodopayments::Brand],
+        website_domains: ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain]
+      }
 
     class BrandListResponse < Dodopayments::Internal::Type::BaseModel
       attr_accessor items: ::Array[Dodopayments::Brand]
 
-      def initialize: (items: ::Array[Dodopayments::Brand]) -> void
+      attr_reader website_domains: ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain]?
 
-      def to_hash: -> { items: ::Array[Dodopayments::Brand] }
+      def website_domains=: (
+        ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain]
+      ) -> ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain]
+
+      def initialize: (
+        items: ::Array[Dodopayments::Brand],
+        ?website_domains: ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain]
+      ) -> void
+
+      def to_hash: -> {
+        items: ::Array[Dodopayments::Brand],
+        website_domains: ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain]
+      }
+
+      type website_domain =
+        {
+          appeal_allowed: bool,
+          brand_id: String,
+          can_appeal: bool,
+          created_at: Time,
+          domain_name: String,
+          shared_host: bool,
+          status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status,
+          website_domain_id: String,
+          appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?,
+          failure_reason: String?,
+          hold_reason: String?
+        }
+
+      class WebsiteDomain < Dodopayments::Internal::Type::BaseModel
+        attr_accessor appeal_allowed: bool
+
+        attr_accessor brand_id: String
+
+        attr_accessor can_appeal: bool
+
+        attr_accessor created_at: Time
+
+        attr_accessor domain_name: String
+
+        attr_accessor shared_host: bool
+
+        attr_accessor status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status
+
+        attr_accessor website_domain_id: String
+
+        attr_accessor appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?
+
+        attr_accessor failure_reason: String?
+
+        attr_accessor hold_reason: String?
+
+        def initialize: (
+          appeal_allowed: bool,
+          brand_id: String,
+          can_appeal: bool,
+          created_at: Time,
+          domain_name: String,
+          shared_host: bool,
+          status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status,
+          website_domain_id: String,
+          ?appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?,
+          ?failure_reason: String?,
+          ?hold_reason: String?
+        ) -> void
+
+        def to_hash: -> {
+          appeal_allowed: bool,
+          brand_id: String,
+          can_appeal: bool,
+          created_at: Time,
+          domain_name: String,
+          shared_host: bool,
+          status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status,
+          website_domain_id: String,
+          appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?,
+          failure_reason: String?,
+          hold_reason: String?
+        }
+
+        type status = :draft | :under_review | :on_hold | :approved | :failed
+
+        module Status
+          extend Dodopayments::Internal::Type::Enum
+
+          DRAFT: :draft
+          UNDER_REVIEW: :under_review
+          ON_HOLD: :on_hold
+          APPROVED: :approved
+          FAILED: :failed
+
+          def self?.values: -> ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain::status]
+        end
+
+        type appeal =
+          {
+            note: String,
+            sent_at: Time,
+            status: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal::status,
+            decided_at: Time?,
+            url: String?
+          }
+
+        class Appeal < Dodopayments::Internal::Type::BaseModel
+          attr_accessor note: String
+
+          attr_accessor sent_at: Time
+
+          attr_accessor status: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal::status
+
+          attr_accessor decided_at: Time?
+
+          attr_accessor url: String?
+
+          def initialize: (
+            note: String,
+            sent_at: Time,
+            status: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal::status,
+            ?decided_at: Time?,
+            ?url: String?
+          ) -> void
+
+          def to_hash: -> {
+            note: String,
+            sent_at: Time,
+            status: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal::status,
+            decided_at: Time?,
+            url: String?
+          }
+
+          type status = :pending | :approved | :rejected
+
+          module Status
+            extend Dodopayments::Internal::Type::Enum
+
+            PENDING: :pending
+            APPROVED: :approved
+            REJECTED: :rejected
+
+            def self?.values: -> ::Array[Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal::status]
+          end
+        end
+      end
     end
   end
 end

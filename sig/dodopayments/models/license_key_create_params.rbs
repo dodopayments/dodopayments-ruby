@@ -6,7 +6,9 @@ module Dodopayments
         key: String,
         product_id: String,
         activations_limit: Integer?,
-        expires_at: Time?
+        expires_at: Time?,
+        external_license_id: String?,
+        subscription_id: String?
       }
       & Dodopayments::Internal::Type::request_parameters
 
@@ -24,12 +26,18 @@ module Dodopayments
 
       attr_accessor expires_at: Time?
 
+      attr_accessor external_license_id: String?
+
+      attr_accessor subscription_id: String?
+
       def initialize: (
         customer_id: String,
         key: String,
         product_id: String,
         ?activations_limit: Integer?,
         ?expires_at: Time?,
+        ?external_license_id: String?,
+        ?subscription_id: String?,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
@@ -39,6 +47,8 @@ module Dodopayments
         product_id: String,
         activations_limit: Integer?,
         expires_at: Time?,
+        external_license_id: String?,
+        subscription_id: String?,
         request_options: Dodopayments::RequestOptions
       }
     end

@@ -1,0 +1,30 @@
+module Dodopayments
+  module Models
+    type future_payment =
+      { amount: Integer, starts_at: Date, tax: Integer, cycles: Integer? }
+
+    class FuturePayment < Dodopayments::Internal::Type::BaseModel
+      attr_accessor amount: Integer
+
+      attr_accessor starts_at: Date
+
+      attr_accessor tax: Integer
+
+      attr_accessor cycles: Integer?
+
+      def initialize: (
+        amount: Integer,
+        starts_at: Date,
+        tax: Integer,
+        ?cycles: Integer?
+      ) -> void
+
+      def to_hash: -> {
+        amount: Integer,
+        starts_at: Date,
+        tax: Integer,
+        cycles: Integer?
+      }
+    end
+  end
+end

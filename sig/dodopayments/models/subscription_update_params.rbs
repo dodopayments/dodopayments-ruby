@@ -18,7 +18,9 @@ module Dodopayments
         status: Dodopayments::Models::subscription_status?,
         subscription_period_count: Integer?,
         subscription_period_interval: Dodopayments::Models::time_interval?,
-        tax_id: String?
+        tax_id: String?,
+        usage_threshold_amount: Integer?,
+        usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       }
       & Dodopayments::Internal::Type::request_parameters
 
@@ -60,6 +62,10 @@ module Dodopayments
 
       attr_accessor tax_id: String?
 
+      attr_accessor usage_threshold_amount: Integer?
+
+      attr_accessor usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
+
       def initialize: (
         subscription_id: String,
         ?billing: Dodopayments::BillingAddress?,
@@ -78,6 +84,8 @@ module Dodopayments
         ?subscription_period_count: Integer?,
         ?subscription_period_interval: Dodopayments::Models::time_interval?,
         ?tax_id: String?,
+        ?usage_threshold_amount: Integer?,
+        ?usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
@@ -99,6 +107,8 @@ module Dodopayments
         subscription_period_count: Integer?,
         subscription_period_interval: Dodopayments::Models::time_interval?,
         tax_id: String?,
+        usage_threshold_amount: Integer?,
+        usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?,
         request_options: Dodopayments::RequestOptions
       }
 
@@ -124,6 +134,7 @@ module Dodopayments
       type credit_entitlement_cart =
         {
           credit_entitlement_id: String,
+          auto_top_up: Dodopayments::AutoTopUpRequest?,
           credits_amount: String?,
           expires_after_days: Integer?,
           low_balance_threshold_percent: Integer?,
@@ -138,6 +149,8 @@ module Dodopayments
 
       class CreditEntitlementCart < Dodopayments::Internal::Type::BaseModel
         attr_accessor credit_entitlement_id: String
+
+        attr_accessor auto_top_up: Dodopayments::AutoTopUpRequest?
 
         attr_accessor credits_amount: String?
 
@@ -161,6 +174,7 @@ module Dodopayments
 
         def initialize: (
           credit_entitlement_id: String,
+          ?auto_top_up: Dodopayments::AutoTopUpRequest?,
           ?credits_amount: String?,
           ?expires_after_days: Integer?,
           ?low_balance_threshold_percent: Integer?,
@@ -175,6 +189,7 @@ module Dodopayments
 
         def to_hash: -> {
           credit_entitlement_id: String,
+          auto_top_up: Dodopayments::AutoTopUpRequest?,
           credits_amount: String?,
           expires_after_days: Integer?,
           low_balance_threshold_percent: Integer?,

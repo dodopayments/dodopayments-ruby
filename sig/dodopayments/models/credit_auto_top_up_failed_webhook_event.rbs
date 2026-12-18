@@ -1,0 +1,102 @@
+module Dodopayments
+  module Models
+    type credit_auto_top_up_failed_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::CreditAutoTopUpFailedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"credit.auto_top_up.failed"
+      }
+
+    class CreditAutoTopUpFailedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::CreditAutoTopUpFailedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"credit.auto_top_up.failed"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::CreditAutoTopUpFailedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"credit.auto_top_up.failed"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::CreditAutoTopUpFailedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"credit.auto_top_up.failed"
+      }
+
+      type data =
+        {
+          brand_id: String,
+          credit_entitlement_id: String,
+          credit_entitlement_name: String,
+          customer_id: String,
+          subscription_id: String,
+          amount: Integer?,
+          credits: String?,
+          currency: Dodopayments::Models::currency?,
+          failure_reason: String?,
+          invoice_id: String?,
+          payment_id: String?
+        }
+
+      class Data < Dodopayments::Internal::Type::BaseModel
+        attr_accessor brand_id: String
+
+        attr_accessor credit_entitlement_id: String
+
+        attr_accessor credit_entitlement_name: String
+
+        attr_accessor customer_id: String
+
+        attr_accessor subscription_id: String
+
+        attr_accessor amount: Integer?
+
+        attr_accessor credits: String?
+
+        attr_accessor currency: Dodopayments::Models::currency?
+
+        attr_accessor failure_reason: String?
+
+        attr_accessor invoice_id: String?
+
+        attr_accessor payment_id: String?
+
+        def initialize: (
+          brand_id: String,
+          credit_entitlement_id: String,
+          credit_entitlement_name: String,
+          customer_id: String,
+          subscription_id: String,
+          ?amount: Integer?,
+          ?credits: String?,
+          ?currency: Dodopayments::Models::currency?,
+          ?failure_reason: String?,
+          ?invoice_id: String?,
+          ?payment_id: String?
+        ) -> void
+
+        def to_hash: -> {
+          brand_id: String,
+          credit_entitlement_id: String,
+          credit_entitlement_name: String,
+          customer_id: String,
+          subscription_id: String,
+          amount: Integer?,
+          credits: String?,
+          currency: Dodopayments::Models::currency?,
+          failure_reason: String?,
+          invoice_id: String?,
+          payment_id: String?
+        }
+      end
+    end
+  end
+end
