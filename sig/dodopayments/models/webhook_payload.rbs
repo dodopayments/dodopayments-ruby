@@ -40,10 +40,12 @@ module Dodopayments
         | Dodopayments::WebhookPayload::Data::Payout
         | Dodopayments::WebhookPayload::Data::CreditLedgerEntry
         | Dodopayments::WebhookPayload::Data::CreditBalanceLow
+        | Dodopayments::WebhookPayload::Data::CreditAutoTopUp
         | Dodopayments::WebhookPayload::Data::AbandonedCheckout
         | Dodopayments::WebhookPayload::Data::DunningAttempt
         | Dodopayments::WebhookPayload::Data::EntitlementGrant
         | Dodopayments::WebhookPayload::Data::Invoice
+        | Dodopayments::WebhookPayload::Data::CheckoutSessionBlocked
 
       module Data
         extend Dodopayments::Internal::Type::Union
@@ -310,6 +312,78 @@ module Dodopayments
           }
         end
 
+        type credit_auto_top_up =
+          {
+            brand_id: String,
+            credit_entitlement_id: String,
+            credit_entitlement_name: String,
+            customer_id: String,
+            payload_type: :CreditAutoTopUp,
+            subscription_id: String,
+            amount: Integer?,
+            credits: String?,
+            currency: Dodopayments::Models::currency?,
+            failure_reason: String?,
+            invoice_id: String?,
+            payment_id: String?
+          }
+
+        class CreditAutoTopUp < Dodopayments::Internal::Type::BaseModel
+          attr_accessor brand_id: String
+
+          attr_accessor credit_entitlement_id: String
+
+          attr_accessor credit_entitlement_name: String
+
+          attr_accessor customer_id: String
+
+          attr_accessor payload_type: :CreditAutoTopUp
+
+          attr_accessor subscription_id: String
+
+          attr_accessor amount: Integer?
+
+          attr_accessor credits: String?
+
+          attr_accessor currency: Dodopayments::Models::currency?
+
+          attr_accessor failure_reason: String?
+
+          attr_accessor invoice_id: String?
+
+          attr_accessor payment_id: String?
+
+          def initialize: (
+            brand_id: String,
+            credit_entitlement_id: String,
+            credit_entitlement_name: String,
+            customer_id: String,
+            subscription_id: String,
+            ?amount: Integer?,
+            ?credits: String?,
+            ?currency: Dodopayments::Models::currency?,
+            ?failure_reason: String?,
+            ?invoice_id: String?,
+            ?payment_id: String?,
+            ?payload_type: :CreditAutoTopUp
+          ) -> void
+
+          def to_hash: -> {
+            brand_id: String,
+            credit_entitlement_id: String,
+            credit_entitlement_name: String,
+            customer_id: String,
+            payload_type: :CreditAutoTopUp,
+            subscription_id: String,
+            amount: Integer?,
+            credits: String?,
+            currency: Dodopayments::Models::currency?,
+            failure_reason: String?,
+            invoice_id: String?,
+            payment_id: String?
+          }
+        end
+
         type abandoned_checkout =
           {
             abandoned_at: Time,
@@ -486,6 +560,38 @@ module Dodopayments
           def initialize: (?payload_type: :Invoice) -> void
 
           def to_hash: -> { payload_type: :Invoice }
+        end
+
+        type checkout_session_blocked =
+          {
+            checkout_session_id: String,
+            message: String,
+            payload_type: :CheckoutSessionBlocked,
+            domain: String?
+          }
+
+        class CheckoutSessionBlocked < Dodopayments::Internal::Type::BaseModel
+          attr_accessor checkout_session_id: String
+
+          attr_accessor message: String
+
+          attr_accessor payload_type: :CheckoutSessionBlocked
+
+          attr_accessor domain: String?
+
+          def initialize: (
+            checkout_session_id: String,
+            message: String,
+            ?domain: String?,
+            ?payload_type: :CheckoutSessionBlocked
+          ) -> void
+
+          def to_hash: -> {
+            checkout_session_id: String,
+            message: String,
+            payload_type: :CheckoutSessionBlocked,
+            domain: String?
+          }
         end
 
         def self?.variants: -> ::Array[Dodopayments::Models::WebhookPayload::data]

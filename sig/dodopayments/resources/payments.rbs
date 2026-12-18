@@ -38,6 +38,8 @@ module Dodopayments
         ?page_number: Integer,
         ?page_size: Integer,
         ?product_id: String,
+        ?sort_by: Dodopayments::Models::PaymentListParams::sort_by,
+        ?sort_order: Dodopayments::Models::PaymentListParams::sort_order,
         ?status: Dodopayments::Models::PaymentListParams::status,
         ?subscription_id: String,
         ?request_options: Dodopayments::request_opts

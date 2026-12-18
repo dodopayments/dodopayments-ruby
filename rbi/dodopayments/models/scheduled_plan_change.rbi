@@ -27,6 +27,15 @@ module Dodopayments
       sig { returns(Time) }
       attr_accessor :effective_at
 
+      # The number of `payment_frequency_interval` units in one billing period of the
+      # new plan.
+      sig { returns(Integer) }
+      attr_accessor :payment_frequency_count
+
+      # The time unit of one billing period of the new plan.
+      sig { returns(Dodopayments::TimeInterval::TaggedSymbol) }
+      attr_accessor :payment_frequency_interval
+
       # The product ID the subscription will change to
       sig { returns(String) }
       attr_accessor :product_id
@@ -34,6 +43,19 @@ module Dodopayments
       # Quantity for the new plan
       sig { returns(Integer) }
       attr_accessor :quantity
+
+      # The recurring amount of the new plan for one billing period, in the lowest
+      # denomination of the subscription `currency`. It includes the quantity, the
+      # addons and the discounts at the time of the schedule. It does not include usage
+      # charges. When `tax_inclusive` is true, this amount includes the tax. Dodo
+      # Payments converts the amount again at the exchange rate on `effective_at`. Thus
+      # the charged amount can be different.
+      sig { returns(Integer) }
+      attr_accessor :recurring_pre_tax_amount
+
+      # True when `recurring_pre_tax_amount` includes the tax.
+      sig { returns(T::Boolean) }
+      attr_accessor :tax_inclusive
 
       # Description of the product being changed to
       sig { returns(T.nilable(String)) }
@@ -49,8 +71,12 @@ module Dodopayments
           addons: T::Array[Dodopayments::ScheduledPlanChange::Addon::OrHash],
           created_at: Time,
           effective_at: Time,
+          payment_frequency_count: Integer,
+          payment_frequency_interval: Dodopayments::TimeInterval::OrSymbol,
           product_id: String,
           quantity: Integer,
+          recurring_pre_tax_amount: Integer,
+          tax_inclusive: T::Boolean,
           product_description: T.nilable(String),
           product_name: T.nilable(String)
         ).returns(T.attached_class)
@@ -64,10 +90,24 @@ module Dodopayments
         created_at:,
         # When the change will be applied
         effective_at:,
+        # The number of `payment_frequency_interval` units in one billing period of the
+        # new plan.
+        payment_frequency_count:,
+        # The time unit of one billing period of the new plan.
+        payment_frequency_interval:,
         # The product ID the subscription will change to
         product_id:,
         # Quantity for the new plan
         quantity:,
+        # The recurring amount of the new plan for one billing period, in the lowest
+        # denomination of the subscription `currency`. It includes the quantity, the
+        # addons and the discounts at the time of the schedule. It does not include usage
+        # charges. When `tax_inclusive` is true, this amount includes the tax. Dodo
+        # Payments converts the amount again at the exchange rate on `effective_at`. Thus
+        # the charged amount can be different.
+        recurring_pre_tax_amount:,
+        # True when `recurring_pre_tax_amount` includes the tax.
+        tax_inclusive:,
         # Description of the product being changed to
         product_description: nil,
         # Name of the product being changed to
@@ -82,8 +122,13 @@ module Dodopayments
             addons: T::Array[Dodopayments::ScheduledPlanChange::Addon],
             created_at: Time,
             effective_at: Time,
+            payment_frequency_count: Integer,
+            payment_frequency_interval:
+              Dodopayments::TimeInterval::TaggedSymbol,
             product_id: String,
             quantity: Integer,
+            recurring_pre_tax_amount: Integer,
+            tax_inclusive: T::Boolean,
             product_description: T.nilable(String),
             product_name: T.nilable(String)
           }

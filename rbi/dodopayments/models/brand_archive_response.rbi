@@ -31,6 +31,10 @@ module Dodopayments
       sig { returns(Integer) }
       attr_accessor :subscriptions_moved
 
+      # The number of active website domains that moved to the target brand.
+      sig { returns(Integer) }
+      attr_accessor :website_domains_moved
+
       # Brand that received the moved records. Null when no target was given.
       sig { returns(T.nilable(String)) }
       attr_accessor :moved_to_brand_id
@@ -42,6 +46,7 @@ module Dodopayments
           collections_moved: Integer,
           products_moved: Integer,
           subscriptions_moved: Integer,
+          website_domains_moved: Integer,
           moved_to_brand_id: T.nilable(String)
         ).returns(T.attached_class)
       end
@@ -56,6 +61,8 @@ module Dodopayments
         products_moved:,
         # Count of live subscriptions moved to the target brand.
         subscriptions_moved:,
+        # The number of active website domains that moved to the target brand.
+        website_domains_moved:,
         # Brand that received the moved records. Null when no target was given.
         moved_to_brand_id: nil
       )
@@ -69,6 +76,7 @@ module Dodopayments
             collections_moved: Integer,
             products_moved: Integer,
             subscriptions_moved: Integer,
+            website_domains_moved: Integer,
             moved_to_brand_id: T.nilable(String)
           }
         )

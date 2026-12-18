@@ -19,6 +19,18 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :credits_amount
 
+      # Auto top-up defaults. A new subscription copies them. Null turns auto top-up
+      # off.
+      sig { returns(T.nilable(Dodopayments::AutoTopUpRequest)) }
+      attr_reader :auto_top_up
+
+      sig do
+        params(
+          auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest::OrHash)
+        ).void
+      end
+      attr_writer :auto_top_up
+
       # Currency for credit-related pricing
       sig { returns(T.nilable(Dodopayments::Currency::OrSymbol)) }
       attr_accessor :currency
@@ -84,6 +96,7 @@ module Dodopayments
         params(
           credit_entitlement_id: String,
           credits_amount: String,
+          auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest::OrHash),
           currency: T.nilable(Dodopayments::Currency::OrSymbol),
           expires_after_days: T.nilable(Integer),
           low_balance_threshold_percent: T.nilable(Integer),
@@ -109,6 +122,9 @@ module Dodopayments
         credit_entitlement_id:,
         # Number of credits to grant when this product is purchased
         credits_amount:,
+        # Auto top-up defaults. A new subscription copies them. Null turns auto top-up
+        # off.
+        auto_top_up: nil,
         # Currency for credit-related pricing
         currency: nil,
         # Number of days after which credits expire
@@ -147,6 +163,7 @@ module Dodopayments
           {
             credit_entitlement_id: String,
             credits_amount: String,
+            auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest),
             currency: T.nilable(Dodopayments::Currency::OrSymbol),
             expires_after_days: T.nilable(Integer),
             low_balance_threshold_percent: T.nilable(Integer),

@@ -88,7 +88,9 @@ module Dodopayments
       optional :preserve_on_plan_change, Dodopayments::Internal::Type::Boolean
 
       # @!attribute restricted_to
-      #   List of product IDs to restrict usage (if any).
+      #   The product IDs and the add-on IDs that the code covers. An ID that starts with
+      #   `adn_` is an add-on. The code covers only the listed items. No list covers all
+      #   items.
       #
       #   @return [Array<String>, nil]
       optional :restricted_to, Dodopayments::Internal::Type::ArrayOf[String], nil?: true
@@ -138,7 +140,7 @@ module Dodopayments
       #
       #   @param preserve_on_plan_change [Boolean] Whether this discount should be preserved when a subscription changes plans.
       #
-      #   @param restricted_to [Array<String>, nil] List of product IDs to restrict usage (if any).
+      #   @param restricted_to [Array<String>, nil] The product IDs and the add-on IDs that the code covers. An ID that starts with
       #
       #   @param starts_at [Time, nil] When the discount becomes active, if scheduled for the future.
       #

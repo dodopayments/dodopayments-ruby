@@ -54,7 +54,8 @@ module Dodopayments
       required :preserve_on_plan_change, Dodopayments::Internal::Type::Boolean
 
       # @!attribute restricted_to
-      #   List of product IDs to which this discount is restricted.
+      #   The product IDs and the add-on IDs that this discount covers. Empty covers all
+      #   items.
       #
       #   @return [Array<String>]
       required :restricted_to, Dodopayments::Internal::Type::ArrayOf[String]
@@ -138,7 +139,7 @@ module Dodopayments
       #
       #   @param preserve_on_plan_change [Boolean] Whether this discount should be preserved when a subscription changes plans.
       #
-      #   @param restricted_to [Array<String>] List of product IDs to which this discount is restricted.
+      #   @param restricted_to [Array<String>] The product IDs and the add-on IDs that this discount covers. Empty covers all i
       #
       #   @param times_used [Integer] How many times this discount has been used.
       #

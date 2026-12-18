@@ -58,6 +58,8 @@ class Dodopayments::Test::Resources::CheckoutSessionsTest < Dodopayments::Test::
         payment_method_required: Dodopayments::Internal::Type::Boolean,
         product_cart: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart]),
         total_price: Integer,
+        discount_coverage: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::DiscountCoverage]) | nil,
+        future_payments: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::FuturePayment]) | nil,
         next_billing_date: Time | nil,
         recurring_breakup: Dodopayments::Models::CheckoutSessionPreviewResponse::RecurringBreakup | nil,
         subscriptions: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::CheckoutSessionPreviewResponse::Subscription]) | nil,

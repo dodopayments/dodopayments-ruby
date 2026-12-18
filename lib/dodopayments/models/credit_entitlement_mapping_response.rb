@@ -9,6 +9,12 @@ module Dodopayments
       #   @return [String]
       required :id, String
 
+      # @!attribute auto_top_up
+      #   Auto top-up defaults of the credit entitlement.
+      #
+      #   @return [Dodopayments::Models::AutoTopUpResponse]
+      required :auto_top_up, -> { Dodopayments::AutoTopUpResponse }
+
       # @!attribute credit_entitlement_id
       #   ID of the credit entitlement
       #
@@ -123,10 +129,12 @@ module Dodopayments
       #   @return [String, nil]
       optional :trial_credits, String, nil?: true
 
-      # @!method initialize(id:, credit_entitlement_id:, credit_entitlement_name:, credit_entitlement_unit:, credits_amount:, overage_behavior:, overage_enabled:, proration_behavior:, rollover_enabled:, trial_credits_expire_after_trial:, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, price_per_unit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil)
+      # @!method initialize(id:, auto_top_up:, credit_entitlement_id:, credit_entitlement_name:, credit_entitlement_unit:, credits_amount:, overage_behavior:, overage_enabled:, proration_behavior:, rollover_enabled:, trial_credits_expire_after_trial:, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, price_per_unit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil)
       #   Response struct for credit entitlement mapping
       #
       #   @param id [String] Unique ID of this mapping
+      #
+      #   @param auto_top_up [Dodopayments::Models::AutoTopUpResponse] Auto top-up defaults of the credit entitlement.
       #
       #   @param credit_entitlement_id [String] ID of the credit entitlement
       #

@@ -37,7 +37,25 @@ module Dodopayments
       #   @return [Time, nil]
       optional :expires_at, Time, nil?: true
 
-      # @!method initialize(customer_id:, key:, product_id:, activations_limit: nil, expires_at: nil, request_options: {})
+      # @!attribute external_license_id
+      #   The ID of the license key on the platform that you used before Dodo. It must be
+      #   unique in your business. The product must have a license key entitlement.
+      #
+      #   @return [String, nil]
+      optional :external_license_id, String, nil?: true
+
+      # @!attribute subscription_id
+      #   Links the key to a subscription of the same customer. The key then gets the
+      #   status of the subscription, and Dodo makes no second key for it. You cannot send
+      #   `expires_at` together with this field.
+      #
+      #   @return [String, nil]
+      optional :subscription_id, String, nil?: true
+
+      # @!method initialize(customer_id:, key:, product_id:, activations_limit: nil, expires_at: nil, external_license_id: nil, subscription_id: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {Dodopayments::Models::LicenseKeyCreateParams} for more details.
+      #
       #   @param customer_id [String] The customer this license key belongs to.
       #
       #   @param key [String] The license key string to import.
@@ -47,6 +65,10 @@ module Dodopayments
       #   @param activations_limit [Integer, nil] Maximum number of activations allowed. Null means unlimited.
       #
       #   @param expires_at [Time, nil] Expiration timestamp. Null means the key never expires.
+      #
+      #   @param external_license_id [String, nil] The ID of the license key on the platform that you used before Dodo. It must be
+      #
+      #   @param subscription_id [String, nil] Links the key to a subscription of the same customer. The key then gets the stat
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

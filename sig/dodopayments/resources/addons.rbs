@@ -13,6 +13,7 @@ module Dodopayments
         ?price: Integer?,
         ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
         ?pricing_model: Dodopayments::Models::addon_pricing_model,
+        ?trial_billing: Dodopayments::Models::addon_trial_billing,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::AddonResponse
 
@@ -34,6 +35,7 @@ module Dodopayments
         ?price_tiers: ::Array[Dodopayments::AddonPriceTier]?,
         ?pricing_model: Dodopayments::Models::addon_pricing_model?,
         ?tax_category: Dodopayments::Models::tax_category?,
+        ?trial_billing: Dodopayments::Models::addon_trial_billing?,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::AddonResponse
 

@@ -438,11 +438,11 @@ module Dodopayments
         # @return [Hash{Symbol=>Object}]
         #
         # @example
-        #   # `checkout_addon` is a `Dodopayments::CheckoutAddon`
-        #   checkout_addon => {
-        #     addon_id: addon_id,
-        #     quantity: quantity,
-        #     max_quantity: max_quantity
+        #   # `applied_discount` is a `Dodopayments::AppliedDiscount`
+        #   applied_discount => {
+        #     amount: amount,
+        #     amount_saved: amount_saved,
+        #     code: code
         #   }
         def deconstruct_keys(keys)
           (keys || self.class.known_fields.keys)
