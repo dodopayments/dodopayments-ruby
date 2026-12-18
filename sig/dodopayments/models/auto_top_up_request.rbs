@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type auto_top_up_request =
+      {
+        enabled: bool,
+        credits: String?,
+        max_refills_per_period: Integer?,
+        threshold: String?
+      }
+
+    class AutoTopUpRequest < Dodopayments::Internal::Type::BaseModel
+      attr_accessor enabled: bool
+
+      attr_accessor credits: String?
+
+      attr_accessor max_refills_per_period: Integer?
+
+      attr_accessor threshold: String?
+
+      def initialize: (
+        enabled: bool,
+        ?credits: String?,
+        ?max_refills_per_period: Integer?,
+        ?threshold: String?
+      ) -> void
+
+      def to_hash: -> {
+        enabled: bool,
+        credits: String?,
+        max_refills_per_period: Integer?,
+        threshold: String?
+      }
+    end
+  end
+end

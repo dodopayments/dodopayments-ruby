@@ -5,6 +5,7 @@ module Dodopayments
         {
           id: String,
           customer_id: String,
+          external_license_id: String,
           page_number: Integer,
           page_size: Integer,
           status: Dodopayments::Models::Entitlements::GrantListParams::status
@@ -20,6 +21,10 @@ module Dodopayments
         attr_reader customer_id: String?
 
         def customer_id=: (String) -> String
+
+        attr_reader external_license_id: String?
+
+        def external_license_id=: (String) -> String
 
         attr_reader page_number: Integer?
 
@@ -38,6 +43,7 @@ module Dodopayments
         def initialize: (
           id: String,
           ?customer_id: String,
+          ?external_license_id: String,
           ?page_number: Integer,
           ?page_size: Integer,
           ?status: Dodopayments::Models::Entitlements::GrantListParams::status,
@@ -47,6 +53,7 @@ module Dodopayments
         def to_hash: -> {
           id: String,
           customer_id: String,
+          external_license_id: String,
           page_number: Integer,
           page_size: Integer,
           status: Dodopayments::Models::Entitlements::GrantListParams::status,

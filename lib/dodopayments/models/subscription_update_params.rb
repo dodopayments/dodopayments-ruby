@@ -130,7 +130,24 @@ module Dodopayments
       #   @return [String, nil]
       optional :tax_id, String, nil?: true
 
-      # @!method initialize(subscription_id:, billing: nil, cancel_at_next_billing_date: nil, cancel_reason: nil, cancellation_comment: nil, cancellation_feedback: nil, credit_entitlement_cart: nil, customer_business_name: nil, customer_name: nil, disable_on_demand: nil, metadata: nil, next_billing_date: nil, pause: nil, status: nil, subscription_period_count: nil, subscription_period_interval: nil, tax_id: nil, request_options: {})
+      # @!attribute usage_threshold_amount
+      #   When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+      #   usage at once. Represented in the lowest denomination of the subscription
+      #   currency. `null` removes the usage threshold. No field keeps the current value.
+      #
+      #   @return [Integer, nil]
+      optional :usage_threshold_amount, Integer, nil?: true
+
+      # @!attribute usage_threshold_failure_action
+      #   The subscription status after a failed threshold payment. The subscription must
+      #   have a usage threshold. No field keeps the current value.
+      #
+      #   @return [Symbol, Dodopayments::Models::UsageThresholdFailureAction, nil]
+      optional :usage_threshold_failure_action,
+               enum: -> { Dodopayments::UsageThresholdFailureAction },
+               nil?: true
+
+      # @!method initialize(subscription_id:, billing: nil, cancel_at_next_billing_date: nil, cancel_reason: nil, cancellation_comment: nil, cancellation_feedback: nil, credit_entitlement_cart: nil, customer_business_name: nil, customer_name: nil, disable_on_demand: nil, metadata: nil, next_billing_date: nil, pause: nil, status: nil, subscription_period_count: nil, subscription_period_interval: nil, tax_id: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::SubscriptionUpdateParams} for more details.
       #
@@ -168,6 +185,10 @@ module Dodopayments
       #
       #   @param tax_id [String, nil]
       #
+      #   @param usage_threshold_amount [Integer, nil] When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+      #
+      #   @param usage_threshold_failure_action [Symbol, Dodopayments::Models::UsageThresholdFailureAction, nil] The subscription status after a failed threshold payment. The subscription must
+      #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
 
       module CancelReason
@@ -188,6 +209,13 @@ module Dodopayments
         #
         #   @return [String]
         required :credit_entitlement_id, String
+
+        # @!attribute auto_top_up
+        #   Auto top-up settings of this credit entitlement on the subscription. The object
+        #   replaces all 4 settings.
+        #
+        #   @return [Dodopayments::Models::AutoTopUpRequest, nil]
+        optional :auto_top_up, -> { Dodopayments::AutoTopUpRequest }, nil?: true
 
         # @!attribute credits_amount
         #
@@ -240,8 +268,14 @@ module Dodopayments
         #   @return [Symbol, Dodopayments::Models::TimeInterval, nil]
         optional :rollover_timeframe_interval, enum: -> { Dodopayments::TimeInterval }, nil?: true
 
-        # @!method initialize(credit_entitlement_id:, credits_amount: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_enabled: nil, overage_limit: nil, rollover_enabled: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil)
+        # @!method initialize(credit_entitlement_id:, auto_top_up: nil, credits_amount: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_enabled: nil, overage_limit: nil, rollover_enabled: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Dodopayments::Models::SubscriptionUpdateParams::CreditEntitlementCart} for more
+        #   details.
+        #
         #   @param credit_entitlement_id [String]
+        #
+        #   @param auto_top_up [Dodopayments::Models::AutoTopUpRequest, nil] Auto top-up settings of this credit entitlement on the subscription. The object
         #
         #   @param credits_amount [String, nil]
         #

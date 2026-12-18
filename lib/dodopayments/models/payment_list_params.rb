@@ -56,6 +56,25 @@ module Dodopayments
       #   @return [String, nil]
       optional :product_id, String
 
+      # @!attribute sort_by
+      #   The field that sets the order of the list. The default is `created_at`. With no
+      #   `currency` filter, `amount` compares the stored USD equivalent of each payment,
+      #   at the exchange rate on the payment date. Thus two payments in one currency can
+      #   be in a different order than their `total_amount`, because the rates on their
+      #   dates are different. For some adaptive pricing payments, the stored value does
+      #   not include the adaptive pricing fee. With a `currency` filter, `amount`
+      #   compares `total_amount`. Payments with the same value are in `created_at` order,
+      #   then in `payment_id` order. These orders also follow `sort_order`.
+      #
+      #   @return [Symbol, Dodopayments::Models::PaymentListParams::SortBy, nil]
+      optional :sort_by, enum: -> { Dodopayments::PaymentListParams::SortBy }
+
+      # @!attribute sort_order
+      #   The direction of the sort. The default is `desc`.
+      #
+      #   @return [Symbol, Dodopayments::Models::PaymentListParams::SortOrder, nil]
+      optional :sort_order, enum: -> { Dodopayments::PaymentListParams::SortOrder }
+
       # @!attribute status
       #   Filter by status
       #
@@ -68,7 +87,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :subscription_id, String
 
-      # @!method initialize(brand_id: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, page_number: nil, page_size: nil, product_id: nil, status: nil, subscription_id: nil, request_options: {})
+      # @!method initialize(brand_id: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, page_number: nil, page_size: nil, product_id: nil, sort_by: nil, sort_order: nil, status: nil, subscription_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::PaymentListParams} for more details.
       #
@@ -87,6 +106,10 @@ module Dodopayments
       #   @param page_size [Integer] Page size default is 10 max is 100
       #
       #   @param product_id [String] Filter by product id
+      #
+      #   @param sort_by [Symbol, Dodopayments::Models::PaymentListParams::SortBy] The field that sets the order of the list. The default is `created_at`.
+      #
+      #   @param sort_order [Symbol, Dodopayments::Models::PaymentListParams::SortOrder] The direction of the sort. The default is `desc`.
       #
       #   @param status [Symbol, Dodopayments::Models::PaymentListParams::Status] Filter by status
       #
@@ -243,6 +266,35 @@ module Dodopayments
         YER = :YER
         ZAR = :ZAR
         ZMW = :ZMW
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # The field that sets the order of the list. The default is `created_at`. With no
+      # `currency` filter, `amount` compares the stored USD equivalent of each payment,
+      # at the exchange rate on the payment date. Thus two payments in one currency can
+      # be in a different order than their `total_amount`, because the rates on their
+      # dates are different. For some adaptive pricing payments, the stored value does
+      # not include the adaptive pricing fee. With a `currency` filter, `amount`
+      # compares `total_amount`. Payments with the same value are in `created_at` order,
+      # then in `payment_id` order. These orders also follow `sort_order`.
+      module SortBy
+        extend Dodopayments::Internal::Type::Enum
+
+        CREATED_AT = :created_at
+        AMOUNT = :amount
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # The direction of the sort. The default is `desc`.
+      module SortOrder
+        extend Dodopayments::Internal::Type::Enum
+
+        ASC = :asc
+        DESC = :desc
 
         # @!method self.values
         #   @return [Array<Symbol>]

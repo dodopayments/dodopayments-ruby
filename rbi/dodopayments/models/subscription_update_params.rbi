@@ -134,6 +134,19 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :tax_id
 
+      # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+      # usage at once. Represented in the lowest denomination of the subscription
+      # currency. `null` removes the usage threshold. No field keeps the current value.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :usage_threshold_amount
+
+      # The subscription status after a failed threshold payment. The subscription must
+      # have a usage threshold. No field keeps the current value.
+      sig do
+        returns(T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol))
+      end
+      attr_accessor :usage_threshold_failure_action
+
       sig do
         params(
           subscription_id: String,
@@ -167,6 +180,9 @@ module Dodopayments
           subscription_period_interval:
             T.nilable(Dodopayments::TimeInterval::OrSymbol),
           tax_id: T.nilable(String),
+          usage_threshold_amount: T.nilable(Integer),
+          usage_threshold_failure_action:
+            T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -220,6 +236,13 @@ module Dodopayments
         # interval is retained.
         subscription_period_interval: nil,
         tax_id: nil,
+        # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+        # usage at once. Represented in the lowest denomination of the subscription
+        # currency. `null` removes the usage threshold. No field keeps the current value.
+        usage_threshold_amount: nil,
+        # The subscription status after a failed threshold payment. The subscription must
+        # have a usage threshold. No field keeps the current value.
+        usage_threshold_failure_action: nil,
         request_options: {}
       )
       end
@@ -258,6 +281,9 @@ module Dodopayments
             subscription_period_interval:
               T.nilable(Dodopayments::TimeInterval::OrSymbol),
             tax_id: T.nilable(String),
+            usage_threshold_amount: T.nilable(Integer),
+            usage_threshold_failure_action:
+              T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol),
             request_options: Dodopayments::RequestOptions
           }
         )
@@ -323,6 +349,18 @@ module Dodopayments
         sig { returns(String) }
         attr_accessor :credit_entitlement_id
 
+        # Auto top-up settings of this credit entitlement on the subscription. The object
+        # replaces all 4 settings.
+        sig { returns(T.nilable(Dodopayments::AutoTopUpRequest)) }
+        attr_reader :auto_top_up
+
+        sig do
+          params(
+            auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest::OrHash)
+          ).void
+        end
+        attr_writer :auto_top_up
+
         sig { returns(T.nilable(String)) }
         attr_accessor :credits_amount
 
@@ -357,6 +395,7 @@ module Dodopayments
         sig do
           params(
             credit_entitlement_id: String,
+            auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest::OrHash),
             credits_amount: T.nilable(String),
             expires_after_days: T.nilable(Integer),
             low_balance_threshold_percent: T.nilable(Integer),
@@ -372,6 +411,9 @@ module Dodopayments
         end
         def self.new(
           credit_entitlement_id:,
+          # Auto top-up settings of this credit entitlement on the subscription. The object
+          # replaces all 4 settings.
+          auto_top_up: nil,
           credits_amount: nil,
           expires_after_days: nil,
           low_balance_threshold_percent: nil,
@@ -390,6 +432,7 @@ module Dodopayments
           override.returns(
             {
               credit_entitlement_id: String,
+              auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest),
               credits_amount: T.nilable(String),
               expires_after_days: T.nilable(Integer),
               low_balance_threshold_percent: T.nilable(Integer),

@@ -1,0 +1,58 @@
+module Dodopayments
+  module Models
+    type checkout_session_blocked_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::CheckoutSessionBlockedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"checkout_session.blocked"
+      }
+
+    class CheckoutSessionBlockedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::CheckoutSessionBlockedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"checkout_session.blocked"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::CheckoutSessionBlockedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"checkout_session.blocked"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::CheckoutSessionBlockedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"checkout_session.blocked"
+      }
+
+      type data =
+        { checkout_session_id: String, message: String, domain: String? }
+
+      class Data < Dodopayments::Internal::Type::BaseModel
+        attr_accessor checkout_session_id: String
+
+        attr_accessor message: String
+
+        attr_accessor domain: String?
+
+        def initialize: (
+          checkout_session_id: String,
+          message: String,
+          ?domain: String?
+        ) -> void
+
+        def to_hash: -> {
+          checkout_session_id: String,
+          message: String,
+          domain: String?
+        }
+      end
+    end
+  end
+end

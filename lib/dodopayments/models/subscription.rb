@@ -282,7 +282,24 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :trial_amount, Integer, nil?: true
 
-      # @!method initialize(addons:, billing:, billing_mode:, brand_id:, cancel_at_next_billing_date:, created_at:, credit_entitlement_cart:, currency:, customer:, has_payment_method:, metadata:, meter_credit_entitlement_cart:, meters:, next_billing_date:, on_demand:, payment_frequency_count:, payment_frequency_interval:, previous_billing_date:, product_id:, quantity:, recurring_pre_tax_amount:, status:, subscription_id:, subscription_period_count:, subscription_period_interval:, tax_inclusive:, trial_period_days:, cancellation_comment: nil, cancellation_feedback: nil, cancelled_at: nil, cancelled_by: nil, collection_method: nil, custom_field_responses: nil, customer_business_name: nil, discount_cycles_remaining: nil, discount_id: nil, discounts: nil, expires_at: nil, paused_at: nil, payment_method_id: nil, payment_terms_days: nil, scheduled_change: nil, tax_id: nil, trial_amount: nil)
+      # @!attribute usage_threshold_amount
+      #   When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+      #   usage at once. Represented in the lowest denomination of the subscription
+      #   currency. `null` when the subscription has no usage threshold.
+      #
+      #   @return [Integer, nil]
+      optional :usage_threshold_amount, Integer, nil?: true
+
+      # @!attribute usage_threshold_failure_action
+      #   The subscription status after a failed threshold payment. `null` when the
+      #   subscription has no usage threshold.
+      #
+      #   @return [Symbol, Dodopayments::Models::UsageThresholdFailureAction, nil]
+      optional :usage_threshold_failure_action,
+               enum: -> { Dodopayments::UsageThresholdFailureAction },
+               nil?: true
+
+      # @!method initialize(addons:, billing:, billing_mode:, brand_id:, cancel_at_next_billing_date:, created_at:, credit_entitlement_cart:, currency:, customer:, has_payment_method:, metadata:, meter_credit_entitlement_cart:, meters:, next_billing_date:, on_demand:, payment_frequency_count:, payment_frequency_interval:, previous_billing_date:, product_id:, quantity:, recurring_pre_tax_amount:, status:, subscription_id:, subscription_period_count:, subscription_period_interval:, tax_inclusive:, trial_period_days:, cancellation_comment: nil, cancellation_feedback: nil, cancelled_at: nil, cancelled_by: nil, collection_method: nil, custom_field_responses: nil, customer_business_name: nil, discount_cycles_remaining: nil, discount_id: nil, discounts: nil, expires_at: nil, paused_at: nil, payment_method_id: nil, payment_terms_days: nil, scheduled_change: nil, tax_id: nil, trial_amount: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Subscription} for more details.
       #
@@ -375,6 +392,10 @@ module Dodopayments
       #   @param tax_id [String, nil] Tax identifier provided for this subscription (if applicable)
       #
       #   @param trial_amount [Integer, nil] Per-unit trial amount after discounts, snapshotted at subscription creation
+      #
+      #   @param usage_threshold_amount [Integer, nil] When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+      #
+      #   @param usage_threshold_failure_action [Symbol, Dodopayments::Models::UsageThresholdFailureAction, nil] The subscription status after a failed threshold payment. `null` when the subscr
 
       # `invoice_led` when invoices bill the subscription. `normal` otherwise.
       #

@@ -3,7 +3,10 @@ module Dodopayments
     type unwrap_webhook_event =
       Dodopayments::AbandonedCheckoutDetectedWebhookEvent
       | Dodopayments::AbandonedCheckoutRecoveredWebhookEvent
+      | Dodopayments::CheckoutSessionBlockedWebhookEvent
       | Dodopayments::CreditAddedWebhookEvent
+      | Dodopayments::CreditAutoTopUpFailedWebhookEvent
+      | Dodopayments::CreditAutoTopUpSucceededWebhookEvent
       | Dodopayments::CreditBalanceLowWebhookEvent
       | Dodopayments::CreditDeductedWebhookEvent
       | Dodopayments::CreditExpiredWebhookEvent

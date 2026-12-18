@@ -13,10 +13,11 @@ module Dodopayments
       required :id, String
 
       # @!attribute move_products_to
-      #   Brand that takes over the products and the live subscriptions of the brand you
-      #   archive. It must be a brand of the same business, and it must not be archived.
-      #   The primary brand (its brand id is the business id) is a valid target. Omit this
-      #   field only when the brand holds no products and no live subscriptions.
+      #   The brand that gets the products, the live subscriptions, the product
+      #   collections and the active website domains of the brand that you archive. It
+      #   must be a brand of the same business, and it must not be archived. The primary
+      #   brand (its brand id is the business id) is a valid target. Omit this field only
+      #   when the brand has none of these records.
       #
       #   @return [String, nil]
       optional :move_products_to, String, nil?: true
@@ -27,7 +28,7 @@ module Dodopayments
       #
       #   @param id [String]
       #
-      #   @param move_products_to [String, nil] Brand that takes over the products and the live subscriptions of the
+      #   @param move_products_to [String, nil] The brand that gets the products, the live subscriptions, the product
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

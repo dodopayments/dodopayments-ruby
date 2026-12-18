@@ -31,7 +31,7 @@ module Dodopayments
       #
       # @param preserve_on_plan_change [Boolean] Whether this discount should be preserved when a subscription changes plans.
       #
-      # @param restricted_to [Array<String>, nil] List of product IDs to restrict usage (if any).
+      # @param restricted_to [Array<String>, nil] The product IDs and the add-on IDs that the code covers. An ID that starts with
       #
       # @param starts_at [Time, nil] When the discount becomes active, if scheduled for the future.
       #
@@ -102,7 +102,7 @@ module Dodopayments
       #
       # @param preserve_on_plan_change [Boolean, nil] Whether this discount should be preserved when a subscription changes plans.
       #
-      # @param restricted_to [Array<String>, nil] If present, replaces all restricted product IDs with this new set.
+      # @param restricted_to [Array<String>, nil] If present, replaces the full list with these product IDs and add-on IDs. Omit i
       #
       # @param starts_at [Time, nil] If present, update `starts_at` (double-option: send `null` to clear it).
       #
@@ -145,7 +145,7 @@ module Dodopayments
       #
       # @param page_size [Integer] Page size (default = 10, max = 100).
       #
-      # @param product_id [String] Filter by product restriction (only discounts that apply to this product)
+      # @param product_id [String] Filter by restriction: only the discounts that list this product ID or add-on ID
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

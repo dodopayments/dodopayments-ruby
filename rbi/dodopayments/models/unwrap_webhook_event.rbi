@@ -10,7 +10,10 @@ module Dodopayments
           T.any(
             Dodopayments::AbandonedCheckoutDetectedWebhookEvent,
             Dodopayments::AbandonedCheckoutRecoveredWebhookEvent,
+            Dodopayments::CheckoutSessionBlockedWebhookEvent,
             Dodopayments::CreditAddedWebhookEvent,
+            Dodopayments::CreditAutoTopUpFailedWebhookEvent,
+            Dodopayments::CreditAutoTopUpSucceededWebhookEvent,
             Dodopayments::CreditBalanceLowWebhookEvent,
             Dodopayments::CreditDeductedWebhookEvent,
             Dodopayments::CreditExpiredWebhookEvent,

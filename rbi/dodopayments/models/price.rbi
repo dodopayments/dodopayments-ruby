@@ -482,6 +482,23 @@ module Dodopayments
         sig { returns(T.nilable(T::Boolean)) }
         attr_accessor :tax_inclusive
 
+        # When the unbilled usage of a subscription reaches this amount, Dodo Payments
+        # charges the unbilled usage at once. Represented in the lowest denomination of
+        # the currency. A new subscription copies this value. Null turns it off. In a
+        # `PATCH`, no field keeps the current value.
+        sig { returns(T.nilable(Integer)) }
+        attr_accessor :usage_threshold_amount
+
+        # The subscription status after a failed threshold payment. A new subscription
+        # copies this value. Defaults to `continue`. In a `PATCH`, no field keeps the
+        # current value.
+        sig do
+          returns(
+            T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol)
+          )
+        end
+        attr_accessor :usage_threshold_failure_action
+
         # Usage Based price details.
         sig do
           params(
@@ -496,6 +513,9 @@ module Dodopayments
             meters: T.nilable(T::Array[Dodopayments::AddMeterToPrice::OrHash]),
             purchasing_power_parity: T::Boolean,
             tax_inclusive: T.nilable(T::Boolean),
+            usage_threshold_amount: T.nilable(Integer),
+            usage_threshold_failure_action:
+              T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol),
             type: Symbol
           ).returns(T.attached_class)
         end
@@ -552,6 +572,15 @@ module Dodopayments
           purchasing_power_parity: nil,
           # Indicates if the price is tax inclusive
           tax_inclusive: nil,
+          # When the unbilled usage of a subscription reaches this amount, Dodo Payments
+          # charges the unbilled usage at once. Represented in the lowest denomination of
+          # the currency. A new subscription copies this value. Null turns it off. In a
+          # `PATCH`, no field keeps the current value.
+          usage_threshold_amount: nil,
+          # The subscription status after a failed threshold payment. A new subscription
+          # copies this value. Defaults to `continue`. In a `PATCH`, no field keeps the
+          # current value.
+          usage_threshold_failure_action: nil,
           type: :usage_based_price
         )
         end
@@ -571,7 +600,10 @@ module Dodopayments
               discount_bps: T.nilable(Integer),
               meters: T.nilable(T::Array[Dodopayments::AddMeterToPrice]),
               purchasing_power_parity: T::Boolean,
-              tax_inclusive: T.nilable(T::Boolean)
+              tax_inclusive: T.nilable(T::Boolean),
+              usage_threshold_amount: T.nilable(Integer),
+              usage_threshold_failure_action:
+                T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol)
             }
           )
         end

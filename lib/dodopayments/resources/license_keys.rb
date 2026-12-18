@@ -3,7 +3,10 @@
 module Dodopayments
   module Resources
     class LicenseKeys
-      # @overload create(customer_id:, key:, product_id:, activations_limit: nil, expires_at: nil, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::LicenseKeyCreateParams} for more details.
+      #
+      # @overload create(customer_id:, key:, product_id:, activations_limit: nil, expires_at: nil, external_license_id: nil, subscription_id: nil, request_options: {})
       #
       # @param customer_id [String] The customer this license key belongs to.
       #
@@ -14,6 +17,10 @@ module Dodopayments
       # @param activations_limit [Integer, nil] Maximum number of activations allowed. Null means unlimited.
       #
       # @param expires_at [Time, nil] Expiration timestamp. Null means the key never expires.
+      #
+      # @param external_license_id [String, nil] The ID of the license key on the platform that you used before Dodo. It must be
+      #
+      # @param subscription_id [String, nil] Links the key to a subscription of the same customer. The key then gets the stat
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

@@ -16,10 +16,24 @@ module Dodopayments
       #   @return [Dodopayments::Models::Subscription]
       required :new_plan, -> { Dodopayments::Subscription }
 
-      # @!method initialize(immediate_charge:, new_plan:)
+      # @!attribute future_payments
+      #   The renewals of the new plan, one item each time a code ends. Absent when the
+      #   add-on discounts are off.
+      #
+      #   @return [Array<Dodopayments::Models::FuturePayment>, nil]
+      optional :future_payments,
+               -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::FuturePayment] },
+               nil?: true
+
+      # @!method initialize(immediate_charge:, new_plan:, future_payments: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Dodopayments::Models::SubscriptionPreviewChangePlanResponse} for more details.
+      #
       #   @param immediate_charge [Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge]
       #
       #   @param new_plan [Dodopayments::Models::Subscription] Response struct representing subscription details
+      #
+      #   @param future_payments [Array<Dodopayments::Models::FuturePayment>, nil] The renewals of the new plan, one item each time a code ends. Absent when the ad
 
       # @see Dodopayments::Models::SubscriptionPreviewChangePlanResponse#immediate_charge
       class ImmediateCharge < Dodopayments::Internal::Type::BaseModel
@@ -202,6 +216,15 @@ module Dodopayments
             #   @return [String, nil]
             optional :description, String, nil?: true
 
+            # @!attribute line_total
+            #   The amount of the line in `currency` minor units, before `proration_factor`.
+            #   Like `unit_price`, it includes the tax when `tax_inclusive` is true. `tax` holds
+            #   the tax of the line. `unit_price` is rounded, so `unit_price` times `quantity`
+            #   can differ from this value.
+            #
+            #   @return [Integer, nil]
+            optional :line_total, Integer, nil?: true
+
             # @!attribute price_breakdown
             #   The tiers that set the line price, in the addon currency. Absent for a flat
             #   addon. `unit_price` of a graduated addon is an average.
@@ -214,7 +237,7 @@ module Dodopayments
             #   @return [Integer, nil]
             optional :tax, Integer, nil?: true
 
-            # @!method initialize(id:, currency:, name:, pricing_model:, proration_factor:, quantity:, tax_category:, tax_inclusive:, tax_rate:, unit_price:, description: nil, price_breakdown: nil, tax: nil, type: :addon)
+            # @!method initialize(id:, currency:, name:, pricing_model:, proration_factor:, quantity:, tax_category:, tax_inclusive:, tax_rate:, unit_price:, description: nil, line_total: nil, price_breakdown: nil, tax: nil, type: :addon)
             #   Some parameter documentations has been truncated, see
             #   {Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge::LineItem::Addon}
             #   for more details.
@@ -240,6 +263,8 @@ module Dodopayments
             #   @param unit_price [Integer]
             #
             #   @param description [String, nil]
+            #
+            #   @param line_total [Integer, nil] The amount of the line in `currency` minor units, before `proration_factor`. Lik
             #
             #   @param price_breakdown [Dodopayments::Models::PriceBreakdown, nil] The tiers that set the line price, in the addon currency. Absent for a flat addo
             #
