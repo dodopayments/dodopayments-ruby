@@ -167,6 +167,9 @@ module Dodopayments
           subscription_period_interval:
             T.nilable(Dodopayments::TimeInterval::OrSymbol),
           tax_id: T.nilable(String),
+          usage_threshold_amount: T.nilable(Integer),
+          usage_threshold_failure_action:
+            T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(Dodopayments::Subscription)
       end
@@ -221,6 +224,13 @@ module Dodopayments
         # interval is retained.
         subscription_period_interval: nil,
         tax_id: nil,
+        # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+        # usage at once. Represented in the lowest denomination of the subscription
+        # currency. `null` removes the usage threshold. No field keeps the current value.
+        usage_threshold_amount: nil,
+        # The subscription status after a failed threshold payment. The subscription must
+        # have a usage threshold. No field keeps the current value.
+        usage_threshold_failure_action: nil,
         request_options: {}
       )
       end

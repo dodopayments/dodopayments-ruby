@@ -41,7 +41,8 @@ module Dodopayments
       sig { returns(T::Boolean) }
       attr_accessor :preserve_on_plan_change
 
-      # List of product IDs to which this discount is restricted.
+      # The product IDs and the add-on IDs that this discount covers. Empty covers all
+      # items.
       sig { returns(T::Array[String]) }
       attr_accessor :restricted_to
 
@@ -137,7 +138,8 @@ module Dodopayments
         # Whether this discount should be preserved when a subscription changes plans.
         # Default: false (discount is removed on plan change)
         preserve_on_plan_change:,
-        # List of product IDs to which this discount is restricted.
+        # The product IDs and the add-on IDs that this discount covers. Empty covers all
+        # items.
         restricted_to:,
         # How many times this discount has been used.
         times_used:,

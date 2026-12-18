@@ -186,7 +186,9 @@ module Dodopayments
           discount_bps: Integer?,
           meters: ::Array[Dodopayments::AddMeterToPrice]?,
           purchasing_power_parity: bool,
-          tax_inclusive: bool?
+          tax_inclusive: bool?,
+          usage_threshold_amount: Integer?,
+          usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
         }
 
       class UsageBasedPrice < Dodopayments::Internal::Type::BaseModel
@@ -218,6 +220,10 @@ module Dodopayments
 
         attr_accessor tax_inclusive: bool?
 
+        attr_accessor usage_threshold_amount: Integer?
+
+        attr_accessor usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
+
         def initialize: (
           currency: Dodopayments::Models::currency,
           fixed_price: Integer,
@@ -230,6 +236,8 @@ module Dodopayments
           ?meters: ::Array[Dodopayments::AddMeterToPrice]?,
           ?purchasing_power_parity: bool,
           ?tax_inclusive: bool?,
+          ?usage_threshold_amount: Integer?,
+          ?usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?,
           ?type: :usage_based_price
         ) -> void
 
@@ -245,7 +253,9 @@ module Dodopayments
           discount_bps: Integer?,
           meters: ::Array[Dodopayments::AddMeterToPrice]?,
           purchasing_power_parity: bool,
-          tax_inclusive: bool?
+          tax_inclusive: bool?,
+          usage_threshold_amount: Integer?,
+          usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
         }
       end
 

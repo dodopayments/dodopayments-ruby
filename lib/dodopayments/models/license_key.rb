@@ -77,6 +77,13 @@ module Dodopayments
       #   @return [Time, nil]
       optional :expires_at, Time, nil?: true
 
+      # @!attribute external_license_id
+      #   The ID of the license key on the platform that you used before Dodo, if you gave
+      #   one.
+      #
+      #   @return [String, nil]
+      optional :external_license_id, String, nil?: true
+
       # @!attribute payment_id
       #   The unique identifier of the payment associated with the license key, if any.
       #
@@ -90,7 +97,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :subscription_id, String, nil?: true
 
-      # @!method initialize(id:, brand_id:, business_id:, created_at:, customer_id:, instances_count:, key:, product_id:, source:, status:, activations_limit: nil, expires_at: nil, payment_id: nil, subscription_id: nil)
+      # @!method initialize(id:, brand_id:, business_id:, created_at:, customer_id:, instances_count:, key:, product_id:, source:, status:, activations_limit: nil, expires_at: nil, external_license_id: nil, payment_id: nil, subscription_id: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::LicenseKey} for more details.
       #
@@ -117,6 +124,8 @@ module Dodopayments
       #   @param activations_limit [Integer, nil] The maximum number of activations allowed for this license key.
       #
       #   @param expires_at [Time, nil] The timestamp indicating when the license key expires, in UTC.
+      #
+      #   @param external_license_id [String, nil] The ID of the license key on the platform that you used before Dodo, if you gave
       #
       #   @param payment_id [String, nil] The unique identifier of the payment associated with the license key, if any.
       #

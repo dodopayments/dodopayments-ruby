@@ -7,6 +7,8 @@ module Dodopayments
         product_id: String,
         ?activations_limit: Integer?,
         ?expires_at: Time?,
+        ?external_license_id: String?,
+        ?subscription_id: String?,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::LicenseKey
 

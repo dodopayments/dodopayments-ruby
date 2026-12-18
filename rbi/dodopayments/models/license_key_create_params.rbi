@@ -34,6 +34,17 @@ module Dodopayments
       sig { returns(T.nilable(Time)) }
       attr_accessor :expires_at
 
+      # The ID of the license key on the platform that you used before Dodo. It must be
+      # unique in your business. The product must have a license key entitlement.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :external_license_id
+
+      # Links the key to a subscription of the same customer. The key then gets the
+      # status of the subscription, and Dodo makes no second key for it. You cannot send
+      # `expires_at` together with this field.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :subscription_id
+
       sig do
         params(
           customer_id: String,
@@ -41,6 +52,8 @@ module Dodopayments
           product_id: String,
           activations_limit: T.nilable(Integer),
           expires_at: T.nilable(Time),
+          external_license_id: T.nilable(String),
+          subscription_id: T.nilable(String),
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -55,6 +68,13 @@ module Dodopayments
         activations_limit: nil,
         # Expiration timestamp. Null means the key never expires.
         expires_at: nil,
+        # The ID of the license key on the platform that you used before Dodo. It must be
+        # unique in your business. The product must have a license key entitlement.
+        external_license_id: nil,
+        # Links the key to a subscription of the same customer. The key then gets the
+        # status of the subscription, and Dodo makes no second key for it. You cannot send
+        # `expires_at` together with this field.
+        subscription_id: nil,
         request_options: {}
       )
       end
@@ -67,6 +87,8 @@ module Dodopayments
             product_id: String,
             activations_limit: T.nilable(Integer),
             expires_at: T.nilable(Time),
+            external_license_id: T.nilable(String),
+            subscription_id: T.nilable(String),
             request_options: Dodopayments::RequestOptions
           }
         )

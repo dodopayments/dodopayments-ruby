@@ -51,7 +51,10 @@ module Dodopayments
         String payload
       ) -> (Dodopayments::AbandonedCheckoutDetectedWebhookEvent
       | Dodopayments::AbandonedCheckoutRecoveredWebhookEvent
+      | Dodopayments::CheckoutSessionBlockedWebhookEvent
       | Dodopayments::CreditAddedWebhookEvent
+      | Dodopayments::CreditAutoTopUpFailedWebhookEvent
+      | Dodopayments::CreditAutoTopUpSucceededWebhookEvent
       | Dodopayments::CreditBalanceLowWebhookEvent
       | Dodopayments::CreditDeductedWebhookEvent
       | Dodopayments::CreditExpiredWebhookEvent
@@ -113,7 +116,10 @@ module Dodopayments
         ?key: String?
       ) -> (Dodopayments::AbandonedCheckoutDetectedWebhookEvent
       | Dodopayments::AbandonedCheckoutRecoveredWebhookEvent
+      | Dodopayments::CheckoutSessionBlockedWebhookEvent
       | Dodopayments::CreditAddedWebhookEvent
+      | Dodopayments::CreditAutoTopUpFailedWebhookEvent
+      | Dodopayments::CreditAutoTopUpSucceededWebhookEvent
       | Dodopayments::CreditBalanceLowWebhookEvent
       | Dodopayments::CreditDeductedWebhookEvent
       | Dodopayments::CreditExpiredWebhookEvent

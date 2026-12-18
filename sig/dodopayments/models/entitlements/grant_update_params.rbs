@@ -1,0 +1,53 @@
+module Dodopayments
+  module Models
+    module Entitlements
+      type grant_update_params =
+        {
+          id: String,
+          grant_id: String,
+          license_key: Dodopayments::Entitlements::GrantUpdateParams::LicenseKey?,
+          subscription_id: String?
+        }
+        & Dodopayments::Internal::Type::request_parameters
+
+      class GrantUpdateParams < Dodopayments::Internal::Type::BaseModel
+        extend Dodopayments::Internal::Type::RequestParameters::Converter
+        include Dodopayments::Internal::Type::RequestParameters
+
+        attr_accessor id: String
+
+        attr_accessor grant_id: String
+
+        attr_accessor license_key: Dodopayments::Entitlements::GrantUpdateParams::LicenseKey?
+
+        attr_accessor subscription_id: String?
+
+        def initialize: (
+          id: String,
+          grant_id: String,
+          ?license_key: Dodopayments::Entitlements::GrantUpdateParams::LicenseKey?,
+          ?subscription_id: String?,
+          ?request_options: Dodopayments::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          grant_id: String,
+          license_key: Dodopayments::Entitlements::GrantUpdateParams::LicenseKey?,
+          subscription_id: String?,
+          request_options: Dodopayments::RequestOptions
+        }
+
+        type license_key = { external_license_id: String? }
+
+        class LicenseKey < Dodopayments::Internal::Type::BaseModel
+          attr_accessor external_license_id: String?
+
+          def initialize: (?external_license_id: String?) -> void
+
+          def to_hash: -> { external_license_id: String? }
+        end
+      end
+    end
+  end
+end

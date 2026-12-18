@@ -40,7 +40,7 @@ module Dodopayments
       optional :page_size, Integer
 
       # @!attribute product_id
-      #   Filter by product restriction (only discounts that apply to this product)
+      #   Filter by restriction: only the discounts that list this product ID or add-on ID
       #
       #   @return [String, nil]
       optional :product_id, String
@@ -59,7 +59,7 @@ module Dodopayments
       #
       #   @param page_size [Integer] Page size (default = 10, max = 100).
       #
-      #   @param product_id [String] Filter by product restriction (only discounts that apply to this product)
+      #   @param product_id [String] Filter by restriction: only the discounts that list this product ID or add-on ID
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

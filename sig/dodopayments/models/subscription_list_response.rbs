@@ -37,7 +37,9 @@ module Dodopayments
         product_name: String?,
         scheduled_change: Dodopayments::ScheduledPlanChange?,
         tax_id: String?,
-        trial_amount: Integer?
+        trial_amount: Integer?,
+        usage_threshold_amount: Integer?,
+        usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       }
 
     class SubscriptionListResponse < Dodopayments::Internal::Type::BaseModel
@@ -113,6 +115,10 @@ module Dodopayments
 
       attr_accessor trial_amount: Integer?
 
+      attr_accessor usage_threshold_amount: Integer?
+
+      attr_accessor usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
+
       def initialize: (
         billing: Dodopayments::BillingAddress,
         billing_mode: Dodopayments::Models::SubscriptionListResponse::billing_mode,
@@ -149,7 +155,9 @@ module Dodopayments
         ?product_name: String?,
         ?scheduled_change: Dodopayments::ScheduledPlanChange?,
         ?tax_id: String?,
-        ?trial_amount: Integer?
+        ?trial_amount: Integer?,
+        ?usage_threshold_amount: Integer?,
+        ?usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       ) -> void
 
       def to_hash: -> {
@@ -188,7 +196,9 @@ module Dodopayments
         product_name: String?,
         scheduled_change: Dodopayments::ScheduledPlanChange?,
         tax_id: String?,
-        trial_amount: Integer?
+        trial_amount: Integer?,
+        usage_threshold_amount: Integer?,
+        usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       }
 
       type billing_mode = :normal | :invoice_led

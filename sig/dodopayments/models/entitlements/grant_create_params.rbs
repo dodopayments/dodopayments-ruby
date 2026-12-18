@@ -1,0 +1,34 @@
+module Dodopayments
+  module Models
+    module Entitlements
+      type grant_create_params =
+        { id: String, customer_id: String, subscription_id: String? }
+        & Dodopayments::Internal::Type::request_parameters
+
+      class GrantCreateParams < Dodopayments::Internal::Type::BaseModel
+        extend Dodopayments::Internal::Type::RequestParameters::Converter
+        include Dodopayments::Internal::Type::RequestParameters
+
+        attr_accessor id: String
+
+        attr_accessor customer_id: String
+
+        attr_accessor subscription_id: String?
+
+        def initialize: (
+          id: String,
+          customer_id: String,
+          ?subscription_id: String?,
+          ?request_options: Dodopayments::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          customer_id: String,
+          subscription_id: String?,
+          request_options: Dodopayments::RequestOptions
+        }
+      end
+    end
+  end
+end
