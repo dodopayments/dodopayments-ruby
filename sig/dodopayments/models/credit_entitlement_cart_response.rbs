@@ -2,6 +2,7 @@ module Dodopayments
   module Models
     type credit_entitlement_cart_response =
       {
+        auto_top_up: Dodopayments::AutoTopUpResponse,
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credits_amount: String,
@@ -12,6 +13,8 @@ module Dodopayments
         remaining_balance: String,
         rollover_enabled: bool,
         unit: String,
+        auto_top_up_paused: bool?,
+        auto_top_up_refills_this_period: Integer?,
         expires_after_days: Integer?,
         low_balance_threshold_percent: Integer?,
         max_rollover_count: Integer?,
@@ -22,6 +25,8 @@ module Dodopayments
       }
 
     class CreditEntitlementCartResponse < Dodopayments::Internal::Type::BaseModel
+      attr_accessor auto_top_up: Dodopayments::AutoTopUpResponse
+
       attr_accessor credit_entitlement_id: String
 
       attr_accessor credit_entitlement_name: String
@@ -42,6 +47,10 @@ module Dodopayments
 
       attr_accessor unit: String
 
+      attr_accessor auto_top_up_paused: bool?
+
+      attr_accessor auto_top_up_refills_this_period: Integer?
+
       attr_accessor expires_after_days: Integer?
 
       attr_accessor low_balance_threshold_percent: Integer?
@@ -57,6 +66,7 @@ module Dodopayments
       attr_accessor rollover_timeframe_interval: Dodopayments::Models::time_interval?
 
       def initialize: (
+        auto_top_up: Dodopayments::AutoTopUpResponse,
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credits_amount: String,
@@ -67,6 +77,8 @@ module Dodopayments
         remaining_balance: String,
         rollover_enabled: bool,
         unit: String,
+        ?auto_top_up_paused: bool?,
+        ?auto_top_up_refills_this_period: Integer?,
         ?expires_after_days: Integer?,
         ?low_balance_threshold_percent: Integer?,
         ?max_rollover_count: Integer?,
@@ -77,6 +89,7 @@ module Dodopayments
       ) -> void
 
       def to_hash: -> {
+        auto_top_up: Dodopayments::AutoTopUpResponse,
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credits_amount: String,
@@ -87,6 +100,8 @@ module Dodopayments
         remaining_balance: String,
         rollover_enabled: bool,
         unit: String,
+        auto_top_up_paused: bool?,
+        auto_top_up_refills_this_period: Integer?,
         expires_after_days: Integer?,
         low_balance_threshold_percent: Integer?,
         max_rollover_count: Integer?,

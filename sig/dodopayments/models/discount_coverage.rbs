@@ -1,0 +1,33 @@
+module Dodopayments
+  module Models
+    type discount_coverage =
+      { code: String, covers: Dodopayments::Models::DiscountCoverage::covers }
+
+    class DiscountCoverage < Dodopayments::Internal::Type::BaseModel
+      attr_accessor code: String
+
+      attr_accessor covers: Dodopayments::Models::DiscountCoverage::covers
+
+      def initialize: (
+        code: String,
+        covers: Dodopayments::Models::DiscountCoverage::covers
+      ) -> void
+
+      def to_hash: -> {
+        code: String,
+        covers: Dodopayments::Models::DiscountCoverage::covers
+      }
+
+      type covers = :all | :some
+
+      module Covers
+        extend Dodopayments::Internal::Type::Enum
+
+        ALL: :all
+        SOME: :some
+
+        def self?.values: -> ::Array[Dodopayments::Models::DiscountCoverage::covers]
+      end
+    end
+  end
+end

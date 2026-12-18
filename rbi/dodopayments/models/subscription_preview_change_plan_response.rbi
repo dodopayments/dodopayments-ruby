@@ -33,17 +33,27 @@ module Dodopayments
       sig { params(new_plan: Dodopayments::Subscription::OrHash).void }
       attr_writer :new_plan
 
+      # The renewals of the new plan, one item each time a code ends. Absent when the
+      # add-on discounts are off.
+      sig { returns(T.nilable(T::Array[Dodopayments::FuturePayment])) }
+      attr_accessor :future_payments
+
       sig do
         params(
           immediate_charge:
             Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge::OrHash,
-          new_plan: Dodopayments::Subscription::OrHash
+          new_plan: Dodopayments::Subscription::OrHash,
+          future_payments:
+            T.nilable(T::Array[Dodopayments::FuturePayment::OrHash])
         ).returns(T.attached_class)
       end
       def self.new(
         immediate_charge:,
         # Response struct representing subscription details
-        new_plan:
+        new_plan:,
+        # The renewals of the new plan, one item each time a code ends. Absent when the
+        # add-on discounts are off.
+        future_payments: nil
       )
       end
 
@@ -52,7 +62,8 @@ module Dodopayments
           {
             immediate_charge:
               Dodopayments::Models::SubscriptionPreviewChangePlanResponse::ImmediateCharge,
-            new_plan: Dodopayments::Subscription
+            new_plan: Dodopayments::Subscription,
+            future_payments: T.nilable(T::Array[Dodopayments::FuturePayment])
           }
         )
       end
@@ -294,6 +305,13 @@ module Dodopayments
             sig { returns(T.nilable(String)) }
             attr_accessor :description
 
+            # The amount of the line in `currency` minor units, before `proration_factor`.
+            # Like `unit_price`, it includes the tax when `tax_inclusive` is true. `tax` holds
+            # the tax of the line. `unit_price` is rounded, so `unit_price` times `quantity`
+            # can differ from this value.
+            sig { returns(T.nilable(Integer)) }
+            attr_accessor :line_total
+
             # The tiers that set the line price, in the addon currency. Absent for a flat
             # addon. `unit_price` of a graduated addon is an average.
             sig { returns(T.nilable(Dodopayments::PriceBreakdown)) }
@@ -322,6 +340,7 @@ module Dodopayments
                 tax_rate: Float,
                 unit_price: Integer,
                 description: T.nilable(String),
+                line_total: T.nilable(Integer),
                 price_breakdown:
                   T.nilable(Dodopayments::PriceBreakdown::OrHash),
                 tax: T.nilable(Integer),
@@ -343,6 +362,11 @@ module Dodopayments
               tax_rate:,
               unit_price:,
               description: nil,
+              # The amount of the line in `currency` minor units, before `proration_factor`.
+              # Like `unit_price`, it includes the tax when `tax_inclusive` is true. `tax` holds
+              # the tax of the line. `unit_price` is rounded, so `unit_price` times `quantity`
+              # can differ from this value.
+              line_total: nil,
               # The tiers that set the line price, in the addon currency. Absent for a flat
               # addon. `unit_price` of a graduated addon is an average.
               price_breakdown: nil,
@@ -366,6 +390,7 @@ module Dodopayments
                   type: Symbol,
                   unit_price: Integer,
                   description: T.nilable(String),
+                  line_total: T.nilable(Integer),
                   price_breakdown: T.nilable(Dodopayments::PriceBreakdown),
                   tax: T.nilable(Integer)
                 }

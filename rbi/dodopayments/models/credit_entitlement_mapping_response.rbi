@@ -15,6 +15,13 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :id
 
+      # Auto top-up defaults of the credit entitlement.
+      sig { returns(Dodopayments::AutoTopUpResponse) }
+      attr_reader :auto_top_up
+
+      sig { params(auto_top_up: Dodopayments::AutoTopUpResponse::OrHash).void }
+      attr_writer :auto_top_up
+
       # ID of the credit entitlement
       sig { returns(String) }
       attr_accessor :credit_entitlement_id
@@ -95,6 +102,7 @@ module Dodopayments
       sig do
         params(
           id: String,
+          auto_top_up: Dodopayments::AutoTopUpResponse::OrHash,
           credit_entitlement_id: String,
           credit_entitlement_name: String,
           credit_entitlement_unit: String,
@@ -120,6 +128,8 @@ module Dodopayments
       def self.new(
         # Unique ID of this mapping
         id:,
+        # Auto top-up defaults of the credit entitlement.
+        auto_top_up:,
         # ID of the credit entitlement
         credit_entitlement_id:,
         # Name of the credit entitlement
@@ -165,6 +175,7 @@ module Dodopayments
         override.returns(
           {
             id: String,
+            auto_top_up: Dodopayments::AutoTopUpResponse,
             credit_entitlement_id: String,
             credit_entitlement_name: String,
             credit_entitlement_unit: String,

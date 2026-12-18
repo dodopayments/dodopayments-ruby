@@ -4,6 +4,7 @@ module Dodopayments
       {
         credit_entitlement_id: String,
         credits_amount: String,
+        auto_top_up: Dodopayments::AutoTopUpRequest?,
         currency: Dodopayments::Models::currency?,
         expires_after_days: Integer?,
         low_balance_threshold_percent: Integer?,
@@ -25,6 +26,8 @@ module Dodopayments
       attr_accessor credit_entitlement_id: String
 
       attr_accessor credits_amount: String
+
+      attr_accessor auto_top_up: Dodopayments::AutoTopUpRequest?
 
       attr_accessor currency: Dodopayments::Models::currency?
 
@@ -59,6 +62,7 @@ module Dodopayments
       def initialize: (
         credit_entitlement_id: String,
         credits_amount: String,
+        ?auto_top_up: Dodopayments::AutoTopUpRequest?,
         ?currency: Dodopayments::Models::currency?,
         ?expires_after_days: Integer?,
         ?low_balance_threshold_percent: Integer?,
@@ -79,6 +83,7 @@ module Dodopayments
       def to_hash: -> {
         credit_entitlement_id: String,
         credits_amount: String,
+        auto_top_up: Dodopayments::AutoTopUpRequest?,
         currency: Dodopayments::Models::currency?,
         expires_after_days: Integer?,
         low_balance_threshold_percent: Integer?,
