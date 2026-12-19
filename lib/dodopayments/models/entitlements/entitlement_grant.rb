@@ -3,7 +3,7 @@
 module Dodopayments
   module Models
     module Entitlements
-      # @see Dodopayments::Resources::Entitlements::Grants#list
+      # @see Dodopayments::Resources::Entitlements::Grants#create
       class EntitlementGrant < Dodopayments::Internal::Type::BaseModel
         # @!attribute id
         #   Unique identifier of the grant.

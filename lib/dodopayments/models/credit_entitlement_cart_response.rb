@@ -3,6 +3,12 @@
 module Dodopayments
   module Models
     class CreditEntitlementCartResponse < Dodopayments::Internal::Type::BaseModel
+      # @!attribute auto_top_up
+      #   Auto top-up settings of this credit entitlement on the subscription.
+      #
+      #   @return [Dodopayments::Models::AutoTopUpResponse]
+      required :auto_top_up, -> { Dodopayments::AutoTopUpResponse }
+
       # @!attribute credit_entitlement_id
       #
       #   @return [String]
@@ -64,6 +70,20 @@ module Dodopayments
       #   @return [String]
       required :unit, String
 
+      # @!attribute auto_top_up_paused
+      #   True after 3 failed auto top-up refills in sequence. A new payment method or a
+      #   turn on ends the pause. Only `GET /subscriptions/{subscription_id}` returns it.
+      #
+      #   @return [Boolean, nil]
+      optional :auto_top_up_paused, Dodopayments::Internal::Type::Boolean, nil?: true
+
+      # @!attribute auto_top_up_refills_this_period
+      #   The auto top-up refills of the current billing period that count toward the cap.
+      #   Only `GET /subscriptions/{subscription_id}` returns it.
+      #
+      #   @return [Integer, nil]
+      optional :auto_top_up_refills_this_period, Integer, nil?: true
+
       # @!attribute expires_after_days
       #
       #   @return [Integer, nil]
@@ -100,11 +120,13 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::TimeInterval, nil]
       optional :rollover_timeframe_interval, enum: -> { Dodopayments::TimeInterval }, nil?: true
 
-      # @!method initialize(credit_entitlement_id:, credit_entitlement_name:, credits_amount:, overage_balance:, overage_behavior:, overage_enabled:, product_id:, remaining_balance:, rollover_enabled:, unit:, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil)
+      # @!method initialize(auto_top_up:, credit_entitlement_id:, credit_entitlement_name:, credits_amount:, overage_balance:, overage_behavior:, overage_enabled:, product_id:, remaining_balance:, rollover_enabled:, unit:, auto_top_up_paused: nil, auto_top_up_refills_this_period: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CreditEntitlementCartResponse} for more details.
       #
       #   Response struct representing credit entitlement cart details for a subscription
+      #
+      #   @param auto_top_up [Dodopayments::Models::AutoTopUpResponse] Auto top-up settings of this credit entitlement on the subscription.
       #
       #   @param credit_entitlement_id [String]
       #
@@ -125,6 +147,10 @@ module Dodopayments
       #   @param rollover_enabled [Boolean]
       #
       #   @param unit [String] Unit label for the credit entitlement (e.g., "API Calls", "Tokens")
+      #
+      #   @param auto_top_up_paused [Boolean, nil] True after 3 failed auto top-up refills in sequence. A new payment method or a t
+      #
+      #   @param auto_top_up_refills_this_period [Integer, nil] The auto top-up refills of the current billing period that count toward the cap.
       #
       #   @param expires_after_days [Integer, nil]
       #

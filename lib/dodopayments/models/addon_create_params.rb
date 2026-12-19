@@ -69,7 +69,15 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::AddonPricingModel, nil]
       optional :pricing_model, enum: -> { Dodopayments::AddonPricingModel }
 
-      # @!method initialize(currency:, name:, tax_category:, description: nil, max_quantity: nil, min_quantity: nil, price: nil, price_tiers: nil, pricing_model: nil, request_options: {})
+      # @!attribute trial_billing
+      #   When the addon bills in a trial of its subscription. `at_trial_end` (the
+      #   default) bills it with the plan at the trial end. `upfront` charges it at signup
+      #   and at each change in the trial, for the time until the trial end.
+      #
+      #   @return [Symbol, Dodopayments::Models::AddonTrialBilling, nil]
+      optional :trial_billing, enum: -> { Dodopayments::AddonTrialBilling }
+
+      # @!method initialize(currency:, name:, tax_category:, description: nil, max_quantity: nil, min_quantity: nil, price: nil, price_tiers: nil, pricing_model: nil, trial_billing: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::AddonCreateParams} for more details.
       #
@@ -90,6 +98,8 @@ module Dodopayments
       #   @param price_tiers [Array<Dodopayments::Models::AddonPriceTier>, nil] The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts
       #
       #   @param pricing_model [Symbol, Dodopayments::Models::AddonPricingModel] The pricing model of the addon. The default is `flat`.
+      #
+      #   @param trial_billing [Symbol, Dodopayments::Models::AddonTrialBilling] When the addon bills in a trial of its subscription. `at_trial_end` (the default
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

@@ -7,6 +7,7 @@ module Dodopayments
         collections_moved: Integer,
         products_moved: Integer,
         subscriptions_moved: Integer,
+        website_domains_moved: Integer,
         moved_to_brand_id: String?
       }
 
@@ -21,6 +22,8 @@ module Dodopayments
 
       attr_accessor subscriptions_moved: Integer
 
+      attr_accessor website_domains_moved: Integer
+
       attr_accessor moved_to_brand_id: String?
 
       def initialize: (
@@ -29,6 +32,7 @@ module Dodopayments
         collections_moved: Integer,
         products_moved: Integer,
         subscriptions_moved: Integer,
+        website_domains_moved: Integer,
         ?moved_to_brand_id: String?
       ) -> void
 
@@ -38,6 +42,7 @@ module Dodopayments
         collections_moved: Integer,
         products_moved: Integer,
         subscriptions_moved: Integer,
+        website_domains_moved: Integer,
         moved_to_brand_id: String?
       }
     end

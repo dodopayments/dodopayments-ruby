@@ -14,6 +14,7 @@ module Dodopayments
         status: Dodopayments::Models::license_key_status,
         activations_limit: Integer?,
         expires_at: Time?,
+        external_license_id: String?,
         payment_id: String?,
         subscription_id: String?
       }
@@ -43,6 +44,8 @@ module Dodopayments
 
       attr_accessor expires_at: Time?
 
+      attr_accessor external_license_id: String?
+
       attr_accessor payment_id: String?
 
       attr_accessor subscription_id: String?
@@ -60,6 +63,7 @@ module Dodopayments
         status: Dodopayments::Models::license_key_status,
         ?activations_limit: Integer?,
         ?expires_at: Time?,
+        ?external_license_id: String?,
         ?payment_id: String?,
         ?subscription_id: String?
       ) -> void
@@ -77,6 +81,7 @@ module Dodopayments
         status: Dodopayments::Models::license_key_status,
         activations_limit: Integer?,
         expires_at: Time?,
+        external_license_id: String?,
         payment_id: String?,
         subscription_id: String?
       }

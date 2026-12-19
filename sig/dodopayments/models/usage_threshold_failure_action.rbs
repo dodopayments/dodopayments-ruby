@@ -1,0 +1,14 @@
+module Dodopayments
+  module Models
+    type usage_threshold_failure_action = :hold | :continue
+
+    module UsageThresholdFailureAction
+      extend Dodopayments::Internal::Type::Enum
+
+      HOLD: :hold
+      CONTINUE: :continue
+
+      def self?.values: -> ::Array[Dodopayments::Models::usage_threshold_failure_action]
+    end
+  end
+end

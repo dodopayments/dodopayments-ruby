@@ -82,8 +82,11 @@ module Dodopayments
       optional :preserve_on_plan_change, Dodopayments::Internal::Type::Boolean, nil?: true
 
       # @!attribute restricted_to
-      #   If present, replaces all restricted product IDs with this new set. To remove all
-      #   restrictions, send empty array
+      #   If present, replaces the full list with these product IDs and add-on IDs. Omit
+      #   it to keep the list. Send an empty array to remove all restrictions. A code made
+      #   before add-on discounts covers the add-ons of its listed products while the list
+      #   holds no add-on ID. A running subscription keeps its coverage until its next
+      #   plan change.
       #
       #   @return [Array<String>, nil]
       optional :restricted_to, Dodopayments::Internal::Type::ArrayOf[String], nil?: true
@@ -137,7 +140,7 @@ module Dodopayments
       #
       #   @param preserve_on_plan_change [Boolean, nil] Whether this discount should be preserved when a subscription changes plans.
       #
-      #   @param restricted_to [Array<String>, nil] If present, replaces all restricted product IDs with this new set.
+      #   @param restricted_to [Array<String>, nil] If present, replaces the full list with these product IDs and add-on IDs. Omit i
       #
       #   @param starts_at [Time, nil] If present, update `starts_at` (double-option: send `null` to clear it).
       #

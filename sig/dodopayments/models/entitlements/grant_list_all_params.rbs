@@ -1,0 +1,44 @@
+module Dodopayments
+  module Models
+    module Entitlements
+      type grant_list_all_params =
+        {
+          external_license_id: String,
+          page_number: Integer,
+          page_size: Integer
+        }
+        & Dodopayments::Internal::Type::request_parameters
+
+      class GrantListAllParams < Dodopayments::Internal::Type::BaseModel
+        extend Dodopayments::Internal::Type::RequestParameters::Converter
+        include Dodopayments::Internal::Type::RequestParameters
+
+        attr_reader external_license_id: String?
+
+        def external_license_id=: (String) -> String
+
+        attr_reader page_number: Integer?
+
+        def page_number=: (Integer) -> Integer
+
+        attr_reader page_size: Integer?
+
+        def page_size=: (Integer) -> Integer
+
+        def initialize: (
+          ?external_license_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Dodopayments::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          external_license_id: String,
+          page_number: Integer,
+          page_size: Integer,
+          request_options: Dodopayments::RequestOptions
+        }
+      end
+    end
+  end
+end

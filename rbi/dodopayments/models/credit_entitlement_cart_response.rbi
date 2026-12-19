@@ -11,6 +11,13 @@ module Dodopayments
           )
         end
 
+      # Auto top-up settings of this credit entitlement on the subscription.
+      sig { returns(Dodopayments::AutoTopUpResponse) }
+      attr_reader :auto_top_up
+
+      sig { params(auto_top_up: Dodopayments::AutoTopUpResponse::OrHash).void }
+      attr_writer :auto_top_up
+
       sig { returns(String) }
       attr_accessor :credit_entitlement_id
 
@@ -52,6 +59,16 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :unit
 
+      # True after 3 failed auto top-up refills in sequence. A new payment method or a
+      # turn on ends the pause. Only `GET /subscriptions/{subscription_id}` returns it.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_accessor :auto_top_up_paused
+
+      # The auto top-up refills of the current billing period that count toward the cap.
+      # Only `GET /subscriptions/{subscription_id}` returns it.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :auto_top_up_refills_this_period
+
       sig { returns(T.nilable(Integer)) }
       attr_accessor :expires_after_days
 
@@ -77,6 +94,7 @@ module Dodopayments
       # Response struct representing credit entitlement cart details for a subscription
       sig do
         params(
+          auto_top_up: Dodopayments::AutoTopUpResponse::OrHash,
           credit_entitlement_id: String,
           credit_entitlement_name: String,
           credits_amount: String,
@@ -87,6 +105,8 @@ module Dodopayments
           remaining_balance: String,
           rollover_enabled: T::Boolean,
           unit: String,
+          auto_top_up_paused: T.nilable(T::Boolean),
+          auto_top_up_refills_this_period: T.nilable(Integer),
           expires_after_days: T.nilable(Integer),
           low_balance_threshold_percent: T.nilable(Integer),
           max_rollover_count: T.nilable(Integer),
@@ -98,6 +118,8 @@ module Dodopayments
         ).returns(T.attached_class)
       end
       def self.new(
+        # Auto top-up settings of this credit entitlement on the subscription.
+        auto_top_up:,
         credit_entitlement_id:,
         credit_entitlement_name:,
         credits_amount:,
@@ -119,6 +141,12 @@ module Dodopayments
         rollover_enabled:,
         # Unit label for the credit entitlement (e.g., "API Calls", "Tokens")
         unit:,
+        # True after 3 failed auto top-up refills in sequence. A new payment method or a
+        # turn on ends the pause. Only `GET /subscriptions/{subscription_id}` returns it.
+        auto_top_up_paused: nil,
+        # The auto top-up refills of the current billing period that count toward the cap.
+        # Only `GET /subscriptions/{subscription_id}` returns it.
+        auto_top_up_refills_this_period: nil,
         expires_after_days: nil,
         low_balance_threshold_percent: nil,
         max_rollover_count: nil,
@@ -133,6 +161,7 @@ module Dodopayments
       sig do
         override.returns(
           {
+            auto_top_up: Dodopayments::AutoTopUpResponse,
             credit_entitlement_id: String,
             credit_entitlement_name: String,
             credits_amount: String,
@@ -143,6 +172,8 @@ module Dodopayments
             remaining_balance: String,
             rollover_enabled: T::Boolean,
             unit: String,
+            auto_top_up_paused: T.nilable(T::Boolean),
+            auto_top_up_refills_this_period: T.nilable(Integer),
             expires_after_days: T.nilable(Integer),
             low_balance_threshold_percent: T.nilable(Integer),
             max_rollover_count: T.nilable(Integer),

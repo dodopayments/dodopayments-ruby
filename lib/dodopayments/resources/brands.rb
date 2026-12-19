@@ -105,14 +105,15 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::BrandArchiveParams} for more details.
       #
-      # Archive a brand. Its products, live subscriptions, and product collections move
-      # to the `move_products_to` brand. Archive is permanent.
+      # Archive a brand. Its products, live subscriptions, product collections, and
+      # active website domains move to the `move_products_to` brand. Archive is
+      # permanent.
       #
       # @overload archive(id, move_products_to: nil, request_options: {})
       #
       # @param id [String] Brand Id
       #
-      # @param move_products_to [String, nil] Brand that takes over the products and the live subscriptions of the
+      # @param move_products_to [String, nil] The brand that gets the products, the live subscriptions, the product
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

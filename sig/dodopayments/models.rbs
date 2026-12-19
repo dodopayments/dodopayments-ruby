@@ -25,6 +25,8 @@ module Dodopayments
 
   module Addons = Dodopayments::Models::Addons
 
+  module AddonTrialBilling = Dodopayments::Models::AddonTrialBilling
+
   class AddonUnarchiveParams = Dodopayments::Models::AddonUnarchiveParams
 
   class AddonUpdateImagesParams = Dodopayments::Models::AddonUpdateImagesParams
@@ -32,6 +34,8 @@ module Dodopayments
   class AddonUpdateParams = Dodopayments::Models::AddonUpdateParams
 
   class AppInstallationRetrieveSettingsParams = Dodopayments::Models::AppInstallationRetrieveSettingsParams
+
+  class AppliedDiscount = Dodopayments::Models::AppliedDiscount
 
   class AttachAddon = Dodopayments::Models::AttachAddon
 
@@ -46,6 +50,10 @@ module Dodopayments
   class AuditLogListParams = Dodopayments::Models::AuditLogListParams
 
   class AuditLogRetrieveParams = Dodopayments::Models::AuditLogRetrieveParams
+
+  class AutoTopUpRequest = Dodopayments::Models::AutoTopUpRequest
+
+  class AutoTopUpResponse = Dodopayments::Models::AutoTopUpResponse
 
   class BalanceLedgerEntry = Dodopayments::Models::BalanceLedgerEntry
 
@@ -83,6 +91,8 @@ module Dodopayments
 
   class CheckoutSessionBillingAddress = Dodopayments::Models::CheckoutSessionBillingAddress
 
+  class CheckoutSessionBlockedWebhookEvent = Dodopayments::Models::CheckoutSessionBlockedWebhookEvent
+
   class CheckoutSessionCreateParams = Dodopayments::Models::CheckoutSessionCreateParams
 
   class CheckoutSessionCustomization = Dodopayments::Models::CheckoutSessionCustomization
@@ -110,6 +120,10 @@ module Dodopayments
   module CredentialKind = Dodopayments::Models::CredentialKind
 
   class CreditAddedWebhookEvent = Dodopayments::Models::CreditAddedWebhookEvent
+
+  class CreditAutoTopUpFailedWebhookEvent = Dodopayments::Models::CreditAutoTopUpFailedWebhookEvent
+
+  class CreditAutoTopUpSucceededWebhookEvent = Dodopayments::Models::CreditAutoTopUpSucceededWebhookEvent
 
   class CreditBalanceLowWebhookEvent = Dodopayments::Models::CreditBalanceLowWebhookEvent
 
@@ -186,6 +200,8 @@ module Dodopayments
   class DigitalProductDeliveryFile = Dodopayments::Models::DigitalProductDeliveryFile
 
   class Discount = Dodopayments::Models::Discount
+
+  class DiscountCoverage = Dodopayments::Models::DiscountCoverage
 
   class DiscountCreateParams = Dodopayments::Models::DiscountCreateParams
 
@@ -268,6 +284,8 @@ module Dodopayments
   module FilterOperator = Dodopayments::Models::FilterOperator
 
   module FilterType = Dodopayments::Models::FilterType
+
+  class FuturePayment = Dodopayments::Models::FuturePayment
 
   class GetDispute = Dodopayments::Models::GetDispute
 
@@ -630,6 +648,8 @@ module Dodopayments
   class UsageEventListParams = Dodopayments::Models::UsageEventListParams
 
   class UsageEventRetrieveParams = Dodopayments::Models::UsageEventRetrieveParams
+
+  module UsageThresholdFailureAction = Dodopayments::Models::UsageThresholdFailureAction
 
   class WebhookCreateParams = Dodopayments::Models::WebhookCreateParams
 

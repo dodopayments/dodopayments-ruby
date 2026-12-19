@@ -195,6 +195,16 @@ module Dodopayments
           :"credit.balance_low",
           Dodopayments::WebhookEventType::TaggedSymbol
         )
+      CREDIT_AUTO_TOP_UP_SUCCEEDED =
+        T.let(
+          :"credit.auto_top_up.succeeded",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
+      CREDIT_AUTO_TOP_UP_FAILED =
+        T.let(
+          :"credit.auto_top_up.failed",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
       ABANDONED_CHECKOUT_DETECTED =
         T.let(
           :"abandoned_checkout.detected",
@@ -203,6 +213,11 @@ module Dodopayments
       ABANDONED_CHECKOUT_RECOVERED =
         T.let(
           :"abandoned_checkout.recovered",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
+      CHECKOUT_SESSION_BLOCKED =
+        T.let(
+          :"checkout_session.blocked",
           Dodopayments::WebhookEventType::TaggedSymbol
         )
       DUNNING_STARTED =
