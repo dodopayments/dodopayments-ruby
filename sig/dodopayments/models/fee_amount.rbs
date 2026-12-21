@@ -1,0 +1,22 @@
+module Dodopayments
+  module Models
+    type fee_amount =
+      { amount: Integer, currency: Dodopayments::Models::currency }
+
+    class FeeAmount < Dodopayments::Internal::Type::BaseModel
+      attr_accessor amount: Integer
+
+      attr_accessor currency: Dodopayments::Models::currency
+
+      def initialize: (
+        amount: Integer,
+        currency: Dodopayments::Models::currency
+      ) -> void
+
+      def to_hash: -> {
+        amount: Integer,
+        currency: Dodopayments::Models::currency
+      }
+    end
+  end
+end

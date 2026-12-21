@@ -89,6 +89,12 @@ module Dodopayments
         sig { returns(T::Boolean) }
         attr_accessor :can_appeal
 
+        # True when the reviewer lets the merchant change this on hold or failed domain
+        # and submit it again. The merchant deletes it and adds the changed domain, which
+        # gets a new review.
+        sig { returns(T::Boolean) }
+        attr_accessor :can_resubmit
+
         sig { returns(Time) }
         attr_accessor :created_at
 
@@ -146,6 +152,7 @@ module Dodopayments
             appeal_allowed: T::Boolean,
             brand_id: String,
             can_appeal: T::Boolean,
+            can_resubmit: T::Boolean,
             created_at: Time,
             domain_name: String,
             shared_host: T::Boolean,
@@ -167,6 +174,10 @@ module Dodopayments
           brand_id:,
           # True when the merchant can send an appeal now. A domain gets one appeal.
           can_appeal:,
+          # True when the reviewer lets the merchant change this on hold or failed domain
+          # and submit it again. The merchant deletes it and adds the changed domain, which
+          # gets a new review.
+          can_resubmit:,
           created_at:,
           # The normalized name, for example `cakecoco.com`.
           domain_name:,
@@ -192,6 +203,7 @@ module Dodopayments
               appeal_allowed: T::Boolean,
               brand_id: String,
               can_appeal: T::Boolean,
+              can_resubmit: T::Boolean,
               created_at: Time,
               domain_name: String,
               shared_host: T::Boolean,

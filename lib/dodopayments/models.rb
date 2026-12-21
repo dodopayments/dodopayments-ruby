@@ -321,6 +321,8 @@ module Dodopayments
 
   FeatureType = Dodopayments::Models::FeatureType
 
+  FeeAmount = Dodopayments::Models::FeeAmount
+
   FilterOperator = Dodopayments::Models::FilterOperator
 
   FilterType = Dodopayments::Models::FilterType
