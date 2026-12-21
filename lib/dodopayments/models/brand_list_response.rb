@@ -46,6 +46,14 @@ module Dodopayments
         #   @return [Boolean]
         required :can_appeal, Dodopayments::Internal::Type::Boolean
 
+        # @!attribute can_resubmit
+        #   True when the reviewer lets the merchant change this on hold or failed domain
+        #   and submit it again. The merchant deletes it and adds the changed domain, which
+        #   gets a new review.
+        #
+        #   @return [Boolean]
+        required :can_resubmit, Dodopayments::Internal::Type::Boolean
+
         # @!attribute created_at
         #
         #   @return [Time]
@@ -94,7 +102,7 @@ module Dodopayments
         #   @return [String, nil]
         optional :hold_reason, String, nil?: true
 
-        # @!method initialize(appeal_allowed:, brand_id:, can_appeal:, created_at:, domain_name:, shared_host:, status:, website_domain_id:, appeal: nil, failure_reason: nil, hold_reason: nil)
+        # @!method initialize(appeal_allowed:, brand_id:, can_appeal:, can_resubmit:, created_at:, domain_name:, shared_host:, status:, website_domain_id:, appeal: nil, failure_reason: nil, hold_reason: nil)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::BrandListResponse::WebsiteDomain} for more details.
         #
@@ -103,6 +111,8 @@ module Dodopayments
         #   @param brand_id [String] The brand of the domain. The business id is the primary brand.
         #
         #   @param can_appeal [Boolean] True when the merchant can send an appeal now. A domain gets one appeal.
+        #
+        #   @param can_resubmit [Boolean] True when the reviewer lets the merchant change this on hold or failed domain an
         #
         #   @param created_at [Time]
         #

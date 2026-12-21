@@ -85,6 +85,7 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
         payment_method_type: String | nil,
         product_cart: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Payment::ProductCart]) | nil,
         refund_status: Dodopayments::PaymentRefundStatus | nil,
+        settlement_fee: Integer | nil,
         settlement_tax: Integer | nil,
         status: Dodopayments::IntentStatus | nil,
         subscription_id: String | nil,
@@ -114,6 +115,7 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
 
     assert_pattern do
       row => {
+        billing_country: Dodopayments::CountryCode,
         brand_id: String,
         created_at: Time,
         currency: Dodopayments::Currency,

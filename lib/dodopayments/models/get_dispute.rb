@@ -86,6 +86,13 @@ module Dodopayments
       #   @return [Time]
       required :respond_by, Time
 
+      # @!attribute fee
+      #   Dodo's fee for this dispute, net of reversals. It changes when the dispute is
+      #   resolved through Visa RDR. Null when no fee applies.
+      #
+      #   @return [Dodopayments::Models::FeeAmount, nil]
+      optional :fee, -> { Dodopayments::FeeAmount }, nil?: true
+
       # @!attribute is_resolved_by_rdr
       #   Whether the dispute was resolved by Rapid Dispute Resolution
       #
@@ -112,7 +119,7 @@ module Dodopayments
       #   @return [Time, nil]
       optional :terms_accepted_at, Time, nil?: true
 
-      # @!method initialize(accepted_policies:, amount:, brand_id:, business_id:, created_at:, currency:, customer:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, payment_provider:, respond_by:, is_resolved_by_rdr: nil, reason: nil, remarks: nil, terms_accepted_at: nil)
+      # @!method initialize(accepted_policies:, amount:, brand_id:, business_id:, created_at:, currency:, customer:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, payment_provider:, respond_by:, fee: nil, is_resolved_by_rdr: nil, reason: nil, remarks: nil, terms_accepted_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::GetDispute} for more details.
       #
@@ -141,6 +148,8 @@ module Dodopayments
       #   @param payment_provider [Symbol, Dodopayments::Models::GetDispute::PaymentProvider] Which processor handled the underlying payment. `stripe` / `adyen` for
       #
       #   @param respond_by [Time] The time by which the merchant must respond to the dispute, in UTC. An open disp
+      #
+      #   @param fee [Dodopayments::Models::FeeAmount, nil] Dodo's fee for this dispute, net of reversals. It changes when the dispute is re
       #
       #   @param is_resolved_by_rdr [Boolean, nil] Whether the dispute was resolved by Rapid Dispute Resolution
       #

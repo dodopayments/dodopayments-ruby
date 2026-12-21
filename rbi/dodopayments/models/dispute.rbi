@@ -46,6 +46,14 @@ module Dodopayments
       sig { returns(Time) }
       attr_accessor :respond_by
 
+      # Dodo's fee for this dispute, net of reversals. It changes when the dispute is
+      # resolved through Visa RDR. Null when no fee applies.
+      sig { returns(T.nilable(Dodopayments::FeeAmount)) }
+      attr_reader :fee
+
+      sig { params(fee: T.nilable(Dodopayments::FeeAmount::OrHash)).void }
+      attr_writer :fee
+
       # Whether the dispute was resolved by Rapid Dispute Resolution
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :is_resolved_by_rdr
@@ -65,6 +73,7 @@ module Dodopayments
           dispute_status: Dodopayments::DisputeStatus::OrSymbol,
           payment_id: String,
           respond_by: Time,
+          fee: T.nilable(Dodopayments::FeeAmount::OrHash),
           is_resolved_by_rdr: T.nilable(T::Boolean),
           remarks: T.nilable(String)
         ).returns(T.attached_class)
@@ -90,6 +99,9 @@ module Dodopayments
         # The time by which the merchant must respond to the dispute, in UTC. An open
         # dispute that has no response by this time is accepted.
         respond_by:,
+        # Dodo's fee for this dispute, net of reversals. It changes when the dispute is
+        # resolved through Visa RDR. Null when no fee applies.
+        fee: nil,
         # Whether the dispute was resolved by Rapid Dispute Resolution
         is_resolved_by_rdr: nil,
         # Remarks
@@ -109,6 +121,7 @@ module Dodopayments
             dispute_status: Dodopayments::DisputeStatus::TaggedSymbol,
             payment_id: String,
             respond_by: Time,
+            fee: T.nilable(Dodopayments::FeeAmount),
             is_resolved_by_rdr: T.nilable(T::Boolean),
             remarks: T.nilable(String)
           }

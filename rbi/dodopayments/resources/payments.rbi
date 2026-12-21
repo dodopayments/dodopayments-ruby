@@ -109,18 +109,28 @@ module Dodopayments
 
       sig do
         params(
+          billing_country:
+            T::Array[Dodopayments::PaymentListParams::BillingCountry::OrSymbol],
           brand_id: String,
+          card_network: T::Array[String],
           created_at_gte: Time,
           created_at_lte: Time,
           currency: Dodopayments::PaymentListParams::Currency::OrSymbol,
           customer_id: String,
+          has_dispute: T::Boolean,
+          has_refund: T::Boolean,
           page_number: Integer,
           page_size: Integer,
+          payment_method_type: T::Array[String],
           product_id: String,
+          q: String,
           sort_by: Dodopayments::PaymentListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::PaymentListParams::SortOrder::OrSymbol,
           status: Dodopayments::PaymentListParams::Status::OrSymbol,
+          statuses: T::Array[Dodopayments::IntentStatus::OrSymbol],
           subscription_id: String,
+          total_amount_gte: Integer,
+          total_amount_lte: Integer,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(
           Dodopayments::Internal::DefaultPageNumberPagination[
@@ -129,8 +139,14 @@ module Dodopayments
         )
       end
       def list(
+        # Filter by the billing country. Each payment in the list has one of these
+        # countries.
+        billing_country: nil,
         # filter by Brand id
         brand_id: nil,
+        # Filter by the card network, for example `Visa` or `Mastercard`. The filter
+        # ignores the case of letters. Each payment in the list has one of these networks.
+        card_network: nil,
         # Get events after this created time
         created_at_gte: nil,
         # Get events created before this time
@@ -139,13 +155,25 @@ module Dodopayments
         currency: nil,
         # Filter by customer id
         customer_id: nil,
+        # With `true`, the list has only the payments with a minimum of one dispute. With
+        # `false`, the list has only the payments with no dispute.
+        has_dispute: nil,
+        # With `true`, the list has only the payments with a minimum of one succeeded
+        # refund. With `false`, the list has only the payments with no succeeded refund.
+        has_refund: nil,
         # Page number default is 0. Capped to bound OFFSET-based deep pagination, which
         # forces Postgres to scan and discard every preceding row.
         page_number: nil,
         # Page size default is 10 max is 100
         page_size: nil,
+        # Filter by the payment method type, for example `credit`, `apple_pay` or
+        # `upi_collect`. Each payment in the list has one of these types.
+        payment_method_type: nil,
         # Filter by product id
         product_id: nil,
+        # Find the payments that contain this text in the payment id, the metadata, or the
+        # id, name or email of the customer. The text has 3 to 100 characters.
+        q: nil,
         # The field that sets the order of the list. The default is `created_at`. With no
         # `currency` filter, `amount` compares the stored USD equivalent of each payment,
         # at the exchange rate on the payment date. Thus two payments in one currency can
@@ -159,8 +187,17 @@ module Dodopayments
         sort_order: nil,
         # Filter by status
         status: nil,
+        # Filter by more than one status. Each payment in the list has one of these
+        # statuses. With `status`, each payment must also have that status.
+        statuses: nil,
         # Filter by subscription id
         subscription_id: nil,
+        # Get the payments with a `total_amount` that is equal to or more than this value,
+        # in the smallest unit of the payment currency.
+        total_amount_gte: nil,
+        # Get the payments with a `total_amount` that is equal to or less than this value,
+        # in the smallest unit of the payment currency.
+        total_amount_lte: nil,
         request_options: {}
       )
       end
