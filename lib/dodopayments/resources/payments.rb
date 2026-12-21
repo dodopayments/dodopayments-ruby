@@ -85,9 +85,13 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::PaymentListParams} for more details.
       #
-      # @overload list(brand_id: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, page_number: nil, page_size: nil, product_id: nil, sort_by: nil, sort_order: nil, status: nil, subscription_id: nil, request_options: {})
+      # @overload list(billing_country: nil, brand_id: nil, card_network: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, has_dispute: nil, has_refund: nil, page_number: nil, page_size: nil, payment_method_type: nil, product_id: nil, q: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, subscription_id: nil, total_amount_gte: nil, total_amount_lte: nil, request_options: {})
+      #
+      # @param billing_country [Array<Symbol, Dodopayments::Models::PaymentListParams::BillingCountry>] Filter by the billing country. Each payment in the list has one of these countri
       #
       # @param brand_id [String] filter by Brand id
+      #
+      # @param card_network [Array<String>] Filter by the card network, for example `Visa` or `Mastercard`. The filter ignor
       #
       # @param created_at_gte [Time] Get events after this created time
       #
@@ -97,11 +101,19 @@ module Dodopayments
       #
       # @param customer_id [String] Filter by customer id
       #
+      # @param has_dispute [Boolean] With `true`, the list has only the payments with a minimum of one dispute.
+      #
+      # @param has_refund [Boolean] With `true`, the list has only the payments with a minimum of one succeeded refu
+      #
       # @param page_number [Integer] Page number default is 0. Capped to bound OFFSET-based deep pagination,
       #
       # @param page_size [Integer] Page size default is 10 max is 100
       #
+      # @param payment_method_type [Array<String>] Filter by the payment method type, for example `credit`, `apple_pay` or `upi_col
+      #
       # @param product_id [String] Filter by product id
+      #
+      # @param q [String] Find the payments that contain this text in the payment id, the metadata, or the
       #
       # @param sort_by [Symbol, Dodopayments::Models::PaymentListParams::SortBy] The field that sets the order of the list. The default is `created_at`.
       #
@@ -109,7 +121,13 @@ module Dodopayments
       #
       # @param status [Symbol, Dodopayments::Models::PaymentListParams::Status] Filter by status
       #
+      # @param statuses [Array<Symbol, Dodopayments::Models::IntentStatus>] Filter by more than one status. Each payment in the list has one of these status
+      #
       # @param subscription_id [String] Filter by subscription id
+      #
+      # @param total_amount_gte [Integer] Get the payments with a `total_amount` that is equal to or more than this value,
+      #
+      # @param total_amount_lte [Integer] Get the payments with a `total_amount` that is equal to or less than this value,
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
