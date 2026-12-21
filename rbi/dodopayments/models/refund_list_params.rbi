@@ -142,17 +142,11 @@ module Dodopayments
 
       # Filter by more than one status. Each refund in the list has one of these
       # statuses. With `status`, each refund must also have that status.
-      sig do
-        returns(
-          T.nilable(T::Array[Dodopayments::RefundListParams::Status::OrSymbol])
-        )
-      end
+      sig { returns(T.nilable(T::Array[Dodopayments::RefundStatus::OrSymbol])) }
       attr_reader :statuses
 
       sig do
-        params(
-          statuses: T::Array[Dodopayments::RefundListParams::Status::OrSymbol]
-        ).void
+        params(statuses: T::Array[Dodopayments::RefundStatus::OrSymbol]).void
       end
       attr_writer :statuses
 
@@ -179,7 +173,7 @@ module Dodopayments
           sort_by: Dodopayments::RefundListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::RefundListParams::SortOrder::OrSymbol,
           status: Dodopayments::RefundListParams::Status::OrSymbol,
-          statuses: T::Array[Dodopayments::RefundListParams::Status::OrSymbol],
+          statuses: T::Array[Dodopayments::RefundStatus::OrSymbol],
           subscription_id: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
@@ -246,8 +240,7 @@ module Dodopayments
             sort_by: Dodopayments::RefundListParams::SortBy::OrSymbol,
             sort_order: Dodopayments::RefundListParams::SortOrder::OrSymbol,
             status: Dodopayments::RefundListParams::Status::OrSymbol,
-            statuses:
-              T::Array[Dodopayments::RefundListParams::Status::OrSymbol],
+            statuses: T::Array[Dodopayments::RefundStatus::OrSymbol],
             subscription_id: String,
             request_options: Dodopayments::RequestOptions
           }

@@ -29,7 +29,7 @@ module Dodopayments
         ?sort_by: Dodopayments::Models::RefundListParams::sort_by,
         ?sort_order: Dodopayments::Models::RefundListParams::sort_order,
         ?status: Dodopayments::Models::RefundListParams::status,
-        ?statuses: ::Array[Dodopayments::Models::RefundListParams::status],
+        ?statuses: ::Array[Dodopayments::Models::refund_status],
         ?subscription_id: String,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::RefundListItem]

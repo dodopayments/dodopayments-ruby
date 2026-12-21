@@ -121,7 +121,7 @@ module Dodopayments
       #
       # @param status [Symbol, Dodopayments::Models::PaymentListParams::Status] Filter by status
       #
-      # @param statuses [Array<Symbol, Dodopayments::Models::PaymentListParams::Status>] Filter by more than one status. Each payment in the list has one of these status
+      # @param statuses [Array<Symbol, Dodopayments::Models::IntentStatus>] Filter by more than one status. Each payment in the list has one of these status
       #
       # @param subscription_id [String] Filter by subscription id
       #

@@ -97,9 +97,8 @@ module Dodopayments
       #   Filter by more than one status. Each refund in the list has one of these
       #   statuses. With `status`, each refund must also have that status.
       #
-      #   @return [Array<Symbol, Dodopayments::Models::RefundListParams::Status>, nil]
-      optional :statuses,
-               -> { Dodopayments::Internal::Type::ArrayOf[enum: Dodopayments::RefundListParams::Status] }
+      #   @return [Array<Symbol, Dodopayments::Models::RefundStatus>, nil]
+      optional :statuses, -> { Dodopayments::Internal::Type::ArrayOf[enum: Dodopayments::RefundStatus] }
 
       # @!attribute subscription_id
       #   Filter by subscription id
@@ -137,7 +136,7 @@ module Dodopayments
       #
       #   @param status [Symbol, Dodopayments::Models::RefundListParams::Status] Filter by status
       #
-      #   @param statuses [Array<Symbol, Dodopayments::Models::RefundListParams::Status>] Filter by more than one status. Each refund in the list has one of these statuse
+      #   @param statuses [Array<Symbol, Dodopayments::Models::RefundStatus>] Filter by more than one status. Each refund in the list has one of these statuse
       #
       #   @param subscription_id [String] Filter by subscription id
       #

@@ -22,7 +22,7 @@ module Dodopayments
         sort_by: Dodopayments::Models::SubscriptionListParams::sort_by,
         sort_order: Dodopayments::Models::SubscriptionListParams::sort_order,
         status: Dodopayments::Models::SubscriptionListParams::status,
-        statuses: ::Array[Dodopayments::Models::SubscriptionListParams::status]
+        statuses: ::Array[Dodopayments::Models::subscription_status]
       }
       & Dodopayments::Internal::Type::request_parameters
 
@@ -122,11 +122,11 @@ module Dodopayments
         Dodopayments::Models::SubscriptionListParams::status
       ) -> Dodopayments::Models::SubscriptionListParams::status
 
-      attr_reader statuses: ::Array[Dodopayments::Models::SubscriptionListParams::status]?
+      attr_reader statuses: ::Array[Dodopayments::Models::subscription_status]?
 
       def statuses=: (
-        ::Array[Dodopayments::Models::SubscriptionListParams::status]
-      ) -> ::Array[Dodopayments::Models::SubscriptionListParams::status]
+        ::Array[Dodopayments::Models::subscription_status]
+      ) -> ::Array[Dodopayments::Models::subscription_status]
 
       def initialize: (
         ?billing_country: ::Array[Dodopayments::Models::SubscriptionListParams::billing_country],
@@ -149,7 +149,7 @@ module Dodopayments
         ?sort_by: Dodopayments::Models::SubscriptionListParams::sort_by,
         ?sort_order: Dodopayments::Models::SubscriptionListParams::sort_order,
         ?status: Dodopayments::Models::SubscriptionListParams::status,
-        ?statuses: ::Array[Dodopayments::Models::SubscriptionListParams::status],
+        ?statuses: ::Array[Dodopayments::Models::subscription_status],
         ?request_options: Dodopayments::request_opts
       ) -> void
 
@@ -174,7 +174,7 @@ module Dodopayments
         sort_by: Dodopayments::Models::SubscriptionListParams::sort_by,
         sort_order: Dodopayments::Models::SubscriptionListParams::sort_order,
         status: Dodopayments::Models::SubscriptionListParams::status,
-        statuses: ::Array[Dodopayments::Models::SubscriptionListParams::status],
+        statuses: ::Array[Dodopayments::Models::subscription_status],
         request_options: Dodopayments::RequestOptions
       }
 

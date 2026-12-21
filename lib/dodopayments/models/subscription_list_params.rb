@@ -147,9 +147,8 @@ module Dodopayments
       #   Filter by more than one status. Each subscription in the list has one of these
       #   statuses. With `status`, each subscription must also have that status.
       #
-      #   @return [Array<Symbol, Dodopayments::Models::SubscriptionListParams::Status>, nil]
-      optional :statuses,
-               -> { Dodopayments::Internal::Type::ArrayOf[enum: Dodopayments::SubscriptionListParams::Status] }
+      #   @return [Array<Symbol, Dodopayments::Models::SubscriptionStatus>, nil]
+      optional :statuses, -> { Dodopayments::Internal::Type::ArrayOf[enum: Dodopayments::SubscriptionStatus] }
 
       # @!method initialize(billing_country: nil, brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, locale: nil, next_billing_date_gte: nil, next_billing_date_lte: nil, page_number: nil, page_size: nil, payment_frequency_interval: nil, product_id: nil, q: nil, recurring_pre_tax_amount_gte: nil, recurring_pre_tax_amount_lte: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
@@ -195,7 +194,7 @@ module Dodopayments
       #
       #   @param status [Symbol, Dodopayments::Models::SubscriptionListParams::Status] Filter by status
       #
-      #   @param statuses [Array<Symbol, Dodopayments::Models::SubscriptionListParams::Status>] Filter by more than one status. Each subscription in the list has one of these
+      #   @param statuses [Array<Symbol, Dodopayments::Models::SubscriptionStatus>] Filter by more than one status. Each subscription in the list has one of these
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
 

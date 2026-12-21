@@ -127,7 +127,7 @@ module Dodopayments
           sort_by: Dodopayments::PaymentListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::PaymentListParams::SortOrder::OrSymbol,
           status: Dodopayments::PaymentListParams::Status::OrSymbol,
-          statuses: T::Array[Dodopayments::PaymentListParams::Status::OrSymbol],
+          statuses: T::Array[Dodopayments::IntentStatus::OrSymbol],
           subscription_id: String,
           total_amount_gte: Integer,
           total_amount_lte: Integer,

@@ -204,7 +204,7 @@ module Dodopayments
       #
       # @param status [Symbol, Dodopayments::Models::SubscriptionListParams::Status] Filter by status
       #
-      # @param statuses [Array<Symbol, Dodopayments::Models::SubscriptionListParams::Status>] Filter by more than one status. Each subscription in the list has one of these
+      # @param statuses [Array<Symbol, Dodopayments::Models::SubscriptionStatus>] Filter by more than one status. Each subscription in the list has one of these
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

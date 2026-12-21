@@ -47,7 +47,7 @@ module Dodopayments
         ?sort_by: Dodopayments::Models::PaymentListParams::sort_by,
         ?sort_order: Dodopayments::Models::PaymentListParams::sort_order,
         ?status: Dodopayments::Models::PaymentListParams::status,
-        ?statuses: ::Array[Dodopayments::Models::PaymentListParams::status],
+        ?statuses: ::Array[Dodopayments::Models::intent_status],
         ?subscription_id: String,
         ?total_amount_gte: Integer,
         ?total_amount_lte: Integer,

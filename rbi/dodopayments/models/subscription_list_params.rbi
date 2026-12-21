@@ -233,18 +233,13 @@ module Dodopayments
       # Filter by more than one status. Each subscription in the list has one of these
       # statuses. With `status`, each subscription must also have that status.
       sig do
-        returns(
-          T.nilable(
-            T::Array[Dodopayments::SubscriptionListParams::Status::OrSymbol]
-          )
-        )
+        returns(T.nilable(T::Array[Dodopayments::SubscriptionStatus::OrSymbol]))
       end
       attr_reader :statuses
 
       sig do
         params(
-          statuses:
-            T::Array[Dodopayments::SubscriptionListParams::Status::OrSymbol]
+          statuses: T::Array[Dodopayments::SubscriptionStatus::OrSymbol]
         ).void
       end
       attr_writer :statuses
@@ -277,8 +272,7 @@ module Dodopayments
           sort_by: Dodopayments::SubscriptionListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::SubscriptionListParams::SortOrder::OrSymbol,
           status: Dodopayments::SubscriptionListParams::Status::OrSymbol,
-          statuses:
-            T::Array[Dodopayments::SubscriptionListParams::Status::OrSymbol],
+          statuses: T::Array[Dodopayments::SubscriptionStatus::OrSymbol],
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -374,8 +368,7 @@ module Dodopayments
             sort_order:
               Dodopayments::SubscriptionListParams::SortOrder::OrSymbol,
             status: Dodopayments::SubscriptionListParams::Status::OrSymbol,
-            statuses:
-              T::Array[Dodopayments::SubscriptionListParams::Status::OrSymbol],
+            statuses: T::Array[Dodopayments::SubscriptionStatus::OrSymbol],
             request_options: Dodopayments::RequestOptions
           }
         )

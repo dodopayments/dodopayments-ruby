@@ -263,8 +263,7 @@ module Dodopayments
           sort_by: Dodopayments::SubscriptionListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::SubscriptionListParams::SortOrder::OrSymbol,
           status: Dodopayments::SubscriptionListParams::Status::OrSymbol,
-          statuses:
-            T::Array[Dodopayments::SubscriptionListParams::Status::OrSymbol],
+          statuses: T::Array[Dodopayments::SubscriptionStatus::OrSymbol],
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(
           Dodopayments::Internal::DefaultPageNumberPagination[

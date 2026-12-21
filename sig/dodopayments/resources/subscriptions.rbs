@@ -79,7 +79,7 @@ module Dodopayments
         ?sort_by: Dodopayments::Models::SubscriptionListParams::sort_by,
         ?sort_order: Dodopayments::Models::SubscriptionListParams::sort_order,
         ?status: Dodopayments::Models::SubscriptionListParams::status,
-        ?statuses: ::Array[Dodopayments::Models::SubscriptionListParams::status],
+        ?statuses: ::Array[Dodopayments::Models::subscription_status],
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::SubscriptionListResponse]
 

@@ -19,7 +19,7 @@ module Dodopayments
         sort_by: Dodopayments::Models::PaymentListParams::sort_by,
         sort_order: Dodopayments::Models::PaymentListParams::sort_order,
         status: Dodopayments::Models::PaymentListParams::status,
-        statuses: ::Array[Dodopayments::Models::PaymentListParams::status],
+        statuses: ::Array[Dodopayments::Models::intent_status],
         subscription_id: String,
         total_amount_gte: Integer,
         total_amount_lte: Integer
@@ -108,11 +108,11 @@ module Dodopayments
         Dodopayments::Models::PaymentListParams::status
       ) -> Dodopayments::Models::PaymentListParams::status
 
-      attr_reader statuses: ::Array[Dodopayments::Models::PaymentListParams::status]?
+      attr_reader statuses: ::Array[Dodopayments::Models::intent_status]?
 
       def statuses=: (
-        ::Array[Dodopayments::Models::PaymentListParams::status]
-      ) -> ::Array[Dodopayments::Models::PaymentListParams::status]
+        ::Array[Dodopayments::Models::intent_status]
+      ) -> ::Array[Dodopayments::Models::intent_status]
 
       attr_reader subscription_id: String?
 
@@ -144,7 +144,7 @@ module Dodopayments
         ?sort_by: Dodopayments::Models::PaymentListParams::sort_by,
         ?sort_order: Dodopayments::Models::PaymentListParams::sort_order,
         ?status: Dodopayments::Models::PaymentListParams::status,
-        ?statuses: ::Array[Dodopayments::Models::PaymentListParams::status],
+        ?statuses: ::Array[Dodopayments::Models::intent_status],
         ?subscription_id: String,
         ?total_amount_gte: Integer,
         ?total_amount_lte: Integer,
@@ -169,7 +169,7 @@ module Dodopayments
         sort_by: Dodopayments::Models::PaymentListParams::sort_by,
         sort_order: Dodopayments::Models::PaymentListParams::sort_order,
         status: Dodopayments::Models::PaymentListParams::status,
-        statuses: ::Array[Dodopayments::Models::PaymentListParams::status],
+        statuses: ::Array[Dodopayments::Models::intent_status],
         subscription_id: String,
         total_amount_gte: Integer,
         total_amount_lte: Integer,

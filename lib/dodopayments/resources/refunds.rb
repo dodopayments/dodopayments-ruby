@@ -83,7 +83,7 @@ module Dodopayments
       #
       # @param status [Symbol, Dodopayments::Models::RefundListParams::Status] Filter by status
       #
-      # @param statuses [Array<Symbol, Dodopayments::Models::RefundListParams::Status>] Filter by more than one status. Each refund in the list has one of these statuse
+      # @param statuses [Array<Symbol, Dodopayments::Models::RefundStatus>] Filter by more than one status. Each refund in the list has one of these statuse
       #
       # @param subscription_id [String] Filter by subscription id
       #

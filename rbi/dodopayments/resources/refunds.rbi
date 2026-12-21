@@ -59,7 +59,7 @@ module Dodopayments
           sort_by: Dodopayments::RefundListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::RefundListParams::SortOrder::OrSymbol,
           status: Dodopayments::RefundListParams::Status::OrSymbol,
-          statuses: T::Array[Dodopayments::RefundListParams::Status::OrSymbol],
+          statuses: T::Array[Dodopayments::RefundStatus::OrSymbol],
           subscription_id: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(

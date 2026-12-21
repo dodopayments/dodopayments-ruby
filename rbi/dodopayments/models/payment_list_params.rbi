@@ -180,17 +180,11 @@ module Dodopayments
 
       # Filter by more than one status. Each payment in the list has one of these
       # statuses. With `status`, each payment must also have that status.
-      sig do
-        returns(
-          T.nilable(T::Array[Dodopayments::PaymentListParams::Status::OrSymbol])
-        )
-      end
+      sig { returns(T.nilable(T::Array[Dodopayments::IntentStatus::OrSymbol])) }
       attr_reader :statuses
 
       sig do
-        params(
-          statuses: T::Array[Dodopayments::PaymentListParams::Status::OrSymbol]
-        ).void
+        params(statuses: T::Array[Dodopayments::IntentStatus::OrSymbol]).void
       end
       attr_writer :statuses
 
@@ -237,7 +231,7 @@ module Dodopayments
           sort_by: Dodopayments::PaymentListParams::SortBy::OrSymbol,
           sort_order: Dodopayments::PaymentListParams::SortOrder::OrSymbol,
           status: Dodopayments::PaymentListParams::Status::OrSymbol,
-          statuses: T::Array[Dodopayments::PaymentListParams::Status::OrSymbol],
+          statuses: T::Array[Dodopayments::IntentStatus::OrSymbol],
           subscription_id: String,
           total_amount_gte: Integer,
           total_amount_lte: Integer,
@@ -331,8 +325,7 @@ module Dodopayments
             sort_by: Dodopayments::PaymentListParams::SortBy::OrSymbol,
             sort_order: Dodopayments::PaymentListParams::SortOrder::OrSymbol,
             status: Dodopayments::PaymentListParams::Status::OrSymbol,
-            statuses:
-              T::Array[Dodopayments::PaymentListParams::Status::OrSymbol],
+            statuses: T::Array[Dodopayments::IntentStatus::OrSymbol],
             subscription_id: String,
             total_amount_gte: Integer,
             total_amount_lte: Integer,
