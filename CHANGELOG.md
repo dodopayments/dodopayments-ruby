@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.44.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.43.0...v2.44.0) (2026-12-21)
+
+
+### Features
+
+* **api:** list search, sort and filters, dispute and refund fees; sync spec to prod 1.128.10 ([12b3059](https://github.com/dodopayments/dodopayments-ruby/commit/12b3059b94ccc0ed205f608cfdef13e40bfce1c3))
+* **api:** list search, sort and filters, dispute and refund fees; sync spec to prod 1.128.10 ([726bebb](https://github.com/dodopayments/dodopayments-ruby/commit/726bebb7706fca19de7fad0a04130c64a285ae0b))
+
 ## [2.43.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.42.0...v2.43.0) (2026-12-18)
 
 
