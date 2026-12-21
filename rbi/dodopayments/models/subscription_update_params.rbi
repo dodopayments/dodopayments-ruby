@@ -364,6 +364,9 @@ module Dodopayments
         sig { returns(T.nilable(String)) }
         attr_accessor :credits_amount
 
+        # The number of days until the credits of each new grant expire. On a row with
+        # `expires_at_renewal`, the credits also expire at the next renewal or plan
+        # change. The earlier time applies.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :expires_after_days
 
@@ -415,6 +418,9 @@ module Dodopayments
           # replaces all 4 settings.
           auto_top_up: nil,
           credits_amount: nil,
+          # The number of days until the credits of each new grant expire. On a row with
+          # `expires_at_renewal`, the credits also expire at the next renewal or plan
+          # change. The earlier time applies.
           expires_after_days: nil,
           low_balance_threshold_percent: nil,
           max_rollover_count: nil,

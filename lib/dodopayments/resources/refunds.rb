@@ -52,11 +52,22 @@ module Dodopayments
         )
       end
 
-      # @overload list(created_at_gte: nil, created_at_lte: nil, customer_id: nil, page_number: nil, page_size: nil, status: nil, subscription_id: nil, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::RefundListParams} for more details.
+      #
+      # @overload list(amount_gte: nil, amount_lte: nil, billing_country: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, page_number: nil, page_size: nil, q: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, subscription_id: nil, request_options: {})
+      #
+      # @param amount_gte [Integer] Get the refunds with an `amount` that is equal to or more than this value, in th
+      #
+      # @param amount_lte [Integer] Get the refunds with an `amount` that is equal to or less than this value, in th
+      #
+      # @param billing_country [Array<Symbol, Dodopayments::Models::RefundListParams::BillingCountry>] Filter by the billing country of the refunded payment. Each refund in the list i
       #
       # @param created_at_gte [Time] Get events after this created time
       #
       # @param created_at_lte [Time] Get events created before this time
+      #
+      # @param currency [Symbol, Dodopayments::Models::RefundListParams::Currency] Filter by currency
       #
       # @param customer_id [String] Filter by customer_id
       #
@@ -64,7 +75,15 @@ module Dodopayments
       #
       # @param page_size [Integer] Page size default is 10 max is 100
       #
+      # @param q [String] Find the refunds that contain this text in the refund id, the payment id, or the
+      #
+      # @param sort_by [Symbol, Dodopayments::Models::RefundListParams::SortBy] The field that sets the order of the list. The default is `created_at`.
+      #
+      # @param sort_order [Symbol, Dodopayments::Models::RefundListParams::SortOrder] The direction of the sort. The default is `desc`.
+      #
       # @param status [Symbol, Dodopayments::Models::RefundListParams::Status] Filter by status
+      #
+      # @param statuses [Array<Symbol, Dodopayments::Models::RefundListParams::Status>] Filter by more than one status. Each refund in the list has one of these statuse
       #
       # @param subscription_id [String] Filter by subscription id
       #

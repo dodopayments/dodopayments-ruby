@@ -79,12 +79,21 @@ module Dodopayments
 
       sig do
         params(
+          billing_country:
+            T::Array[
+              Dodopayments::CustomerListParams::BillingCountry::OrSymbol
+            ],
           created_at_gte: Time,
           created_at_lte: Time,
           email: String,
+          has_active_subscription: T::Boolean,
+          has_succeeded_payment: T::Boolean,
           name: String,
           page_number: Integer,
           page_size: Integer,
+          q: String,
+          sort_by: Dodopayments::CustomerListParams::SortBy::OrSymbol,
+          sort_order: Dodopayments::CustomerListParams::SortOrder::OrSymbol,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(
           Dodopayments::Internal::DefaultPageNumberPagination[
@@ -93,18 +102,38 @@ module Dodopayments
         )
       end
       def list(
+        # Filter by billing country. Each customer in the list has a minimum of one
+        # payment with one of these countries.
+        billing_country: nil,
         # Filter customers created on or after this timestamp
         created_at_gte: nil,
         # Filter customers created on or before this timestamp
         created_at_lte: nil,
         # Filter by customer email
         email: nil,
+        # With `true`, the list has only the customers with a minimum of one subscription
+        # that gives access: status `active` or `past_due`. With `false`, the list has
+        # only the customers with no such subscription.
+        has_active_subscription: nil,
+        # With `true`, the list has only the customers with a minimum of one succeeded
+        # payment. With `false`, the list has only the customers with no succeeded
+        # payment.
+        has_succeeded_payment: nil,
         # Filter by customer name (partial match, case-insensitive)
         name: nil,
         # Page number default is 0
         page_number: nil,
         # Page size default is 10 max is 100
         page_size: nil,
+        # Find the customers that contain this text in the customer id, the name or the
+        # email. The text has 3 to 100 characters.
+        q: nil,
+        # The field that sets the order of the list. The default is `created_at`.
+        # Customers with the same value are in `created_at` order, then in `customer_id`
+        # order. These orders also follow `sort_order`.
+        sort_by: nil,
+        # The direction of the sort. The default is `desc`.
+        sort_order: nil,
         request_options: {}
       )
       end

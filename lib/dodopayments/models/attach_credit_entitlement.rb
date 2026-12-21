@@ -34,6 +34,17 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :expires_after_days, Integer, nil?: true
 
+      # @!attribute expires_at_renewal
+      #   When true, the unused subscription credits expire at the next renewal or plan
+      #   change, in the same step that grants the new credits. Do not set it with
+      #   `expires_after_days`. Only for a subscription product. With `trial_credits`,
+      #   `trial_credits_expire_after_trial` must be true. A subscription copies this
+      #   value when it starts. When the subscription ends, the unused credits of its last
+      #   allocation stay.
+      #
+      #   @return [Boolean, nil]
+      optional :expires_at_renewal, Dodopayments::Internal::Type::Boolean, nil?: true
+
       # @!attribute low_balance_threshold_percent
       #   Balance threshold percentage for low balance notifications (0-100)
       #
@@ -112,7 +123,7 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :trial_credits_expire_after_trial, Dodopayments::Internal::Type::Boolean, nil?: true
 
-      # @!method initialize(credit_entitlement_id:, credits_amount:, auto_top_up: nil, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_behavior: nil, overage_enabled: nil, overage_limit: nil, price_per_unit: nil, proration_behavior: nil, rollover_enabled: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil, trial_credits_expire_after_trial: nil)
+      # @!method initialize(credit_entitlement_id:, credits_amount:, auto_top_up: nil, currency: nil, expires_after_days: nil, expires_at_renewal: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_behavior: nil, overage_enabled: nil, overage_limit: nil, price_per_unit: nil, proration_behavior: nil, rollover_enabled: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil, trial_credits_expire_after_trial: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::AttachCreditEntitlement} for more details.
       #
@@ -127,6 +138,8 @@ module Dodopayments
       #   @param currency [Symbol, Dodopayments::Models::Currency, nil] Currency for credit-related pricing
       #
       #   @param expires_after_days [Integer, nil] Number of days after which credits expire
+      #
+      #   @param expires_at_renewal [Boolean, nil] When true, the unused subscription credits expire at the next renewal or plan ch
       #
       #   @param low_balance_threshold_percent [Integer, nil] Balance threshold percentage for low balance notifications (0-100)
       #

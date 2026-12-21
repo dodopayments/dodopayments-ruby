@@ -32,12 +32,18 @@ module Dodopayments
       ) -> Dodopayments::Customer
 
       def list: (
+        ?billing_country: ::Array[Dodopayments::Models::CustomerListParams::billing_country],
         ?created_at_gte: Time,
         ?created_at_lte: Time,
         ?email: String,
+        ?has_active_subscription: bool,
+        ?has_succeeded_payment: bool,
         ?name: String,
         ?page_number: Integer,
         ?page_size: Integer,
+        ?q: String,
+        ?sort_by: Dodopayments::Models::CustomerListParams::sort_by,
+        ?sort_order: Dodopayments::Models::CustomerListParams::sort_order,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Customer]
 

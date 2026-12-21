@@ -7,6 +7,7 @@ module Dodopayments
         auto_top_up: Dodopayments::AutoTopUpRequest?,
         currency: Dodopayments::Models::currency?,
         expires_after_days: Integer?,
+        expires_at_renewal: bool?,
         low_balance_threshold_percent: Integer?,
         max_rollover_count: Integer?,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior?,
@@ -32,6 +33,8 @@ module Dodopayments
       attr_accessor currency: Dodopayments::Models::currency?
 
       attr_accessor expires_after_days: Integer?
+
+      attr_accessor expires_at_renewal: bool?
 
       attr_accessor low_balance_threshold_percent: Integer?
 
@@ -65,6 +68,7 @@ module Dodopayments
         ?auto_top_up: Dodopayments::AutoTopUpRequest?,
         ?currency: Dodopayments::Models::currency?,
         ?expires_after_days: Integer?,
+        ?expires_at_renewal: bool?,
         ?low_balance_threshold_percent: Integer?,
         ?max_rollover_count: Integer?,
         ?overage_behavior: Dodopayments::Models::cbb_overage_behavior?,
@@ -86,6 +90,7 @@ module Dodopayments
         auto_top_up: Dodopayments::AutoTopUpRequest?,
         currency: Dodopayments::Models::currency?,
         expires_after_days: Integer?,
+        expires_at_renewal: bool?,
         low_balance_threshold_percent: Integer?,
         max_rollover_count: Integer?,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior?,

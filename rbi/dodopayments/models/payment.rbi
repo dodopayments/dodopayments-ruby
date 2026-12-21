@@ -238,6 +238,14 @@ module Dodopayments
       end
       attr_accessor :refund_status
 
+      # Dodo's fees for this payment, less any fee credit, in `settlement_currency`. It
+      # is null until the fees are posted. Normally they are posted when the payment
+      # succeeds. For IC++ pricing, it is null until the processor settles the payment.
+      # It is also null when a fee row is in another currency, for example the USD BYOP
+      # fee of a payment that settles in another currency.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :settlement_fee
+
       # This represents the portion of settlement_amount that corresponds to taxes
       # collected. Especially relevant for adaptive pricing where the tax component must
       # be tracked separately in your Dodo balance.
@@ -334,6 +342,7 @@ module Dodopayments
           product_cart:
             T.nilable(T::Array[Dodopayments::Payment::ProductCart::OrHash]),
           refund_status: T.nilable(Dodopayments::PaymentRefundStatus::OrSymbol),
+          settlement_fee: T.nilable(Integer),
           settlement_tax: T.nilable(Integer),
           status: T.nilable(Dodopayments::IntentStatus::OrSymbol),
           subscription_id: T.nilable(String),
@@ -476,6 +485,12 @@ module Dodopayments
         # Summary of the refund status for this payment. None if no succeeded refunds
         # exist.
         refund_status: nil,
+        # Dodo's fees for this payment, less any fee credit, in `settlement_currency`. It
+        # is null until the fees are posted. Normally they are posted when the payment
+        # succeeds. For IC++ pricing, it is null until the processor settles the payment.
+        # It is also null when a fee row is in another currency, for example the USD BYOP
+        # fee of a payment that settles in another currency.
+        settlement_fee: nil,
         # This represents the portion of settlement_amount that corresponds to taxes
         # collected. Especially relevant for adaptive pricing where the tax component must
         # be tracked separately in your Dodo balance.
@@ -560,6 +575,7 @@ module Dodopayments
               T.nilable(T::Array[Dodopayments::Payment::ProductCart]),
             refund_status:
               T.nilable(Dodopayments::PaymentRefundStatus::TaggedSymbol),
+            settlement_fee: T.nilable(Integer),
             settlement_tax: T.nilable(Integer),
             status: T.nilable(Dodopayments::IntentStatus::TaggedSymbol),
             subscription_id: T.nilable(String),
