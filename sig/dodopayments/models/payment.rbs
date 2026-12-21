@@ -47,6 +47,7 @@ module Dodopayments
         payment_method_type: String?,
         product_cart: ::Array[Dodopayments::Payment::ProductCart]?,
         refund_status: Dodopayments::Models::payment_refund_status?,
+        settlement_fee: Integer?,
         settlement_tax: Integer?,
         status: Dodopayments::Models::intent_status?,
         subscription_id: String?,
@@ -149,6 +150,8 @@ module Dodopayments
 
       attr_accessor refund_status: Dodopayments::Models::payment_refund_status?
 
+      attr_accessor settlement_fee: Integer?
+
       attr_accessor settlement_tax: Integer?
 
       attr_accessor status: Dodopayments::Models::intent_status?
@@ -213,6 +216,7 @@ module Dodopayments
         ?payment_method_type: String?,
         ?product_cart: ::Array[Dodopayments::Payment::ProductCart]?,
         ?refund_status: Dodopayments::Models::payment_refund_status?,
+        ?settlement_fee: Integer?,
         ?settlement_tax: Integer?,
         ?status: Dodopayments::Models::intent_status?,
         ?subscription_id: String?,
@@ -270,6 +274,7 @@ module Dodopayments
         payment_method_type: String?,
         product_cart: ::Array[Dodopayments::Payment::ProductCart]?,
         refund_status: Dodopayments::Models::payment_refund_status?,
+        settlement_fee: Integer?,
         settlement_tax: Integer?,
         status: Dodopayments::Models::intent_status?,
         subscription_id: String?,

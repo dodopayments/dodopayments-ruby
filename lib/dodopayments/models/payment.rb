@@ -325,6 +325,16 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::PaymentRefundStatus, nil]
       optional :refund_status, enum: -> { Dodopayments::PaymentRefundStatus }, nil?: true
 
+      # @!attribute settlement_fee
+      #   Dodo's fees for this payment, less any fee credit, in `settlement_currency`. It
+      #   is null until the fees are posted. Normally they are posted when the payment
+      #   succeeds. For IC++ pricing, it is null until the processor settles the payment.
+      #   It is also null when a fee row is in another currency, for example the USD BYOP
+      #   fee of a payment that settles in another currency.
+      #
+      #   @return [Integer, nil]
+      optional :settlement_fee, Integer, nil?: true
+
       # @!attribute settlement_tax
       #   This represents the portion of settlement_amount that corresponds to taxes
       #   collected. Especially relevant for adaptive pricing where the tax component must
@@ -389,7 +399,7 @@ module Dodopayments
       #   @return [Time, nil]
       optional :updated_at, Time, nil?: true
 
-      # @!method initialize(accepted_policies:, billing:, brand_id:, business_id:, created_at:, currency:, customer:, digital_products_delivered:, disputes:, includes_usage:, is_multi_subscription:, is_update_payment_method:, metadata:, payment_id:, payment_provider:, refunds:, retry_attempt:, service_periods:, settlement_amount:, settlement_currency:, subscription_ids:, terms_accepted:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_holder_name: nil, card_issuing_country: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, custom_field_responses: nil, discount_id: nil, discounts: nil, error_code: nil, error_message: nil, invoice_id: nil, invoice_url: nil, payment_link: nil, payment_method: nil, payment_method_id: nil, payment_method_type: nil, product_cart: nil, refund_status: nil, settlement_tax: nil, status: nil, subscription_id: nil, tax: nil, terms_accepted_at: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil, updated_at: nil)
+      # @!method initialize(accepted_policies:, billing:, brand_id:, business_id:, created_at:, currency:, customer:, digital_products_delivered:, disputes:, includes_usage:, is_multi_subscription:, is_update_payment_method:, metadata:, payment_id:, payment_provider:, refunds:, retry_attempt:, service_periods:, settlement_amount:, settlement_currency:, subscription_ids:, terms_accepted:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_holder_name: nil, card_issuing_country: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, custom_field_responses: nil, discount_id: nil, discounts: nil, error_code: nil, error_message: nil, invoice_id: nil, invoice_url: nil, payment_link: nil, payment_method: nil, payment_method_id: nil, payment_method_type: nil, product_cart: nil, refund_status: nil, settlement_fee: nil, settlement_tax: nil, status: nil, subscription_id: nil, tax: nil, terms_accepted_at: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Payment} for more details.
       #
@@ -482,6 +492,8 @@ module Dodopayments
       #   @param product_cart [Array<Dodopayments::Models::Payment::ProductCart>, nil] List of products purchased in a one-time payment
       #
       #   @param refund_status [Symbol, Dodopayments::Models::PaymentRefundStatus, nil] Summary of the refund status for this payment. None if no succeeded refunds exis
+      #
+      #   @param settlement_fee [Integer, nil] Dodo's fees for this payment, less any fee credit, in `settlement_currency`. It
       #
       #   @param settlement_tax [Integer, nil] This represents the portion of settlement_amount that corresponds to taxes colle
       #

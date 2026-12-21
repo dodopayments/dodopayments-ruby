@@ -24,6 +24,12 @@ module Dodopayments
       #   @return [String]
       required :credits_amount, String
 
+      # @!attribute expires_at_renewal
+      #   Whether the unused credits expire at the next renewal or plan change
+      #
+      #   @return [Boolean]
+      required :expires_at_renewal, Dodopayments::Internal::Type::Boolean
+
       # @!attribute overage_balance
       #   Customer's current overage balance for this entitlement
       #
@@ -120,7 +126,7 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::TimeInterval, nil]
       optional :rollover_timeframe_interval, enum: -> { Dodopayments::TimeInterval }, nil?: true
 
-      # @!method initialize(auto_top_up:, credit_entitlement_id:, credit_entitlement_name:, credits_amount:, overage_balance:, overage_behavior:, overage_enabled:, product_id:, remaining_balance:, rollover_enabled:, unit:, auto_top_up_paused: nil, auto_top_up_refills_this_period: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil)
+      # @!method initialize(auto_top_up:, credit_entitlement_id:, credit_entitlement_name:, credits_amount:, expires_at_renewal:, overage_balance:, overage_behavior:, overage_enabled:, product_id:, remaining_balance:, rollover_enabled:, unit:, auto_top_up_paused: nil, auto_top_up_refills_this_period: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CreditEntitlementCartResponse} for more details.
       #
@@ -133,6 +139,8 @@ module Dodopayments
       #   @param credit_entitlement_name [String]
       #
       #   @param credits_amount [String]
+      #
+      #   @param expires_at_renewal [Boolean] Whether the unused credits expire at the next renewal or plan change
       #
       #   @param overage_balance [String] Customer's current overage balance for this entitlement
       #

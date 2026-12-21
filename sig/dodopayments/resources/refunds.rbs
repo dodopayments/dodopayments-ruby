@@ -16,12 +16,20 @@ module Dodopayments
       ) -> Dodopayments::Refund
 
       def list: (
+        ?amount_gte: Integer,
+        ?amount_lte: Integer,
+        ?billing_country: ::Array[Dodopayments::Models::RefundListParams::billing_country],
         ?created_at_gte: Time,
         ?created_at_lte: Time,
+        ?currency: Dodopayments::Models::RefundListParams::currency,
         ?customer_id: String,
         ?page_number: Integer,
         ?page_size: Integer,
+        ?q: String,
+        ?sort_by: Dodopayments::Models::RefundListParams::sort_by,
+        ?sort_order: Dodopayments::Models::RefundListParams::sort_order,
         ?status: Dodopayments::Models::RefundListParams::status,
+        ?statuses: ::Array[Dodopayments::Models::refund_status],
         ?subscription_id: String,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::RefundListItem]

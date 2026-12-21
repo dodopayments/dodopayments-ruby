@@ -39,6 +39,15 @@ module Dodopayments
       sig { returns(T.nilable(Integer)) }
       attr_accessor :expires_after_days
 
+      # When true, the unused subscription credits expire at the next renewal or plan
+      # change, in the same step that grants the new credits. Do not set it with
+      # `expires_after_days`. Only for a subscription product. With `trial_credits`,
+      # `trial_credits_expire_after_trial` must be true. A subscription copies this
+      # value when it starts. When the subscription ends, the unused credits of its last
+      # allocation stay.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_accessor :expires_at_renewal
+
       # Balance threshold percentage for low balance notifications (0-100)
       sig { returns(T.nilable(Integer)) }
       attr_accessor :low_balance_threshold_percent
@@ -99,6 +108,7 @@ module Dodopayments
           auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest::OrHash),
           currency: T.nilable(Dodopayments::Currency::OrSymbol),
           expires_after_days: T.nilable(Integer),
+          expires_at_renewal: T.nilable(T::Boolean),
           low_balance_threshold_percent: T.nilable(Integer),
           max_rollover_count: T.nilable(Integer),
           overage_behavior:
@@ -129,6 +139,13 @@ module Dodopayments
         currency: nil,
         # Number of days after which credits expire
         expires_after_days: nil,
+        # When true, the unused subscription credits expire at the next renewal or plan
+        # change, in the same step that grants the new credits. Do not set it with
+        # `expires_after_days`. Only for a subscription product. With `trial_credits`,
+        # `trial_credits_expire_after_trial` must be true. A subscription copies this
+        # value when it starts. When the subscription ends, the unused credits of its last
+        # allocation stay.
+        expires_at_renewal: nil,
         # Balance threshold percentage for low balance notifications (0-100)
         low_balance_threshold_percent: nil,
         # Maximum number of rollover cycles allowed
@@ -166,6 +183,7 @@ module Dodopayments
             auto_top_up: T.nilable(Dodopayments::AutoTopUpRequest),
             currency: T.nilable(Dodopayments::Currency::OrSymbol),
             expires_after_days: T.nilable(Integer),
+            expires_at_renewal: T.nilable(T::Boolean),
             low_balance_threshold_percent: T.nilable(Integer),
             max_rollover_count: T.nilable(Integer),
             overage_behavior:
