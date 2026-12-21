@@ -77,6 +77,13 @@ module Dodopayments
       #   @return [Symbol, Dodopayments::Models::Currency, nil]
       optional :currency, enum: -> { Dodopayments::Currency }, nil?: true
 
+      # @!attribute fee
+      #   Dodo's fee for this refund, net of reversals. It changes when the refund fails.
+      #   Null when no fee applies.
+      #
+      #   @return [Dodopayments::Models::FeeAmount, nil]
+      optional :fee, -> { Dodopayments::FeeAmount }, nil?: true
+
       # @!attribute network_reference
       #   The reference number that the card network or the bank gives to the refund. The
       #   customer can give this number to their bank to trace the refund. It is null
@@ -105,7 +112,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :reason, String, nil?: true
 
-      # @!method initialize(brand_id:, business_id:, created_at:, customer:, is_partial:, is_refunded_by_ethoca:, metadata:, payment_id:, refund_id:, status:, amount: nil, currency: nil, network_reference: nil, network_reference_type: nil, network_reference_updated_at: nil, reason: nil)
+      # @!method initialize(brand_id:, business_id:, created_at:, customer:, is_partial:, is_refunded_by_ethoca:, metadata:, payment_id:, refund_id:, status:, amount: nil, currency: nil, fee: nil, network_reference: nil, network_reference_type: nil, network_reference_updated_at: nil, reason: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Refund} for more details.
       #
@@ -132,6 +139,8 @@ module Dodopayments
       #   @param amount [Integer, nil] The refunded amount.
       #
       #   @param currency [Symbol, Dodopayments::Models::Currency, nil] The currency of the refund, represented as an ISO 4217 currency code.
+      #
+      #   @param fee [Dodopayments::Models::FeeAmount, nil] Dodo's fee for this refund, net of reversals. It changes when the refund fails.
       #
       #   @param network_reference [String, nil] The reference number that the card network or the bank gives to the refund. The
       #

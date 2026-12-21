@@ -30,18 +30,27 @@ module Dodopayments
       ) -> Dodopayments::Payment
 
       def list: (
+        ?billing_country: ::Array[Dodopayments::Models::PaymentListParams::billing_country],
         ?brand_id: String,
+        ?card_network: ::Array[String],
         ?created_at_gte: Time,
         ?created_at_lte: Time,
         ?currency: Dodopayments::Models::PaymentListParams::currency,
         ?customer_id: String,
+        ?has_dispute: bool,
+        ?has_refund: bool,
         ?page_number: Integer,
         ?page_size: Integer,
+        ?payment_method_type: ::Array[String],
         ?product_id: String,
+        ?q: String,
         ?sort_by: Dodopayments::Models::PaymentListParams::sort_by,
         ?sort_order: Dodopayments::Models::PaymentListParams::sort_order,
         ?status: Dodopayments::Models::PaymentListParams::status,
+        ?statuses: ::Array[Dodopayments::Models::intent_status],
         ?subscription_id: String,
+        ?total_amount_gte: Integer,
+        ?total_amount_lte: Integer,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::PaymentListResponse]
 

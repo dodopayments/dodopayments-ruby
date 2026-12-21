@@ -237,16 +237,33 @@ module Dodopayments
 
       sig do
         params(
+          billing_country:
+            T::Array[
+              Dodopayments::SubscriptionListParams::BillingCountry::OrSymbol
+            ],
           brand_id: String,
           cancel_at_next_billing_date: T::Boolean,
           created_at_gte: Time,
           created_at_lte: Time,
+          currency: Dodopayments::SubscriptionListParams::Currency::OrSymbol,
           customer_id: String,
           locale: String,
+          next_billing_date_gte: Time,
+          next_billing_date_lte: Time,
           page_number: Integer,
           page_size: Integer,
+          payment_frequency_interval:
+            T::Array[
+              Dodopayments::SubscriptionListParams::PaymentFrequencyInterval::OrSymbol
+            ],
           product_id: String,
+          q: String,
+          recurring_pre_tax_amount_gte: Integer,
+          recurring_pre_tax_amount_lte: Integer,
+          sort_by: Dodopayments::SubscriptionListParams::SortBy::OrSymbol,
+          sort_order: Dodopayments::SubscriptionListParams::SortOrder::OrSymbol,
           status: Dodopayments::SubscriptionListParams::Status::OrSymbol,
+          statuses: T::Array[Dodopayments::SubscriptionStatus::OrSymbol],
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(
           Dodopayments::Internal::DefaultPageNumberPagination[
@@ -255,6 +272,9 @@ module Dodopayments
         )
       end
       def list(
+        # Filter by the billing country. Each subscription in the list has one of these
+        # countries.
+        billing_country: nil,
         # filter by Brand id
         brand_id: nil,
         # Filter by cancel_at_next_billing_date (subscriptions scheduled for cancellation)
@@ -263,6 +283,8 @@ module Dodopayments
         created_at_gte: nil,
         # Get events created before this time
         created_at_lte: nil,
+        # Filter by currency
+        currency: nil,
         # Filter by customer id
         customer_id: nil,
         # Shows the translated name, description and unit of the catalog entities in this
@@ -272,14 +294,41 @@ module Dodopayments
         # Do not send a text from a localized response back in a create or update request.
         # The base text then changes to the translated text.
         locale: nil,
+        # Get the subscriptions with a next billing date at or after this time
+        next_billing_date_gte: nil,
+        # Get the subscriptions with a next billing date at or before this time
+        next_billing_date_lte: nil,
         # Page number default is 0
         page_number: nil,
         # Page size default is 10 max is 100
         page_size: nil,
+        # Filter by the payment interval, for example `Month` or `Year`. Each subscription
+        # in the list has one of these intervals.
+        payment_frequency_interval: nil,
         # Filter by product id
         product_id: nil,
+        # Find the subscriptions that contain this text in the subscription id, the
+        # metadata, or the id, name or email of the customer. The text has 3 to 100
+        # characters.
+        q: nil,
+        # Get the subscriptions with a `recurring_pre_tax_amount` that is equal to or more
+        # than this value, in the smallest unit of the subscription currency.
+        recurring_pre_tax_amount_gte: nil,
+        # Get the subscriptions with a `recurring_pre_tax_amount` that is equal to or less
+        # than this value, in the smallest unit of the subscription currency.
+        recurring_pre_tax_amount_lte: nil,
+        # The field that sets the order of the list. The default is `created_at`. `amount`
+        # compares `recurring_pre_tax_amount`, and it needs a `currency` filter.
+        # Subscriptions with the same value are in `created_at` order, then in
+        # `subscription_id` order. These orders also follow `sort_order`.
+        sort_by: nil,
+        # The direction of the sort. The default is `desc`.
+        sort_order: nil,
         # Filter by status
         status: nil,
+        # Filter by more than one status. Each subscription in the list has one of these
+        # statuses. With `status`, each subscription must also have that status.
+        statuses: nil,
         request_options: {}
       )
       end

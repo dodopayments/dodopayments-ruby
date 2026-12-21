@@ -6,6 +6,7 @@ module Dodopayments
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credits_amount: String,
+        expires_at_renewal: bool,
         overage_balance: String,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior,
         overage_enabled: bool,
@@ -32,6 +33,8 @@ module Dodopayments
       attr_accessor credit_entitlement_name: String
 
       attr_accessor credits_amount: String
+
+      attr_accessor expires_at_renewal: bool
 
       attr_accessor overage_balance: String
 
@@ -70,6 +73,7 @@ module Dodopayments
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credits_amount: String,
+        expires_at_renewal: bool,
         overage_balance: String,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior,
         overage_enabled: bool,
@@ -93,6 +97,7 @@ module Dodopayments
         credit_entitlement_id: String,
         credit_entitlement_name: String,
         credits_amount: String,
+        expires_at_renewal: bool,
         overage_balance: String,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior,
         overage_enabled: bool,

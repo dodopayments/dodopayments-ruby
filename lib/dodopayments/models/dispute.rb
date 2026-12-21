@@ -59,6 +59,13 @@ module Dodopayments
       #   @return [Time]
       required :respond_by, Time
 
+      # @!attribute fee
+      #   Dodo's fee for this dispute, net of reversals. It changes when the dispute is
+      #   resolved through Visa RDR. Null when no fee applies.
+      #
+      #   @return [Dodopayments::Models::FeeAmount, nil]
+      optional :fee, -> { Dodopayments::FeeAmount }, nil?: true
+
       # @!attribute is_resolved_by_rdr
       #   Whether the dispute was resolved by Rapid Dispute Resolution
       #
@@ -71,7 +78,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :remarks, String, nil?: true
 
-      # @!method initialize(amount:, business_id:, created_at:, currency:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, respond_by:, is_resolved_by_rdr: nil, remarks: nil)
+      # @!method initialize(amount:, business_id:, created_at:, currency:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, respond_by:, fee: nil, is_resolved_by_rdr: nil, remarks: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Dispute} for more details.
       #
@@ -92,6 +99,8 @@ module Dodopayments
       #   @param payment_id [String] The unique identifier of the payment associated with the dispute.
       #
       #   @param respond_by [Time] The time by which the merchant must respond to the dispute, in UTC. An open disp
+      #
+      #   @param fee [Dodopayments::Models::FeeAmount, nil] Dodo's fee for this dispute, net of reversals. It changes when the dispute is re
       #
       #   @param is_resolved_by_rdr [Boolean, nil] Whether the dispute was resolved by Rapid Dispute Resolution
       #

@@ -62,6 +62,14 @@ module Dodopayments
       sig { returns(T.nilable(Dodopayments::Currency::TaggedSymbol)) }
       attr_accessor :currency
 
+      # Dodo's fee for this refund, net of reversals. It changes when the refund fails.
+      # Null when no fee applies.
+      sig { returns(T.nilable(Dodopayments::FeeAmount)) }
+      attr_reader :fee
+
+      sig { params(fee: T.nilable(Dodopayments::FeeAmount::OrHash)).void }
+      attr_writer :fee
+
       # The reference number that the card network or the bank gives to the refund. The
       # customer can give this number to their bank to trace the refund. It is null
       # until the reference is available.
@@ -100,6 +108,7 @@ module Dodopayments
           status: Dodopayments::RefundStatus::OrSymbol,
           amount: T.nilable(Integer),
           currency: T.nilable(Dodopayments::Currency::OrSymbol),
+          fee: T.nilable(Dodopayments::FeeAmount::OrHash),
           network_reference: T.nilable(String),
           network_reference_type:
             T.nilable(Dodopayments::RefundNetworkReferenceType::OrSymbol),
@@ -133,6 +142,9 @@ module Dodopayments
         amount: nil,
         # The currency of the refund, represented as an ISO 4217 currency code.
         currency: nil,
+        # Dodo's fee for this refund, net of reversals. It changes when the refund fails.
+        # Null when no fee applies.
+        fee: nil,
         # The reference number that the card network or the bank gives to the refund. The
         # customer can give this number to their bank to trace the refund. It is null
         # until the reference is available.
@@ -163,6 +175,7 @@ module Dodopayments
             status: Dodopayments::RefundStatus::TaggedSymbol,
             amount: T.nilable(Integer),
             currency: T.nilable(Dodopayments::Currency::TaggedSymbol),
+            fee: T.nilable(Dodopayments::FeeAmount),
             network_reference: T.nilable(String),
             network_reference_type:
               T.nilable(Dodopayments::RefundNetworkReferenceType::TaggedSymbol),

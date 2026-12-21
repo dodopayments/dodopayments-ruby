@@ -39,6 +39,13 @@ module Dodopayments
       #   @return [String]
       required :credits_amount, String
 
+      # @!attribute expires_at_renewal
+      #   Whether the unused subscription credits expire at the next renewal or plan
+      #   change
+      #
+      #   @return [Boolean]
+      required :expires_at_renewal, Dodopayments::Internal::Type::Boolean
+
       # @!attribute overage_behavior
       #   Controls how overage is handled at billing cycle end.
       #
@@ -129,7 +136,10 @@ module Dodopayments
       #   @return [String, nil]
       optional :trial_credits, String, nil?: true
 
-      # @!method initialize(id:, auto_top_up:, credit_entitlement_id:, credit_entitlement_name:, credit_entitlement_unit:, credits_amount:, overage_behavior:, overage_enabled:, proration_behavior:, rollover_enabled:, trial_credits_expire_after_trial:, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, price_per_unit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil)
+      # @!method initialize(id:, auto_top_up:, credit_entitlement_id:, credit_entitlement_name:, credit_entitlement_unit:, credits_amount:, expires_at_renewal:, overage_behavior:, overage_enabled:, proration_behavior:, rollover_enabled:, trial_credits_expire_after_trial:, currency: nil, expires_after_days: nil, low_balance_threshold_percent: nil, max_rollover_count: nil, overage_limit: nil, price_per_unit: nil, rollover_percentage: nil, rollover_timeframe_count: nil, rollover_timeframe_interval: nil, trial_credits: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Dodopayments::Models::CreditEntitlementMappingResponse} for more details.
+      #
       #   Response struct for credit entitlement mapping
       #
       #   @param id [String] Unique ID of this mapping
@@ -143,6 +153,8 @@ module Dodopayments
       #   @param credit_entitlement_unit [String] Unit label for the credit entitlement
       #
       #   @param credits_amount [String] Number of credits granted
+      #
+      #   @param expires_at_renewal [Boolean] Whether the unused subscription credits expire at the next renewal or plan chang
       #
       #   @param overage_behavior [Symbol, Dodopayments::Models::CbbOverageBehavior] Controls how overage is handled at billing cycle end.
       #

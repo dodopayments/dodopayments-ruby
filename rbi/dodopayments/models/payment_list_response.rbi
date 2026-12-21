@@ -11,6 +11,10 @@ module Dodopayments
           )
         end
 
+      # The country of the billing address of the payment.
+      sig { returns(Dodopayments::CountryCode::TaggedSymbol) }
+      attr_accessor :billing_country
+
       sig { returns(String) }
       attr_accessor :brand_id
 
@@ -176,6 +180,7 @@ module Dodopayments
 
       sig do
         params(
+          billing_country: Dodopayments::CountryCode::OrSymbol,
           brand_id: String,
           created_at: Time,
           currency: Dodopayments::Currency::OrSymbol,
@@ -214,6 +219,8 @@ module Dodopayments
         ).returns(T.attached_class)
       end
       def self.new(
+        # The country of the billing address of the payment.
+        billing_country:,
         brand_id:,
         created_at:,
         currency:,
@@ -306,6 +313,7 @@ module Dodopayments
       sig do
         override.returns(
           {
+            billing_country: Dodopayments::CountryCode::TaggedSymbol,
             brand_id: String,
             created_at: Time,
             currency: Dodopayments::Currency::TaggedSymbol,

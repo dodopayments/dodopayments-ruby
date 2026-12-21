@@ -38,6 +38,11 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :credits_amount
 
+      # Whether the unused subscription credits expire at the next renewal or plan
+      # change
+      sig { returns(T::Boolean) }
+      attr_accessor :expires_at_renewal
+
       # Controls how overage is handled at billing cycle end.
       sig { returns(Dodopayments::CbbOverageBehavior::TaggedSymbol) }
       attr_accessor :overage_behavior
@@ -107,6 +112,7 @@ module Dodopayments
           credit_entitlement_name: String,
           credit_entitlement_unit: String,
           credits_amount: String,
+          expires_at_renewal: T::Boolean,
           overage_behavior: Dodopayments::CbbOverageBehavior::OrSymbol,
           overage_enabled: T::Boolean,
           proration_behavior: Dodopayments::CbbProrationBehavior::OrSymbol,
@@ -138,6 +144,9 @@ module Dodopayments
         credit_entitlement_unit:,
         # Number of credits granted
         credits_amount:,
+        # Whether the unused subscription credits expire at the next renewal or plan
+        # change
+        expires_at_renewal:,
         # Controls how overage is handled at billing cycle end.
         overage_behavior:,
         # Whether overage is enabled
@@ -180,6 +189,7 @@ module Dodopayments
             credit_entitlement_name: String,
             credit_entitlement_unit: String,
             credits_amount: String,
+            expires_at_renewal: T::Boolean,
             overage_behavior: Dodopayments::CbbOverageBehavior::TaggedSymbol,
             overage_enabled: T::Boolean,
             proration_behavior:
