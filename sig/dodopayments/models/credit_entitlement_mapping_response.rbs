@@ -8,6 +8,7 @@ module Dodopayments
         credit_entitlement_name: String,
         credit_entitlement_unit: String,
         credits_amount: String,
+        expires_at_renewal: bool,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior,
         overage_enabled: bool,
         proration_behavior: Dodopayments::Models::cbb_proration_behavior,
@@ -37,6 +38,8 @@ module Dodopayments
       attr_accessor credit_entitlement_unit: String
 
       attr_accessor credits_amount: String
+
+      attr_accessor expires_at_renewal: bool
 
       attr_accessor overage_behavior: Dodopayments::Models::cbb_overage_behavior
 
@@ -75,6 +78,7 @@ module Dodopayments
         credit_entitlement_name: String,
         credit_entitlement_unit: String,
         credits_amount: String,
+        expires_at_renewal: bool,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior,
         overage_enabled: bool,
         proration_behavior: Dodopayments::Models::cbb_proration_behavior,
@@ -99,6 +103,7 @@ module Dodopayments
         credit_entitlement_name: String,
         credit_entitlement_unit: String,
         credits_amount: String,
+        expires_at_renewal: bool,
         overage_behavior: Dodopayments::Models::cbb_overage_behavior,
         overage_enabled: bool,
         proration_behavior: Dodopayments::Models::cbb_proration_behavior,

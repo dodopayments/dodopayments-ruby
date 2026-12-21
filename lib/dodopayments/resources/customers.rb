@@ -94,7 +94,12 @@ module Dodopayments
         )
       end
 
-      # @overload list(created_at_gte: nil, created_at_lte: nil, email: nil, name: nil, page_number: nil, page_size: nil, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::CustomerListParams} for more details.
+      #
+      # @overload list(billing_country: nil, created_at_gte: nil, created_at_lte: nil, email: nil, has_active_subscription: nil, has_succeeded_payment: nil, name: nil, page_number: nil, page_size: nil, q: nil, sort_by: nil, sort_order: nil, request_options: {})
+      #
+      # @param billing_country [Array<Symbol, Dodopayments::Models::CustomerListParams::BillingCountry>] Filter by billing country. Each customer in the list has a minimum of one paymen
       #
       # @param created_at_gte [Time] Filter customers created on or after this timestamp
       #
@@ -102,11 +107,21 @@ module Dodopayments
       #
       # @param email [String] Filter by customer email
       #
+      # @param has_active_subscription [Boolean] With `true`, the list has only the customers with a minimum of one subscription
+      #
+      # @param has_succeeded_payment [Boolean] With `true`, the list has only the customers with a minimum of one succeeded pay
+      #
       # @param name [String] Filter by customer name (partial match, case-insensitive)
       #
       # @param page_number [Integer] Page number default is 0
       #
       # @param page_size [Integer] Page size default is 10 max is 100
+      #
+      # @param q [String] Find the customers that contain this text in the customer id, the name or the em
+      #
+      # @param sort_by [Symbol, Dodopayments::Models::CustomerListParams::SortBy] The field that sets the order of the list. The default is `created_at`. Customer
+      #
+      # @param sort_order [Symbol, Dodopayments::Models::CustomerListParams::SortOrder] The direction of the sort. The default is `desc`.
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

@@ -4,6 +4,12 @@ module Dodopayments
   module Models
     # @see Dodopayments::Resources::Payments#list
     class PaymentListResponse < Dodopayments::Internal::Type::BaseModel
+      # @!attribute billing_country
+      #   The country of the billing address of the payment.
+      #
+      #   @return [Symbol, Dodopayments::Models::CountryCode]
+      required :billing_country, enum: -> { Dodopayments::CountryCode }
+
       # @!attribute brand_id
       #
       #   @return [String]
@@ -225,9 +231,11 @@ module Dodopayments
       #   @return [String, nil]
       optional :three_ds_version, String, nil?: true
 
-      # @!method initialize(brand_id:, created_at:, currency:, customer:, digital_products_delivered:, has_license_key:, includes_usage:, is_multi_subscription:, metadata:, payment_id:, payment_provider:, retry_attempt:, service_periods:, subscription_ids:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, dispute_status: nil, invoice_id: nil, invoice_url: nil, payment_method: nil, payment_method_type: nil, refund_status: nil, status: nil, subscription_id: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil)
+      # @!method initialize(billing_country:, brand_id:, created_at:, currency:, customer:, digital_products_delivered:, has_license_key:, includes_usage:, is_multi_subscription:, metadata:, payment_id:, payment_provider:, retry_attempt:, service_periods:, subscription_ids:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, dispute_status: nil, invoice_id: nil, invoice_url: nil, payment_method: nil, payment_method_type: nil, refund_status: nil, status: nil, subscription_id: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::PaymentListResponse} for more details.
+      #
+      #   @param billing_country [Symbol, Dodopayments::Models::CountryCode] The country of the billing address of the payment.
       #
       #   @param brand_id [String]
       #

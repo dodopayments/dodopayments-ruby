@@ -59,16 +59,27 @@ module Dodopayments
       ) -> Dodopayments::Subscription
 
       def list: (
+        ?billing_country: ::Array[Dodopayments::Models::SubscriptionListParams::billing_country],
         ?brand_id: String,
         ?cancel_at_next_billing_date: bool,
         ?created_at_gte: Time,
         ?created_at_lte: Time,
+        ?currency: Dodopayments::Models::SubscriptionListParams::currency,
         ?customer_id: String,
         ?locale: String,
+        ?next_billing_date_gte: Time,
+        ?next_billing_date_lte: Time,
         ?page_number: Integer,
         ?page_size: Integer,
+        ?payment_frequency_interval: ::Array[Dodopayments::Models::SubscriptionListParams::payment_frequency_interval],
         ?product_id: String,
+        ?q: String,
+        ?recurring_pre_tax_amount_gte: Integer,
+        ?recurring_pre_tax_amount_lte: Integer,
+        ?sort_by: Dodopayments::Models::SubscriptionListParams::sort_by,
+        ?sort_order: Dodopayments::Models::SubscriptionListParams::sort_order,
         ?status: Dodopayments::Models::SubscriptionListParams::status,
+        ?statuses: ::Array[Dodopayments::Models::SubscriptionListParams::status],
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::SubscriptionListResponse]
 
