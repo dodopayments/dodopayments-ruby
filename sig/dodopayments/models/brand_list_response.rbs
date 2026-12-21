@@ -30,6 +30,7 @@ module Dodopayments
           appeal_allowed: bool,
           brand_id: String,
           can_appeal: bool,
+          can_resubmit: bool,
           created_at: Time,
           domain_name: String,
           shared_host: bool,
@@ -46,6 +47,8 @@ module Dodopayments
         attr_accessor brand_id: String
 
         attr_accessor can_appeal: bool
+
+        attr_accessor can_resubmit: bool
 
         attr_accessor created_at: Time
 
@@ -67,6 +70,7 @@ module Dodopayments
           appeal_allowed: bool,
           brand_id: String,
           can_appeal: bool,
+          can_resubmit: bool,
           created_at: Time,
           domain_name: String,
           shared_host: bool,
@@ -81,6 +85,7 @@ module Dodopayments
           appeal_allowed: bool,
           brand_id: String,
           can_appeal: bool,
+          can_resubmit: bool,
           created_at: Time,
           domain_name: String,
           shared_host: bool,

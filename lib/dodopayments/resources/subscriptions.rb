@@ -162,7 +162,9 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::SubscriptionListParams} for more details.
       #
-      # @overload list(brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, customer_id: nil, locale: nil, page_number: nil, page_size: nil, product_id: nil, status: nil, request_options: {})
+      # @overload list(billing_country: nil, brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, locale: nil, next_billing_date_gte: nil, next_billing_date_lte: nil, page_number: nil, page_size: nil, payment_frequency_interval: nil, product_id: nil, q: nil, recurring_pre_tax_amount_gte: nil, recurring_pre_tax_amount_lte: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, request_options: {})
+      #
+      # @param billing_country [Array<Symbol, Dodopayments::Models::SubscriptionListParams::BillingCountry>] Filter by the billing country. Each subscription in the list has one of these co
       #
       # @param brand_id [String] filter by Brand id
       #
@@ -172,17 +174,37 @@ module Dodopayments
       #
       # @param created_at_lte [Time] Get events created before this time
       #
+      # @param currency [Symbol, Dodopayments::Models::SubscriptionListParams::Currency] Filter by currency
+      #
       # @param customer_id [String] Filter by customer id
       #
       # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
+      #
+      # @param next_billing_date_gte [Time] Get the subscriptions with a next billing date at or after this time
+      #
+      # @param next_billing_date_lte [Time] Get the subscriptions with a next billing date at or before this time
       #
       # @param page_number [Integer] Page number default is 0
       #
       # @param page_size [Integer] Page size default is 10 max is 100
       #
+      # @param payment_frequency_interval [Array<Symbol, Dodopayments::Models::SubscriptionListParams::PaymentFrequencyInterval>] Filter by the payment interval, for example `Month` or `Year`. Each subscription
+      #
       # @param product_id [String] Filter by product id
       #
+      # @param q [String] Find the subscriptions that contain this text in the subscription id, the metada
+      #
+      # @param recurring_pre_tax_amount_gte [Integer] Get the subscriptions with a `recurring_pre_tax_amount` that is equal to or more
+      #
+      # @param recurring_pre_tax_amount_lte [Integer] Get the subscriptions with a `recurring_pre_tax_amount` that is equal to or less
+      #
+      # @param sort_by [Symbol, Dodopayments::Models::SubscriptionListParams::SortBy] The field that sets the order of the list. The default is `created_at`.
+      #
+      # @param sort_order [Symbol, Dodopayments::Models::SubscriptionListParams::SortOrder] The direction of the sort. The default is `desc`.
+      #
       # @param status [Symbol, Dodopayments::Models::SubscriptionListParams::Status] Filter by status
+      #
+      # @param statuses [Array<Symbol, Dodopayments::Models::SubscriptionStatus>] Filter by more than one status. Each subscription in the list has one of these
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

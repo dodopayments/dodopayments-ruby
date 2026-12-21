@@ -25,6 +25,7 @@ class Dodopayments::Test::Resources::DisputesTest < Dodopayments::Test::Resource
         payment_id: String,
         payment_provider: Dodopayments::GetDispute::PaymentProvider,
         respond_by: Time,
+        fee: Dodopayments::FeeAmount | nil,
         is_resolved_by_rdr: Dodopayments::Internal::Type::Boolean | nil,
         reason: String | nil,
         remarks: String | nil,

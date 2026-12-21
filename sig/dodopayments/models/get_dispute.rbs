@@ -15,6 +15,7 @@ module Dodopayments
         payment_id: String,
         payment_provider: Dodopayments::Models::GetDispute::payment_provider,
         respond_by: Time,
+        fee: Dodopayments::FeeAmount?,
         is_resolved_by_rdr: bool?,
         reason: String?,
         remarks: String?,
@@ -48,6 +49,8 @@ module Dodopayments
 
       attr_accessor respond_by: Time
 
+      attr_accessor fee: Dodopayments::FeeAmount?
+
       attr_accessor is_resolved_by_rdr: bool?
 
       attr_accessor reason: String?
@@ -70,6 +73,7 @@ module Dodopayments
         payment_id: String,
         payment_provider: Dodopayments::Models::GetDispute::payment_provider,
         respond_by: Time,
+        ?fee: Dodopayments::FeeAmount?,
         ?is_resolved_by_rdr: bool?,
         ?reason: String?,
         ?remarks: String?,
@@ -90,6 +94,7 @@ module Dodopayments
         payment_id: String,
         payment_provider: Dodopayments::Models::GetDispute::payment_provider,
         respond_by: Time,
+        fee: Dodopayments::FeeAmount?,
         is_resolved_by_rdr: bool?,
         reason: String?,
         remarks: String?,

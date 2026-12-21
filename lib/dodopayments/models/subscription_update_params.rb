@@ -223,6 +223,9 @@ module Dodopayments
         optional :credits_amount, String, nil?: true
 
         # @!attribute expires_after_days
+        #   The number of days until the credits of each new grant expire. On a row with
+        #   `expires_at_renewal`, the credits also expire at the next renewal or plan
+        #   change. The earlier time applies.
         #
         #   @return [Integer, nil]
         optional :expires_after_days, Integer, nil?: true
@@ -279,7 +282,7 @@ module Dodopayments
         #
         #   @param credits_amount [String, nil]
         #
-        #   @param expires_after_days [Integer, nil]
+        #   @param expires_after_days [Integer, nil] The number of days until the credits of each new grant expire. On a row with
         #
         #   @param low_balance_threshold_percent [Integer, nil]
         #
