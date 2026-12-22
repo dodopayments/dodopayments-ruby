@@ -115,6 +115,13 @@ module Dodopayments
         end
         attr_accessor :status
 
+        # The pages that the merchant sent, the oldest first, for example
+        # `https://cakecoco.com/pricing`. The review is for the full host. Empty for a
+        # domain that Dodo Payments found in earlier payments, and for a domain that is
+        # older than this field.
+        sig { returns(T::Array[String]) }
+        attr_accessor :submitted_urls
+
         sig { returns(String) }
         attr_accessor :website_domain_id
 
@@ -158,6 +165,7 @@ module Dodopayments
             shared_host: T::Boolean,
             status:
               Dodopayments::Models::BrandListResponse::WebsiteDomain::Status::OrSymbol,
+            submitted_urls: T::Array[String],
             website_domain_id: String,
             appeal:
               T.nilable(
@@ -186,6 +194,11 @@ module Dodopayments
           shared_host:,
           # The review state of a website domain. The order matches the Postgres enum.
           status:,
+          # The pages that the merchant sent, the oldest first, for example
+          # `https://cakecoco.com/pricing`. The review is for the full host. Empty for a
+          # domain that Dodo Payments found in earlier payments, and for a domain that is
+          # older than this field.
+          submitted_urls:,
           website_domain_id:,
           # The last appeal of the domain. Null when the domain has no appeal.
           appeal: nil,
@@ -209,6 +222,7 @@ module Dodopayments
               shared_host: T::Boolean,
               status:
                 Dodopayments::Models::BrandListResponse::WebsiteDomain::Status::TaggedSymbol,
+              submitted_urls: T::Array[String],
               website_domain_id: String,
               appeal:
                 T.nilable(

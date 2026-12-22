@@ -240,6 +240,20 @@ module Dodopayments
       )
       end
 
+      # GET /discounts/{discount_id}/reservations
+      sig do
+        params(
+          discount_id: String,
+          request_options: Dodopayments::RequestOptions::OrHash
+        ).returns(Dodopayments::Models::DiscountRetrieveReservationsResponse)
+      end
+      def retrieve_reservations(
+        # Discount Id
+        discount_id,
+        request_options: {}
+      )
+      end
+
       # @api private
       sig { params(client: Dodopayments::Client).returns(T.attached_class) }
       def self.new(client:)

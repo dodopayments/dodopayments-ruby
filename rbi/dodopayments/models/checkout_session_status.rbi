@@ -19,6 +19,11 @@ module Dodopayments
       sig { returns(Time) }
       attr_accessor :created_at
 
+      # The session deadline does not cancel a payment. `payment.succeeded` takes
+      # precedence over `checkout_session.expired`.
+      sig { returns(Time) }
+      attr_accessor :expires_at
+
       # Customer email: prefers payment's customer, falls back to session
       sig { returns(T.nilable(String)) }
       attr_accessor :customer_email
@@ -43,6 +48,7 @@ module Dodopayments
         params(
           id: String,
           created_at: Time,
+          expires_at: Time,
           customer_email: T.nilable(String),
           customer_name: T.nilable(String),
           payment_id: T.nilable(String),
@@ -54,6 +60,9 @@ module Dodopayments
         id:,
         # Created at timestamp
         created_at:,
+        # The session deadline does not cancel a payment. `payment.succeeded` takes
+        # precedence over `checkout_session.expired`.
+        expires_at:,
         # Customer email: prefers payment's customer, falls back to session
         customer_email: nil,
         # Customer name: prefers payment's customer, falls back to session
@@ -74,6 +83,7 @@ module Dodopayments
           {
             id: String,
             created_at: Time,
+            expires_at: Time,
             customer_email: T.nilable(String),
             customer_name: T.nilable(String),
             payment_id: T.nilable(String),
