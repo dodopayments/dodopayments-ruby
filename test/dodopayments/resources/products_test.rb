@@ -104,6 +104,7 @@ class Dodopayments::Test::Resources::ProductsTest < Dodopayments::Test::Resource
 
     assert_pattern do
       row => {
+        brand_id: String,
         business_id: String,
         created_at: Time,
         entitlements: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::ProductEntitlementSummary]),

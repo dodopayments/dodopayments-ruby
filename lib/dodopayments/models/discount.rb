@@ -113,13 +113,21 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :subscription_cycles, Integer, nil?: true
 
+      # @!attribute times_reserved
+      #   The number of uses that unpaid payments and open invoices hold now. A held use
+      #   counts against `usage_limit` until its payment closes or the hold expires. The
+      #   discount routes fill it.
+      #
+      #   @return [Integer, nil]
+      optional :times_reserved, Integer, nil?: true
+
       # @!attribute usage_limit
       #   Usage limit for this discount, if any.
       #
       #   @return [Integer, nil]
       optional :usage_limit, Integer, nil?: true
 
-      # @!method initialize(amount:, business_id:, code:, created_at:, customer_eligibility:, discount_id:, metadata:, preserve_on_plan_change:, restricted_to:, times_used:, type:, currency_options: nil, expires_at: nil, name: nil, per_customer_usage_limit: nil, starts_at: nil, subscription_cycles: nil, usage_limit: nil)
+      # @!method initialize(amount:, business_id:, code:, created_at:, customer_eligibility:, discount_id:, metadata:, preserve_on_plan_change:, restricted_to:, times_used:, type:, currency_options: nil, expires_at: nil, name: nil, per_customer_usage_limit: nil, starts_at: nil, subscription_cycles: nil, times_reserved: nil, usage_limit: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Discount} for more details.
       #
@@ -156,6 +164,8 @@ module Dodopayments
       #   @param starts_at [Time, nil] Optional date/time before which the discount is not yet active. NULL = active im
       #
       #   @param subscription_cycles [Integer, nil] Number of subscription billing cycles this discount is valid for.
+      #
+      #   @param times_reserved [Integer, nil] The number of uses that unpaid payments and open invoices hold now. A held use c
       #
       #   @param usage_limit [Integer, nil] Usage limit for this discount, if any.
 

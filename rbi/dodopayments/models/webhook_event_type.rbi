@@ -116,6 +116,11 @@ module Dodopayments
           :"subscription.payment_method_inactive",
           Dodopayments::WebhookEventType::TaggedSymbol
         )
+      SUBSCRIPTION_UPCOMING_RESUME =
+        T.let(
+          :"subscription.upcoming_resume",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
       INVOICE_FINALIZED =
         T.let(
           :"invoice.finalized",
@@ -218,6 +223,40 @@ module Dodopayments
       CHECKOUT_SESSION_BLOCKED =
         T.let(
           :"checkout_session.blocked",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
+      CHECKOUT_SESSION_CREATED =
+        T.let(
+          :"checkout_session.created",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
+      CHECKOUT_SESSION_UPDATED =
+        T.let(
+          :"checkout_session.updated",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
+      CHECKOUT_SESSION_EXPIRED =
+        T.let(
+          :"checkout_session.expired",
+          Dodopayments::WebhookEventType::TaggedSymbol
+        )
+      CUSTOMER_CREATED =
+        T.let(:"customer.created", Dodopayments::WebhookEventType::TaggedSymbol)
+      CUSTOMER_UPDATED =
+        T.let(:"customer.updated", Dodopayments::WebhookEventType::TaggedSymbol)
+      PRODUCT_CREATED =
+        T.let(:"product.created", Dodopayments::WebhookEventType::TaggedSymbol)
+      PRODUCT_UPDATED =
+        T.let(:"product.updated", Dodopayments::WebhookEventType::TaggedSymbol)
+      DISCOUNT_CREATED =
+        T.let(:"discount.created", Dodopayments::WebhookEventType::TaggedSymbol)
+      DISCOUNT_UPDATED =
+        T.let(:"discount.updated", Dodopayments::WebhookEventType::TaggedSymbol)
+      DISCOUNT_DELETED =
+        T.let(:"discount.deleted", Dodopayments::WebhookEventType::TaggedSymbol)
+      SUBSCRIPTION_REACTIVATED =
+        T.let(
+          :"subscription.reactivated",
           Dodopayments::WebhookEventType::TaggedSymbol
         )
       DUNNING_STARTED =

@@ -1,0 +1,229 @@
+module Dodopayments
+  module Models
+    type checkout_session_created_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"checkout_session.created"
+      }
+
+    class CheckoutSessionCreatedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"checkout_session.created"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"checkout_session.created"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"checkout_session.created"
+      }
+
+      type data =
+        {
+          billing_address: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::BillingAddress,
+          checkout_session_id: String,
+          created_at: Time,
+          discount_codes: ::Array[String],
+          expires_at: Time,
+          origin: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::origin,
+          product_cart: ::Array[Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::ProductCart],
+          session_type: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::session_type,
+          status: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::status,
+          updated_at: Time,
+          billing_currency: Dodopayments::Models::currency?,
+          customer_email: String?,
+          customer_id: String?,
+          customer_name: String?,
+          metadata: top,
+          payment_id: String?,
+          payment_status: Dodopayments::Models::intent_status?
+        }
+
+      class Data < Dodopayments::Internal::Type::BaseModel
+        attr_accessor billing_address: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::BillingAddress
+
+        attr_accessor checkout_session_id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor discount_codes: ::Array[String]
+
+        attr_accessor expires_at: Time
+
+        attr_accessor origin: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::origin
+
+        attr_accessor product_cart: ::Array[Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::ProductCart]
+
+        attr_accessor session_type: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::session_type
+
+        attr_accessor status: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::status
+
+        attr_accessor updated_at: Time
+
+        attr_accessor billing_currency: Dodopayments::Models::currency?
+
+        attr_accessor customer_email: String?
+
+        attr_accessor customer_id: String?
+
+        attr_accessor customer_name: String?
+
+        attr_reader metadata: top?
+
+        def metadata=: (top) -> top
+
+        attr_accessor payment_id: String?
+
+        attr_accessor payment_status: Dodopayments::Models::intent_status?
+
+        def initialize: (
+          billing_address: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::BillingAddress,
+          checkout_session_id: String,
+          created_at: Time,
+          discount_codes: ::Array[String],
+          expires_at: Time,
+          origin: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::origin,
+          product_cart: ::Array[Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::ProductCart],
+          session_type: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::session_type,
+          status: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::status,
+          updated_at: Time,
+          ?billing_currency: Dodopayments::Models::currency?,
+          ?customer_email: String?,
+          ?customer_id: String?,
+          ?customer_name: String?,
+          ?metadata: top,
+          ?payment_id: String?,
+          ?payment_status: Dodopayments::Models::intent_status?
+        ) -> void
+
+        def to_hash: -> {
+          billing_address: Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::BillingAddress,
+          checkout_session_id: String,
+          created_at: Time,
+          discount_codes: ::Array[String],
+          expires_at: Time,
+          origin: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::origin,
+          product_cart: ::Array[Dodopayments::CheckoutSessionCreatedWebhookEvent::Data::ProductCart],
+          session_type: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::session_type,
+          status: Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::status,
+          updated_at: Time,
+          billing_currency: Dodopayments::Models::currency?,
+          customer_email: String?,
+          customer_id: String?,
+          customer_name: String?,
+          metadata: top,
+          payment_id: String?,
+          payment_status: Dodopayments::Models::intent_status?
+        }
+
+        type billing_address =
+          {
+            city: String?,
+            country: Dodopayments::Models::country_code?,
+            state: String?,
+            street: String?,
+            zipcode: String?
+          }
+
+        class BillingAddress < Dodopayments::Internal::Type::BaseModel
+          attr_accessor city: String?
+
+          attr_accessor country: Dodopayments::Models::country_code?
+
+          attr_accessor state: String?
+
+          attr_accessor street: String?
+
+          attr_accessor zipcode: String?
+
+          def initialize: (
+            ?city: String?,
+            ?country: Dodopayments::Models::country_code?,
+            ?state: String?,
+            ?street: String?,
+            ?zipcode: String?
+          ) -> void
+
+          def to_hash: -> {
+            city: String?,
+            country: Dodopayments::Models::country_code?,
+            state: String?,
+            street: String?,
+            zipcode: String?
+          }
+        end
+
+        type origin = :merchant | :recovery | :dunning
+
+        module Origin
+          extend Dodopayments::Internal::Type::Enum
+
+          MERCHANT: :merchant
+          RECOVERY: :recovery
+          DUNNING: :dunning
+
+          def self?.values: -> ::Array[Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::origin]
+        end
+
+        type product_cart =
+          { product_id: String, quantity: Integer, amount: Integer? }
+
+        class ProductCart < Dodopayments::Internal::Type::BaseModel
+          attr_accessor product_id: String
+
+          attr_accessor quantity: Integer
+
+          attr_accessor amount: Integer?
+
+          def initialize: (
+            product_id: String,
+            quantity: Integer,
+            ?amount: Integer?
+          ) -> void
+
+          def to_hash: -> {
+            product_id: String,
+            quantity: Integer,
+            amount: Integer?
+          }
+        end
+
+        type session_type = :one_time | :subscription
+
+        module SessionType
+          extend Dodopayments::Internal::Type::Enum
+
+          ONE_TIME: :one_time
+          SUBSCRIPTION: :subscription
+
+          def self?.values: -> ::Array[Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::session_type]
+        end
+
+        type status = :open | :paid | :expired
+
+        module Status
+          extend Dodopayments::Internal::Type::Enum
+
+          OPEN: :open
+          PAID: :paid
+          EXPIRED: :expired
+
+          def self?.values: -> ::Array[Dodopayments::Models::CheckoutSessionCreatedWebhookEvent::Data::status]
+        end
+      end
+    end
+  end
+end
