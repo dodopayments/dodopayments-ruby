@@ -84,6 +84,7 @@ class Dodopayments::Test::Resources::ProductCollectionsTest < Dodopayments::Test
     assert_pattern do
       row => {
         id: String,
+        brand_id: String,
         created_at: Time,
         name: String,
         products_count: Integer,

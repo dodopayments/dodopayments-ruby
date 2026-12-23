@@ -15,6 +15,8 @@ module Dodopayments
         metadata: Dodopayments::Models::metadata?,
         next_billing_date: Time?,
         pause: bool?,
+        pause_at_next_billing_date: bool?,
+        resumes_at: Time?,
         status: Dodopayments::Models::subscription_status?,
         subscription_period_count: Integer?,
         subscription_period_interval: Dodopayments::Models::time_interval?,
@@ -54,6 +56,10 @@ module Dodopayments
 
       attr_accessor pause: bool?
 
+      attr_accessor pause_at_next_billing_date: bool?
+
+      attr_accessor resumes_at: Time?
+
       attr_accessor status: Dodopayments::Models::subscription_status?
 
       attr_accessor subscription_period_count: Integer?
@@ -80,6 +86,8 @@ module Dodopayments
         ?metadata: Dodopayments::Models::metadata?,
         ?next_billing_date: Time?,
         ?pause: bool?,
+        ?pause_at_next_billing_date: bool?,
+        ?resumes_at: Time?,
         ?status: Dodopayments::Models::subscription_status?,
         ?subscription_period_count: Integer?,
         ?subscription_period_interval: Dodopayments::Models::time_interval?,
@@ -103,6 +111,8 @@ module Dodopayments
         metadata: Dodopayments::Models::metadata?,
         next_billing_date: Time?,
         pause: bool?,
+        pause_at_next_billing_date: bool?,
+        resumes_at: Time?,
         status: Dodopayments::Models::subscription_status?,
         subscription_period_count: Integer?,
         subscription_period_interval: Dodopayments::Models::time_interval?,

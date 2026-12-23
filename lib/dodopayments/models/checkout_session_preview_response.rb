@@ -60,6 +60,14 @@ module Dodopayments
                -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::DiscountCoverage] },
                nil?: true
 
+      # @!attribute discount_holds
+      #   The codes that reached `usage_limit` only because unpaid payments hold uses of
+      #   them. A new customer cannot redeem such a code.
+      #
+      #   @return [Array<Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold>, nil]
+      optional :discount_holds,
+               -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold] }
+
       # @!attribute future_payments
       #   The renewals of the subscription, one item each time a code ends. Empty for a
       #   cart of more than one subscription: `subscriptions` gives the renewals of each
@@ -140,11 +148,11 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :trial_period_days, Integer, nil?: true
 
-      # @!method initialize(billing_country:, currency:, current_breakup:, is_byop:, payment_method_required:, product_cart:, total_price:, discount_coverage: nil, future_payments: nil, next_billing_date: nil, recurring_breakup: nil, subscriptions: nil, tax_id_business_name: nil, tax_id_err_msg: nil, tax_id_format_name: nil, total_tax: nil, trial_amount: nil, trial_period_days: nil)
+      # @!method initialize(billing_country:, currency:, current_breakup:, is_byop:, payment_method_required:, product_cart:, total_price:, discount_coverage: nil, discount_holds: nil, future_payments: nil, next_billing_date: nil, recurring_breakup: nil, subscriptions: nil, tax_id_business_name: nil, tax_id_err_msg: nil, tax_id_format_name: nil, total_tax: nil, trial_amount: nil, trial_period_days: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionPreviewResponse} for more details.
       #
-      #   Data returned by the calculate checkout session API
+      #   The quote of a session, and the merchant data that only the preview shows.
       #
       #   @param billing_country [Symbol, Dodopayments::Models::CountryCode] Billing country
       #
@@ -161,6 +169,8 @@ module Dodopayments
       #   @param total_price [Integer] Total calculate price of the product cart
       #
       #   @param discount_coverage [Array<Dodopayments::Models::DiscountCoverage>, nil] The lines that each code covers. Absent when the add-on discounts are off.
+      #
+      #   @param discount_holds [Array<Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold>] The codes that reached `usage_limit` only because unpaid payments hold uses of t
       #
       #   @param future_payments [Array<Dodopayments::Models::FuturePayment>, nil] The renewals of the subscription, one item each time a code ends. Empty for a ca
       #
@@ -696,6 +706,47 @@ module Dodopayments
           #
           #   @param tax [Integer, nil]
         end
+      end
+
+      class DiscountHold < Dodopayments::Internal::Type::BaseModel
+        # @!attribute code
+        #
+        #   @return [String]
+        required :code, String
+
+        # @!attribute discount_id
+        #
+        #   @return [String]
+        required :discount_id, String
+
+        # @!attribute times_reserved
+        #   The uses that unpaid payments and open invoices hold now.
+        #
+        #   @return [Integer]
+        required :times_reserved, Integer
+
+        # @!attribute times_used
+        #
+        #   @return [Integer]
+        required :times_used, Integer
+
+        # @!attribute usage_limit
+        #
+        #   @return [Integer]
+        required :usage_limit, Integer
+
+        # @!method initialize(code:, discount_id:, times_reserved:, times_used:, usage_limit:)
+        #   A discount code that holds of unpaid payments fill.
+        #
+        #   @param code [String]
+        #
+        #   @param discount_id [String]
+        #
+        #   @param times_reserved [Integer] The uses that unpaid payments and open invoices hold now.
+        #
+        #   @param times_used [Integer]
+        #
+        #   @param usage_limit [Integer]
       end
 
       # @see Dodopayments::Models::CheckoutSessionPreviewResponse#recurring_breakup

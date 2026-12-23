@@ -205,6 +205,19 @@ module Dodopayments
       sig do
         params(
           payment_id: String,
+          request_options: Dodopayments::RequestOptions::OrHash
+        ).returns(Dodopayments::Payment)
+      end
+      def cancel(
+        # Id of the open payment
+        payment_id,
+        request_options: {}
+      )
+      end
+
+      sig do
+        params(
+          payment_id: String,
           currency: Dodopayments::Currency::OrSymbol,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(Dodopayments::Models::PaymentRetrieveLineItemsResponse)

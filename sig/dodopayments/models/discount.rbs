@@ -19,6 +19,7 @@ module Dodopayments
         per_customer_usage_limit: Integer?,
         starts_at: Time?,
         subscription_cycles: Integer?,
+        times_reserved: Integer?,
         usage_limit: Integer?
       }
 
@@ -61,6 +62,8 @@ module Dodopayments
 
       attr_accessor subscription_cycles: Integer?
 
+      attr_accessor times_reserved: Integer?
+
       attr_accessor usage_limit: Integer?
 
       def initialize: (
@@ -81,6 +84,7 @@ module Dodopayments
         ?per_customer_usage_limit: Integer?,
         ?starts_at: Time?,
         ?subscription_cycles: Integer?,
+        ?times_reserved: Integer?,
         ?usage_limit: Integer?
       ) -> void
 
@@ -102,6 +106,7 @@ module Dodopayments
         per_customer_usage_limit: Integer?,
         starts_at: Time?,
         subscription_cycles: Integer?,
+        times_reserved: Integer?,
         usage_limit: Integer?
       }
 

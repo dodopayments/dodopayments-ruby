@@ -1,0 +1,47 @@
+module Dodopayments
+  module Models
+    type product_created_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::ProductCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"product.created"
+      }
+
+    class ProductCreatedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::ProductCreatedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"product.created"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::ProductCreatedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"product.created"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::ProductCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"product.created"
+      }
+
+      type data = { is_archived: bool }
+
+      class Data < Dodopayments::Models::Product
+        def is_archived: -> bool
+
+        def is_archived=: (bool _) -> bool
+
+        def initialize: (is_archived: bool) -> void
+
+        def to_hash: -> { is_archived: bool }
+      end
+    end
+  end
+end
