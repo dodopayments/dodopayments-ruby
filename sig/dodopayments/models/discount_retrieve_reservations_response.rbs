@@ -1,0 +1,62 @@
+module Dodopayments
+  module Models
+    type discount_retrieve_reservations_response =
+      {
+        items: ::Array[Dodopayments::Models::DiscountRetrieveReservationsResponse::Item]
+      }
+
+    class DiscountRetrieveReservationsResponse < Dodopayments::Internal::Type::BaseModel
+      attr_accessor items: ::Array[Dodopayments::Models::DiscountRetrieveReservationsResponse::Item]
+
+      def initialize: (
+        items: ::Array[Dodopayments::Models::DiscountRetrieveReservationsResponse::Item]
+      ) -> void
+
+      def to_hash: -> {
+        items: ::Array[Dodopayments::Models::DiscountRetrieveReservationsResponse::Item]
+      }
+
+      type item =
+        {
+          created_at: Time,
+          customer_id: String,
+          expires_at: Time,
+          payment_id: String,
+          payment_status: Dodopayments::Models::intent_status?,
+          subscription_id: String?
+        }
+
+      class Item < Dodopayments::Internal::Type::BaseModel
+        attr_accessor created_at: Time
+
+        attr_accessor customer_id: String
+
+        attr_accessor expires_at: Time
+
+        attr_accessor payment_id: String
+
+        attr_accessor payment_status: Dodopayments::Models::intent_status?
+
+        attr_accessor subscription_id: String?
+
+        def initialize: (
+          created_at: Time,
+          customer_id: String,
+          expires_at: Time,
+          payment_id: String,
+          ?payment_status: Dodopayments::Models::intent_status?,
+          ?subscription_id: String?
+        ) -> void
+
+        def to_hash: -> {
+          created_at: Time,
+          customer_id: String,
+          expires_at: Time,
+          payment_id: String,
+          payment_status: Dodopayments::Models::intent_status?,
+          subscription_id: String?
+        }
+      end
+    end
+  end
+end

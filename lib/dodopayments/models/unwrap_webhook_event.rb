@@ -13,6 +13,12 @@ module Dodopayments
 
       variant :"checkout_session.blocked", -> { Dodopayments::CheckoutSessionBlockedWebhookEvent }
 
+      variant :"checkout_session.created", -> { Dodopayments::CheckoutSessionCreatedWebhookEvent }
+
+      variant :"checkout_session.expired", -> { Dodopayments::CheckoutSessionExpiredWebhookEvent }
+
+      variant :"checkout_session.updated", -> { Dodopayments::CheckoutSessionUpdatedWebhookEvent }
+
       variant :"credit.added", -> { Dodopayments::CreditAddedWebhookEvent }
 
       variant :"credit.auto_top_up.failed", -> { Dodopayments::CreditAutoTopUpFailedWebhookEvent }
@@ -34,6 +40,16 @@ module Dodopayments
       variant :"credit.rolled_over", -> { Dodopayments::CreditRolledOverWebhookEvent }
 
       variant :"credit.rollover_forfeited", -> { Dodopayments::CreditRolloverForfeitedWebhookEvent }
+
+      variant :"customer.created", -> { Dodopayments::CustomerCreatedWebhookEvent }
+
+      variant :"customer.updated", -> { Dodopayments::CustomerUpdatedWebhookEvent }
+
+      variant :"discount.created", -> { Dodopayments::DiscountCreatedWebhookEvent }
+
+      variant :"discount.deleted", -> { Dodopayments::DiscountDeletedWebhookEvent }
+
+      variant :"discount.updated", -> { Dodopayments::DiscountUpdatedWebhookEvent }
 
       variant :"dispute.accepted", -> { Dodopayments::DisputeAcceptedWebhookEvent }
 
@@ -97,6 +113,10 @@ module Dodopayments
 
       variant :"payout.success", -> { Dodopayments::PayoutSuccessWebhookEvent }
 
+      variant :"product.created", -> { Dodopayments::ProductCreatedWebhookEvent }
+
+      variant :"product.updated", -> { Dodopayments::ProductUpdatedWebhookEvent }
+
       variant :"refund.failed", -> { Dodopayments::RefundFailedWebhookEvent }
 
       variant :"refund.succeeded", -> { Dodopayments::RefundSucceededWebhookEvent }
@@ -120,9 +140,13 @@ module Dodopayments
 
       variant :"subscription.plan_changed", -> { Dodopayments::SubscriptionPlanChangedWebhookEvent }
 
+      variant :"subscription.reactivated", -> { Dodopayments::SubscriptionReactivatedWebhookEvent }
+
       variant :"subscription.renewed", -> { Dodopayments::SubscriptionRenewedWebhookEvent }
 
       variant :"subscription.unpaused", -> { Dodopayments::SubscriptionUnpausedWebhookEvent }
+
+      variant :"subscription.upcoming_resume", -> { Dodopayments::SubscriptionUpcomingResumeWebhookEvent }
 
       variant :"subscription.update_payment_method",
               -> { Dodopayments::SubscriptionUpdatePaymentMethodWebhookEvent }
@@ -130,7 +154,7 @@ module Dodopayments
       variant :"subscription.updated", -> { Dodopayments::SubscriptionUpdatedWebhookEvent }
 
       # @!method self.variants
-      #   @return [Array(Dodopayments::Models::AbandonedCheckoutDetectedWebhookEvent, Dodopayments::Models::AbandonedCheckoutRecoveredWebhookEvent, Dodopayments::Models::CheckoutSessionBlockedWebhookEvent, Dodopayments::Models::CreditAddedWebhookEvent, Dodopayments::Models::CreditAutoTopUpFailedWebhookEvent, Dodopayments::Models::CreditAutoTopUpSucceededWebhookEvent, Dodopayments::Models::CreditBalanceLowWebhookEvent, Dodopayments::Models::CreditDeductedWebhookEvent, Dodopayments::Models::CreditExpiredWebhookEvent, Dodopayments::Models::CreditManualAdjustmentWebhookEvent, Dodopayments::Models::CreditOverageChargedWebhookEvent, Dodopayments::Models::CreditOverageResetWebhookEvent, Dodopayments::Models::CreditRolledOverWebhookEvent, Dodopayments::Models::CreditRolloverForfeitedWebhookEvent, Dodopayments::Models::DisputeAcceptedWebhookEvent, Dodopayments::Models::DisputeCancelledWebhookEvent, Dodopayments::Models::DisputeChallengedWebhookEvent, Dodopayments::Models::DisputeExpiredWebhookEvent, Dodopayments::Models::DisputeLostWebhookEvent, Dodopayments::Models::DisputeOpenedWebhookEvent, Dodopayments::Models::DisputeWonWebhookEvent, Dodopayments::Models::DunningRecoveredWebhookEvent, Dodopayments::Models::DunningStartedWebhookEvent, Dodopayments::Models::EntitlementGrantCreatedWebhookEvent, Dodopayments::Models::EntitlementGrantDeliveredWebhookEvent, Dodopayments::Models::EntitlementGrantFailedWebhookEvent, Dodopayments::Models::EntitlementGrantRevokedWebhookEvent, Dodopayments::Models::InvoiceFinalizedWebhookEvent, Dodopayments::Models::InvoiceMarkedUncollectableWebhookEvent, Dodopayments::Models::InvoicePaidWebhookEvent, Dodopayments::Models::InvoicePastDueWebhookEvent, Dodopayments::Models::InvoicePaymentFailedWebhookEvent, Dodopayments::Models::InvoiceReopenedWebhookEvent, Dodopayments::Models::InvoiceSentWebhookEvent, Dodopayments::Models::InvoiceVoidedWebhookEvent, Dodopayments::Models::LicenseKeyCreatedWebhookEvent, Dodopayments::Models::PaymentCancelledWebhookEvent, Dodopayments::Models::PaymentFailedWebhookEvent, Dodopayments::Models::PaymentProcessingWebhookEvent, Dodopayments::Models::PaymentSucceededWebhookEvent, Dodopayments::Models::PayoutCreatedWebhookEvent, Dodopayments::Models::PayoutFailedWebhookEvent, Dodopayments::Models::PayoutInProgressWebhookEvent, Dodopayments::Models::PayoutOnHoldWebhookEvent, Dodopayments::Models::PayoutSuccessWebhookEvent, Dodopayments::Models::RefundFailedWebhookEvent, Dodopayments::Models::RefundSucceededWebhookEvent, Dodopayments::Models::SubscriptionActiveWebhookEvent, Dodopayments::Models::SubscriptionCancelledWebhookEvent, Dodopayments::Models::SubscriptionExpiredWebhookEvent, Dodopayments::Models::SubscriptionFailedWebhookEvent, Dodopayments::Models::SubscriptionOnHoldWebhookEvent, Dodopayments::Models::SubscriptionPastDueWebhookEvent, Dodopayments::Models::SubscriptionPausedWebhookEvent, Dodopayments::Models::SubscriptionPaymentMethodInactiveWebhookEvent, Dodopayments::Models::SubscriptionPlanChangedWebhookEvent, Dodopayments::Models::SubscriptionRenewedWebhookEvent, Dodopayments::Models::SubscriptionUnpausedWebhookEvent, Dodopayments::Models::SubscriptionUpdatePaymentMethodWebhookEvent, Dodopayments::Models::SubscriptionUpdatedWebhookEvent)]
+      #   @return [Array(Dodopayments::Models::AbandonedCheckoutDetectedWebhookEvent, Dodopayments::Models::AbandonedCheckoutRecoveredWebhookEvent, Dodopayments::Models::CheckoutSessionBlockedWebhookEvent, Dodopayments::Models::CheckoutSessionCreatedWebhookEvent, Dodopayments::Models::CheckoutSessionExpiredWebhookEvent, Dodopayments::Models::CheckoutSessionUpdatedWebhookEvent, Dodopayments::Models::CreditAddedWebhookEvent, Dodopayments::Models::CreditAutoTopUpFailedWebhookEvent, Dodopayments::Models::CreditAutoTopUpSucceededWebhookEvent, Dodopayments::Models::CreditBalanceLowWebhookEvent, Dodopayments::Models::CreditDeductedWebhookEvent, Dodopayments::Models::CreditExpiredWebhookEvent, Dodopayments::Models::CreditManualAdjustmentWebhookEvent, Dodopayments::Models::CreditOverageChargedWebhookEvent, Dodopayments::Models::CreditOverageResetWebhookEvent, Dodopayments::Models::CreditRolledOverWebhookEvent, Dodopayments::Models::CreditRolloverForfeitedWebhookEvent, Dodopayments::Models::CustomerCreatedWebhookEvent, Dodopayments::Models::CustomerUpdatedWebhookEvent, Dodopayments::Models::DiscountCreatedWebhookEvent, Dodopayments::Models::DiscountDeletedWebhookEvent, Dodopayments::Models::DiscountUpdatedWebhookEvent, Dodopayments::Models::DisputeAcceptedWebhookEvent, Dodopayments::Models::DisputeCancelledWebhookEvent, Dodopayments::Models::DisputeChallengedWebhookEvent, Dodopayments::Models::DisputeExpiredWebhookEvent, Dodopayments::Models::DisputeLostWebhookEvent, Dodopayments::Models::DisputeOpenedWebhookEvent, Dodopayments::Models::DisputeWonWebhookEvent, Dodopayments::Models::DunningRecoveredWebhookEvent, Dodopayments::Models::DunningStartedWebhookEvent, Dodopayments::Models::EntitlementGrantCreatedWebhookEvent, Dodopayments::Models::EntitlementGrantDeliveredWebhookEvent, Dodopayments::Models::EntitlementGrantFailedWebhookEvent, Dodopayments::Models::EntitlementGrantRevokedWebhookEvent, Dodopayments::Models::InvoiceFinalizedWebhookEvent, Dodopayments::Models::InvoiceMarkedUncollectableWebhookEvent, Dodopayments::Models::InvoicePaidWebhookEvent, Dodopayments::Models::InvoicePastDueWebhookEvent, Dodopayments::Models::InvoicePaymentFailedWebhookEvent, Dodopayments::Models::InvoiceReopenedWebhookEvent, Dodopayments::Models::InvoiceSentWebhookEvent, Dodopayments::Models::InvoiceVoidedWebhookEvent, Dodopayments::Models::LicenseKeyCreatedWebhookEvent, Dodopayments::Models::PaymentCancelledWebhookEvent, Dodopayments::Models::PaymentFailedWebhookEvent, Dodopayments::Models::PaymentProcessingWebhookEvent, Dodopayments::Models::PaymentSucceededWebhookEvent, Dodopayments::Models::PayoutCreatedWebhookEvent, Dodopayments::Models::PayoutFailedWebhookEvent, Dodopayments::Models::PayoutInProgressWebhookEvent, Dodopayments::Models::PayoutOnHoldWebhookEvent, Dodopayments::Models::PayoutSuccessWebhookEvent, Dodopayments::Models::ProductCreatedWebhookEvent, Dodopayments::Models::ProductUpdatedWebhookEvent, Dodopayments::Models::RefundFailedWebhookEvent, Dodopayments::Models::RefundSucceededWebhookEvent, Dodopayments::Models::SubscriptionActiveWebhookEvent, Dodopayments::Models::SubscriptionCancelledWebhookEvent, Dodopayments::Models::SubscriptionExpiredWebhookEvent, Dodopayments::Models::SubscriptionFailedWebhookEvent, Dodopayments::Models::SubscriptionOnHoldWebhookEvent, Dodopayments::Models::SubscriptionPastDueWebhookEvent, Dodopayments::Models::SubscriptionPausedWebhookEvent, Dodopayments::Models::SubscriptionPaymentMethodInactiveWebhookEvent, Dodopayments::Models::SubscriptionPlanChangedWebhookEvent, Dodopayments::Models::SubscriptionReactivatedWebhookEvent, Dodopayments::Models::SubscriptionRenewedWebhookEvent, Dodopayments::Models::SubscriptionUnpausedWebhookEvent, Dodopayments::Models::SubscriptionUpcomingResumeWebhookEvent, Dodopayments::Models::SubscriptionUpdatePaymentMethodWebhookEvent, Dodopayments::Models::SubscriptionUpdatedWebhookEvent)]
     end
   end
 end

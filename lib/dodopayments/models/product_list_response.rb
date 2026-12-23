@@ -4,6 +4,12 @@ module Dodopayments
   module Models
     # @see Dodopayments::Resources::Products#list
     class ProductListResponse < Dodopayments::Internal::Type::BaseModel
+      # @!attribute brand_id
+      #   Brand ID of the product. For the Primary Brand, this is the business ID.
+      #
+      #   @return [String]
+      required :brand_id, String
+
       # @!attribute business_id
       #   Unique identifier for the business to which the product belongs.
       #
@@ -111,9 +117,11 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :tax_inclusive, Dodopayments::Internal::Type::Boolean, nil?: true
 
-      # @!method initialize(business_id:, created_at:, entitlements:, is_recurring:, metadata:, product_id:, tax_category:, updated_at:, currency: nil, description: nil, image: nil, name: nil, price: nil, price_detail: nil, pricing_mode: nil, tax_inclusive: nil)
+      # @!method initialize(brand_id:, business_id:, created_at:, entitlements:, is_recurring:, metadata:, product_id:, tax_category:, updated_at:, currency: nil, description: nil, image: nil, name: nil, price: nil, price_detail: nil, pricing_mode: nil, tax_inclusive: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::ProductListResponse} for more details.
+      #
+      #   @param brand_id [String] Brand ID of the product. For the Primary Brand, this is the business ID.
       #
       #   @param business_id [String] Unique identifier for the business to which the product belongs.
       #

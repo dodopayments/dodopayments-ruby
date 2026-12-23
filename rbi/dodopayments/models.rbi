@@ -101,11 +101,20 @@ module Dodopayments
   CheckoutSessionBlockedWebhookEvent =
     Dodopayments::Models::CheckoutSessionBlockedWebhookEvent
 
+  CheckoutSessionCreatedWebhookEvent =
+    Dodopayments::Models::CheckoutSessionCreatedWebhookEvent
+
   CheckoutSessionCreateParams =
     Dodopayments::Models::CheckoutSessionCreateParams
 
   CheckoutSessionCustomization =
     Dodopayments::Models::CheckoutSessionCustomization
+
+  CheckoutSessionExpiredWebhookEvent =
+    Dodopayments::Models::CheckoutSessionExpiredWebhookEvent
+
+  CheckoutSessionExpireParams =
+    Dodopayments::Models::CheckoutSessionExpireParams
 
   CheckoutSessionFlags = Dodopayments::Models::CheckoutSessionFlags
 
@@ -120,6 +129,9 @@ module Dodopayments
     Dodopayments::Models::CheckoutSessionRetrieveParams
 
   CheckoutSessionStatus = Dodopayments::Models::CheckoutSessionStatus
+
+  CheckoutSessionUpdatedWebhookEvent =
+    Dodopayments::Models::CheckoutSessionUpdatedWebhookEvent
 
   CollectionMethod = Dodopayments::Models::CollectionMethod
 
@@ -193,6 +205,9 @@ module Dodopayments
 
   Customer = Dodopayments::Models::Customer
 
+  CustomerCreatedWebhookEvent =
+    Dodopayments::Models::CustomerCreatedWebhookEvent
+
   CustomerCreateParams = Dodopayments::Models::CustomerCreateParams
 
   CustomerDeletePaymentMethodParams =
@@ -222,6 +237,9 @@ module Dodopayments
 
   Customers = Dodopayments::Models::Customers
 
+  CustomerUpdatedWebhookEvent =
+    Dodopayments::Models::CustomerUpdatedWebhookEvent
+
   CustomerUpdateParams = Dodopayments::Models::CustomerUpdateParams
 
   CustomField = Dodopayments::Models::CustomField
@@ -236,7 +254,13 @@ module Dodopayments
 
   DiscountCoverage = Dodopayments::Models::DiscountCoverage
 
+  DiscountCreatedWebhookEvent =
+    Dodopayments::Models::DiscountCreatedWebhookEvent
+
   DiscountCreateParams = Dodopayments::Models::DiscountCreateParams
+
+  DiscountDeletedWebhookEvent =
+    Dodopayments::Models::DiscountDeletedWebhookEvent
 
   DiscountDeleteParams = Dodopayments::Models::DiscountDeleteParams
 
@@ -249,7 +273,13 @@ module Dodopayments
 
   DiscountRetrieveParams = Dodopayments::Models::DiscountRetrieveParams
 
+  DiscountRetrieveReservationsParams =
+    Dodopayments::Models::DiscountRetrieveReservationsParams
+
   DiscountType = Dodopayments::Models::DiscountType
+
+  DiscountUpdatedWebhookEvent =
+    Dodopayments::Models::DiscountUpdatedWebhookEvent
 
   DiscountUpdateParams = Dodopayments::Models::DiscountUpdateParams
 
@@ -521,6 +551,8 @@ module Dodopayments
   PaymentCancelledWebhookEvent =
     Dodopayments::Models::PaymentCancelledWebhookEvent
 
+  PaymentCancelParams = Dodopayments::Models::PaymentCancelParams
+
   PaymentCreateParams = Dodopayments::Models::PaymentCreateParams
 
   PaymentFailedWebhookEvent = Dodopayments::Models::PaymentFailedWebhookEvent
@@ -595,6 +627,8 @@ module Dodopayments
   ProductCollectionUpdateParams =
     Dodopayments::Models::ProductCollectionUpdateParams
 
+  ProductCreatedWebhookEvent = Dodopayments::Models::ProductCreatedWebhookEvent
+
   ProductCreateParams = Dodopayments::Models::ProductCreateParams
 
   ProductEntitlementSummary = Dodopayments::Models::ProductEntitlementSummary
@@ -608,6 +642,8 @@ module Dodopayments
   Products = Dodopayments::Models::Products
 
   ProductUnarchiveParams = Dodopayments::Models::ProductUnarchiveParams
+
+  ProductUpdatedWebhookEvent = Dodopayments::Models::ProductUpdatedWebhookEvent
 
   ProductUpdateFilesParams = Dodopayments::Models::ProductUpdateFilesParams
 
@@ -684,6 +720,9 @@ module Dodopayments
   SubscriptionPreviewChangePlanParams =
     Dodopayments::Models::SubscriptionPreviewChangePlanParams
 
+  SubscriptionReactivatedWebhookEvent =
+    Dodopayments::Models::SubscriptionReactivatedWebhookEvent
+
   SubscriptionRenewedWebhookEvent =
     Dodopayments::Models::SubscriptionRenewedWebhookEvent
 
@@ -707,6 +746,9 @@ module Dodopayments
 
   SubscriptionUnpausedWebhookEvent =
     Dodopayments::Models::SubscriptionUnpausedWebhookEvent
+
+  SubscriptionUpcomingResumeWebhookEvent =
+    Dodopayments::Models::SubscriptionUpcomingResumeWebhookEvent
 
   SubscriptionUpdatedWebhookEvent =
     Dodopayments::Models::SubscriptionUpdatedWebhookEvent

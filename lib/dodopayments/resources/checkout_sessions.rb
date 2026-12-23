@@ -6,7 +6,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::CheckoutSessionCreateParams} for more details.
       #
-      # @overload create(product_cart:, allowed_payment_method_types: nil, billing_address: nil, billing_currency: nil, cancel_url: nil, confirm: nil, custom_fields: nil, customer: nil, customer_business_name: nil, customization: nil, discount_code: nil, discount_codes: nil, feature_flags: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, minimal_address: nil, payment_method_id: nil, product_collection_id: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, subscription_data: nil, tax_id: nil, request_options: {})
+      # @overload create(product_cart:, allowed_payment_method_types: nil, billing_address: nil, billing_currency: nil, cancel_url: nil, confirm: nil, custom_fields: nil, customer: nil, customer_business_name: nil, customization: nil, discount_code: nil, discount_codes: nil, feature_flags: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, minimal_address: nil, payment_method_id: nil, product_collection_id: nil, return_url: nil, session_expires_in_minutes: nil, short_link: nil, show_saved_payment_methods: nil, subscription_data: nil, tax_id: nil, request_options: {})
       #
       # @param product_cart [Array<Dodopayments::Models::ProductItemReq>] The products of the checkout. A cart holds at most 20 of them, one-time and
       #
@@ -47,6 +47,8 @@ module Dodopayments
       # @param product_collection_id [String, nil] Product collection ID for collection-based checkout flow
       #
       # @param return_url [String, nil] The url to redirect after payment failure or success.
+      #
+      # @param session_expires_in_minutes [Integer, nil] The time in minutes from creation until the checkout session expires.
       #
       # @param short_link [Boolean] If true, returns a shortened checkout URL.
       #
@@ -90,10 +92,28 @@ module Dodopayments
         )
       end
 
+      # @overload expire(id, request_options: {})
+      #
+      # @param id [String] Checkout Session ID
+      #
+      # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Dodopayments::Models::CheckoutSessionStatus]
+      #
+      # @see Dodopayments::Models::CheckoutSessionExpireParams
+      def expire(id, params = {})
+        @client.request(
+          method: :post,
+          path: ["checkouts/%1$s/expire", id],
+          model: Dodopayments::CheckoutSessionStatus,
+          options: params[:request_options]
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::CheckoutSessionPreviewParams} for more details.
       #
-      # @overload preview(product_cart:, locale: nil, allowed_payment_method_types: nil, billing_address: nil, billing_currency: nil, cancel_url: nil, confirm: nil, custom_fields: nil, customer: nil, customer_business_name: nil, customization: nil, discount_code: nil, discount_codes: nil, feature_flags: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, minimal_address: nil, payment_method_id: nil, product_collection_id: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, subscription_data: nil, tax_id: nil, request_options: {})
+      # @overload preview(product_cart:, locale: nil, allowed_payment_method_types: nil, billing_address: nil, billing_currency: nil, cancel_url: nil, confirm: nil, custom_fields: nil, customer: nil, customer_business_name: nil, customization: nil, discount_code: nil, discount_codes: nil, feature_flags: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, minimal_address: nil, payment_method_id: nil, product_collection_id: nil, return_url: nil, session_expires_in_minutes: nil, short_link: nil, show_saved_payment_methods: nil, subscription_data: nil, tax_id: nil, request_options: {})
       #
       # @param product_cart [Array<Dodopayments::Models::ProductItemReq>] Body param: The products of the checkout. A cart holds at most 20 of them, one-t
       #
@@ -136,6 +156,8 @@ module Dodopayments
       # @param product_collection_id [String, nil] Body param: Product collection ID for collection-based checkout flow
       #
       # @param return_url [String, nil] Body param: The url to redirect after payment failure or success.
+      #
+      # @param session_expires_in_minutes [Integer, nil] Body param: The time in minutes from creation until the checkout session expires
       #
       # @param short_link [Boolean] Body param: If true, returns a shortened checkout URL.
       #

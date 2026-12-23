@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type customer_updated_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::Customer,
+        timestamp: Time,
+        type: :"customer.updated"
+      }
+
+    class CustomerUpdatedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::Customer
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"customer.updated"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::Customer,
+        timestamp: Time,
+        ?type: :"customer.updated"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::Customer,
+        timestamp: Time,
+        type: :"customer.updated"
+      }
+    end
+  end
+end

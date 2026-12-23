@@ -4,14 +4,11 @@ module Dodopayments
   module Resources
     class Invoices
       class Payments
-        # Some parameter documentations has been truncated, see
-        # {Dodopayments::Models::Invoices::PaymentRetrieveParams} for more details.
-        #
         # @overload retrieve(payment_id, token: nil, request_options: {})
         #
         # @param payment_id [String] Payment ID
         #
-        # @param token [String] The signed link token. If the business asks for a credential on its invoice link
+        # @param token [String] The signed link token. A valid token for this record replaces the credential.
         #
         # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -55,14 +52,11 @@ module Dodopayments
           )
         end
 
-        # Some parameter documentations has been truncated, see
-        # {Dodopayments::Models::Invoices::PaymentRetrieveRefundParams} for more details.
-        #
         # @overload retrieve_refund(refund_id, token: nil, request_options: {})
         #
         # @param refund_id [String] Refund ID
         #
-        # @param token [String] The signed link token. If the business asks for a credential on its invoice link
+        # @param token [String] The signed link token. A valid token for this record replaces the credential.
         #
         # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
         #
