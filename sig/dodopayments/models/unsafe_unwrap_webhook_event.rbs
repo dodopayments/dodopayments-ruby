@@ -4,6 +4,9 @@ module Dodopayments
       Dodopayments::AbandonedCheckoutDetectedWebhookEvent
       | Dodopayments::AbandonedCheckoutRecoveredWebhookEvent
       | Dodopayments::CheckoutSessionBlockedWebhookEvent
+      | Dodopayments::CheckoutSessionCreatedWebhookEvent
+      | Dodopayments::CheckoutSessionExpiredWebhookEvent
+      | Dodopayments::CheckoutSessionUpdatedWebhookEvent
       | Dodopayments::CreditAddedWebhookEvent
       | Dodopayments::CreditAutoTopUpFailedWebhookEvent
       | Dodopayments::CreditAutoTopUpSucceededWebhookEvent
@@ -15,6 +18,11 @@ module Dodopayments
       | Dodopayments::CreditOverageResetWebhookEvent
       | Dodopayments::CreditRolledOverWebhookEvent
       | Dodopayments::CreditRolloverForfeitedWebhookEvent
+      | Dodopayments::CustomerCreatedWebhookEvent
+      | Dodopayments::CustomerUpdatedWebhookEvent
+      | Dodopayments::DiscountCreatedWebhookEvent
+      | Dodopayments::DiscountDeletedWebhookEvent
+      | Dodopayments::DiscountUpdatedWebhookEvent
       | Dodopayments::DisputeAcceptedWebhookEvent
       | Dodopayments::DisputeCancelledWebhookEvent
       | Dodopayments::DisputeChallengedWebhookEvent
@@ -46,6 +54,8 @@ module Dodopayments
       | Dodopayments::PayoutInProgressWebhookEvent
       | Dodopayments::PayoutOnHoldWebhookEvent
       | Dodopayments::PayoutSuccessWebhookEvent
+      | Dodopayments::ProductCreatedWebhookEvent
+      | Dodopayments::ProductUpdatedWebhookEvent
       | Dodopayments::RefundFailedWebhookEvent
       | Dodopayments::RefundSucceededWebhookEvent
       | Dodopayments::SubscriptionActiveWebhookEvent
@@ -57,8 +67,10 @@ module Dodopayments
       | Dodopayments::SubscriptionPausedWebhookEvent
       | Dodopayments::SubscriptionPaymentMethodInactiveWebhookEvent
       | Dodopayments::SubscriptionPlanChangedWebhookEvent
+      | Dodopayments::SubscriptionReactivatedWebhookEvent
       | Dodopayments::SubscriptionRenewedWebhookEvent
       | Dodopayments::SubscriptionUnpausedWebhookEvent
+      | Dodopayments::SubscriptionUpcomingResumeWebhookEvent
       | Dodopayments::SubscriptionUpdatePaymentMethodWebhookEvent
       | Dodopayments::SubscriptionUpdatedWebhookEvent
 

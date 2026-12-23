@@ -17,6 +17,7 @@ module Dodopayments
         meters: ::Array[Dodopayments::MeterCartResponseItem],
         next_billing_date: Time,
         on_demand: bool,
+        pause_at_next_billing_date: bool,
         payment_frequency_count: Integer,
         payment_frequency_interval: Dodopayments::Models::time_interval,
         previous_billing_date: Time,
@@ -43,6 +44,7 @@ module Dodopayments
         paused_at: Time?,
         payment_method_id: String?,
         payment_terms_days: Integer?,
+        resumes_at: Time?,
         scheduled_change: Dodopayments::ScheduledPlanChange?,
         tax_id: String?,
         trial_amount: Integer?,
@@ -80,6 +82,8 @@ module Dodopayments
       attr_accessor next_billing_date: Time
 
       attr_accessor on_demand: bool
+
+      attr_accessor pause_at_next_billing_date: bool
 
       attr_accessor payment_frequency_count: Integer
 
@@ -133,6 +137,8 @@ module Dodopayments
 
       attr_accessor payment_terms_days: Integer?
 
+      attr_accessor resumes_at: Time?
+
       attr_accessor scheduled_change: Dodopayments::ScheduledPlanChange?
 
       attr_accessor tax_id: String?
@@ -159,6 +165,7 @@ module Dodopayments
         meters: ::Array[Dodopayments::MeterCartResponseItem],
         next_billing_date: Time,
         on_demand: bool,
+        pause_at_next_billing_date: bool,
         payment_frequency_count: Integer,
         payment_frequency_interval: Dodopayments::Models::time_interval,
         previous_billing_date: Time,
@@ -185,6 +192,7 @@ module Dodopayments
         ?paused_at: Time?,
         ?payment_method_id: String?,
         ?payment_terms_days: Integer?,
+        ?resumes_at: Time?,
         ?scheduled_change: Dodopayments::ScheduledPlanChange?,
         ?tax_id: String?,
         ?trial_amount: Integer?,
@@ -208,6 +216,7 @@ module Dodopayments
         meters: ::Array[Dodopayments::MeterCartResponseItem],
         next_billing_date: Time,
         on_demand: bool,
+        pause_at_next_billing_date: bool,
         payment_frequency_count: Integer,
         payment_frequency_interval: Dodopayments::Models::time_interval,
         previous_billing_date: Time,
@@ -234,6 +243,7 @@ module Dodopayments
         paused_at: Time?,
         payment_method_id: String?,
         payment_terms_days: Integer?,
+        resumes_at: Time?,
         scheduled_change: Dodopayments::ScheduledPlanChange?,
         tax_id: String?,
         trial_amount: Integer?,

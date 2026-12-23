@@ -216,6 +216,12 @@ module Dodopayments
       SPLITIT = T.let(:splitit, Dodopayments::PaymentMethodTypes::TaggedSymbol)
       STRIPE_LINK =
         T.let(:stripe_link, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      RABBIT_LINE_PAY =
+        T.let(:rabbit_line_pay, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      PAYU = T.let(:payu, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      MYBANK = T.let(:mybank, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      SKRILL = T.let(:skrill, Dodopayments::PaymentMethodTypes::TaggedSymbol)
+      SPEI = T.let(:spei, Dodopayments::PaymentMethodTypes::TaggedSymbol)
 
       sig do
         override.returns(
