@@ -103,7 +103,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::SubscriptionUpdateParams} for more details.
       #
-      # @overload update(subscription_id, billing: nil, cancel_at_next_billing_date: nil, cancel_reason: nil, cancellation_comment: nil, cancellation_feedback: nil, credit_entitlement_cart: nil, customer_business_name: nil, customer_name: nil, disable_on_demand: nil, metadata: nil, next_billing_date: nil, pause: nil, status: nil, subscription_period_count: nil, subscription_period_interval: nil, tax_id: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil, request_options: {})
+      # @overload update(subscription_id, billing: nil, cancel_at_next_billing_date: nil, cancel_reason: nil, cancellation_comment: nil, cancellation_feedback: nil, credit_entitlement_cart: nil, customer_business_name: nil, customer_name: nil, disable_on_demand: nil, metadata: nil, next_billing_date: nil, pause: nil, pause_at_next_billing_date: nil, resumes_at: nil, status: nil, subscription_period_count: nil, subscription_period_interval: nil, tax_id: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil, request_options: {})
       #
       # @param subscription_id [String] Subscription Id
       #
@@ -130,6 +130,10 @@ module Dodopayments
       # @param next_billing_date [Time, nil]
       #
       # @param pause [Boolean, nil] Removed. Use `status: paused` to pause and `status: active` to resume.
+      #
+      # @param pause_at_next_billing_date [Boolean, nil] `true` pauses the subscription at `next_billing_date`, the end of the paid perio
+      #
+      # @param resumes_at [Time, nil] The date of the automatic resume. On the resume date, the subscription becomes
       #
       # @param status [Symbol, Dodopayments::Models::SubscriptionStatus, nil] Set to `cancelled` to cancel the subscription. See `cancel_reason`,
       #

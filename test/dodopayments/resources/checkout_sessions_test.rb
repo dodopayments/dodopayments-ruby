@@ -33,6 +33,27 @@ class Dodopayments::Test::Resources::CheckoutSessionsTest < Dodopayments::Test::
       response => {
         id: String,
         created_at: Time,
+        expires_at: Time,
+        customer_email: String | nil,
+        customer_name: String | nil,
+        payment_id: String | nil,
+        payment_status: Dodopayments::IntentStatus | nil
+      }
+    end
+  end
+
+  def test_expire
+    response = @dodo_payments.checkout_sessions.expire("cks_n010SZaY4NXc7F1ck3Tq1")
+
+    assert_pattern do
+      response => Dodopayments::CheckoutSessionStatus
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        created_at: Time,
+        expires_at: Time,
         customer_email: String | nil,
         customer_name: String | nil,
         payment_id: String | nil,
@@ -59,6 +80,7 @@ class Dodopayments::Test::Resources::CheckoutSessionsTest < Dodopayments::Test::
         product_cart: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart]),
         total_price: Integer,
         discount_coverage: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::DiscountCoverage]) | nil,
+        discount_holds: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold]) | nil,
         future_payments: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::FuturePayment]) | nil,
         next_billing_date: Time | nil,
         recurring_breakup: Dodopayments::Models::CheckoutSessionPreviewResponse::RecurringBreakup | nil,

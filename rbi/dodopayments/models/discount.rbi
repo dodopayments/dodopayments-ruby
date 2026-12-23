@@ -92,6 +92,12 @@ module Dodopayments
       sig { returns(T.nilable(Integer)) }
       attr_accessor :subscription_cycles
 
+      # The number of uses that unpaid payments and open invoices hold now. A held use
+      # counts against `usage_limit` until its payment closes or the hold expires. The
+      # discount routes fill it.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :times_reserved
+
       # Usage limit for this discount, if any.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :usage_limit
@@ -117,6 +123,7 @@ module Dodopayments
           per_customer_usage_limit: T.nilable(Integer),
           starts_at: T.nilable(Time),
           subscription_cycles: T.nilable(Integer),
+          times_reserved: T.nilable(Integer),
           usage_limit: T.nilable(Integer)
         ).returns(T.attached_class)
       end
@@ -161,6 +168,10 @@ module Dodopayments
         # provided, the discount will be applied indefinitely to all recurring payments
         # related to the subscription.
         subscription_cycles: nil,
+        # The number of uses that unpaid payments and open invoices hold now. A held use
+        # counts against `usage_limit` until its payment closes or the hold expires. The
+        # discount routes fill it.
+        times_reserved: nil,
         # Usage limit for this discount, if any.
         usage_limit: nil
       )
@@ -187,6 +198,7 @@ module Dodopayments
             per_customer_usage_limit: T.nilable(Integer),
             starts_at: T.nilable(Time),
             subscription_cycles: T.nilable(Integer),
+            times_reserved: T.nilable(Integer),
             usage_limit: T.nilable(Integer)
           }
         )

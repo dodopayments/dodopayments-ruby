@@ -35,6 +35,7 @@ module Dodopayments
           domain_name: String,
           shared_host: bool,
           status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status,
+          submitted_urls: ::Array[String],
           website_domain_id: String,
           appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?,
           failure_reason: String?,
@@ -58,6 +59,8 @@ module Dodopayments
 
         attr_accessor status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status
 
+        attr_accessor submitted_urls: ::Array[String]
+
         attr_accessor website_domain_id: String
 
         attr_accessor appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?
@@ -75,6 +78,7 @@ module Dodopayments
           domain_name: String,
           shared_host: bool,
           status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status,
+          submitted_urls: ::Array[String],
           website_domain_id: String,
           ?appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?,
           ?failure_reason: String?,
@@ -90,6 +94,7 @@ module Dodopayments
           domain_name: String,
           shared_host: bool,
           status: Dodopayments::Models::BrandListResponse::WebsiteDomain::status,
+          submitted_urls: ::Array[String],
           website_domain_id: String,
           appeal: Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal?,
           failure_reason: String?,
