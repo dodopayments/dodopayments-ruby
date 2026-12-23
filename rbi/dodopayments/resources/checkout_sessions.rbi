@@ -34,6 +34,7 @@ module Dodopayments
           payment_method_id: T.nilable(String),
           product_collection_id: T.nilable(String),
           return_url: T.nilable(String),
+          session_expires_in_minutes: T.nilable(Integer),
           short_link: T::Boolean,
           show_saved_payment_methods: T::Boolean,
           subscription_data: T.nilable(Dodopayments::SubscriptionData::OrHash),
@@ -112,6 +113,12 @@ module Dodopayments
         product_collection_id: nil,
         # The url to redirect after payment failure or success.
         return_url: nil,
+        # The time in minutes from creation until the checkout session expires. The
+        # minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+        # field when `confirm` is true. It does not change the payment deadline. A payment
+        # can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+        # proof of payment.
+        session_expires_in_minutes: nil,
         # If true, returns a shortened checkout URL. Defaults to false if not specified.
         short_link: nil,
         # Display saved payment methods of a returning customer False by default
@@ -131,6 +138,19 @@ module Dodopayments
         ).returns(Dodopayments::CheckoutSessionStatus)
       end
       def retrieve(
+        # Checkout Session ID
+        id,
+        request_options: {}
+      )
+      end
+
+      sig do
+        params(
+          id: String,
+          request_options: Dodopayments::RequestOptions::OrHash
+        ).returns(Dodopayments::CheckoutSessionStatus)
+      end
+      def expire(
         # Checkout Session ID
         id,
         request_options: {}
@@ -169,6 +189,7 @@ module Dodopayments
           payment_method_id: T.nilable(String),
           product_collection_id: T.nilable(String),
           return_url: T.nilable(String),
+          session_expires_in_minutes: T.nilable(Integer),
           short_link: T::Boolean,
           show_saved_payment_methods: T::Boolean,
           subscription_data: T.nilable(Dodopayments::SubscriptionData::OrHash),
@@ -259,6 +280,12 @@ module Dodopayments
         product_collection_id: nil,
         # Body param: The url to redirect after payment failure or success.
         return_url: nil,
+        # Body param: The time in minutes from creation until the checkout session
+        # expires. The minimum is 15 and the maximum is 1440 (24 hours). The default
+        # is 1440. Omit this field when `confirm` is true. It does not change the payment
+        # deadline. A payment can finish after `checkout_session.expired`. Always treat
+        # `payment.succeeded` as proof of payment.
+        session_expires_in_minutes: nil,
         # Body param: If true, returns a shortened checkout URL. Defaults to false if not
         # specified.
         short_link: nil,

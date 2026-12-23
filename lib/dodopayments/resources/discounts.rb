@@ -207,6 +207,26 @@ module Dodopayments
         )
       end
 
+      # GET /discounts/{discount_id}/reservations
+      #
+      # @overload retrieve_reservations(discount_id, request_options: {})
+      #
+      # @param discount_id [String] Discount Id
+      #
+      # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Dodopayments::Models::DiscountRetrieveReservationsResponse]
+      #
+      # @see Dodopayments::Models::DiscountRetrieveReservationsParams
+      def retrieve_reservations(discount_id, params = {})
+        @client.request(
+          method: :get,
+          path: ["discounts/%1$s/reservations", discount_id],
+          model: Dodopayments::Models::DiscountRetrieveReservationsResponse,
+          options: params[:request_options]
+        )
+      end
+
       # @api private
       #
       # @param client [Dodopayments::Client]

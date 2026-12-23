@@ -11,6 +11,10 @@ module Dodopayments
           )
         end
 
+      # Brand ID of the product. For the Primary Brand, this is the business ID.
+      sig { returns(String) }
+      attr_accessor :brand_id
+
       # Unique identifier for the business to which the product belongs.
       sig { returns(String) }
       attr_accessor :business_id
@@ -89,6 +93,7 @@ module Dodopayments
 
       sig do
         params(
+          brand_id: String,
           business_id: String,
           created_at: Time,
           entitlements:
@@ -117,6 +122,8 @@ module Dodopayments
         ).returns(T.attached_class)
       end
       def self.new(
+        # Brand ID of the product. For the Primary Brand, this is the business ID.
+        brand_id:,
         # Unique identifier for the business to which the product belongs.
         business_id:,
         # Timestamp when the product was created.
@@ -165,6 +172,7 @@ module Dodopayments
       sig do
         override.returns(
           {
+            brand_id: String,
             business_id: String,
             created_at: Time,
             entitlements: T::Array[Dodopayments::ProductEntitlementSummary],

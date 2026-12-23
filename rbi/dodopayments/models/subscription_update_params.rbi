@@ -104,6 +104,21 @@ module Dodopayments
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :pause
 
+      # `true` pauses the subscription at `next_billing_date`, the end of the paid
+      # period. `false` removes the scheduled pause and its resume date. Send it alone,
+      # or with `resumes_at`.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_accessor :pause_at_next_billing_date
+
+      # The date of the automatic resume. On the resume date, the subscription becomes
+      # `active` again and starts a new period. `null` removes the date. No field keeps
+      # the current value.
+      #
+      # Send it with `pause_at_next_billing_date: true`, with `status: paused`, or alone
+      # for a subscription that is paused or has a scheduled pause.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :resumes_at
+
       # Set to `cancelled` to cancel the subscription. See `cancel_reason`,
       # `cancellation_feedback`, `cancellation_comment`, and
       # `cancel_at_next_billing_date` for cancellation options.
@@ -175,6 +190,8 @@ module Dodopayments
             T.nilable(T::Hash[Symbol, Dodopayments::MetadataItem::Variants]),
           next_billing_date: T.nilable(Time),
           pause: T.nilable(T::Boolean),
+          pause_at_next_billing_date: T.nilable(T::Boolean),
+          resumes_at: T.nilable(Time),
           status: T.nilable(Dodopayments::SubscriptionStatus::OrSymbol),
           subscription_period_count: T.nilable(Integer),
           subscription_period_interval:
@@ -214,6 +231,17 @@ module Dodopayments
         # field always fails with 422, so a caller still on it gets a loud error instead
         # of a silent no-op.
         pause: nil,
+        # `true` pauses the subscription at `next_billing_date`, the end of the paid
+        # period. `false` removes the scheduled pause and its resume date. Send it alone,
+        # or with `resumes_at`.
+        pause_at_next_billing_date: nil,
+        # The date of the automatic resume. On the resume date, the subscription becomes
+        # `active` again and starts a new period. `null` removes the date. No field keeps
+        # the current value.
+        #
+        # Send it with `pause_at_next_billing_date: true`, with `status: paused`, or alone
+        # for a subscription that is paused or has a scheduled pause.
+        resumes_at: nil,
         # Set to `cancelled` to cancel the subscription. See `cancel_reason`,
         # `cancellation_feedback`, `cancellation_comment`, and
         # `cancel_at_next_billing_date` for cancellation options.
@@ -276,6 +304,8 @@ module Dodopayments
               T.nilable(T::Hash[Symbol, Dodopayments::MetadataItem::Variants]),
             next_billing_date: T.nilable(Time),
             pause: T.nilable(T::Boolean),
+            pause_at_next_billing_date: T.nilable(T::Boolean),
+            resumes_at: T.nilable(Time),
             status: T.nilable(Dodopayments::SubscriptionStatus::OrSymbol),
             subscription_period_count: T.nilable(Integer),
             subscription_period_interval:

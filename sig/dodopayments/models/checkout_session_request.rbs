@@ -22,6 +22,7 @@ module Dodopayments
         payment_method_id: String?,
         product_collection_id: String?,
         return_url: String?,
+        session_expires_in_minutes: Integer?,
         short_link: bool,
         show_saved_payment_methods: bool,
         subscription_data: Dodopayments::SubscriptionData?,
@@ -79,6 +80,8 @@ module Dodopayments
 
       attr_accessor return_url: String?
 
+      attr_accessor session_expires_in_minutes: Integer?
+
       attr_reader short_link: bool?
 
       def short_link=: (bool) -> bool
@@ -112,6 +115,7 @@ module Dodopayments
         ?payment_method_id: String?,
         ?product_collection_id: String?,
         ?return_url: String?,
+        ?session_expires_in_minutes: Integer?,
         ?short_link: bool,
         ?show_saved_payment_methods: bool,
         ?subscription_data: Dodopayments::SubscriptionData?,
@@ -139,6 +143,7 @@ module Dodopayments
         payment_method_id: String?,
         product_collection_id: String?,
         return_url: String?,
+        session_expires_in_minutes: Integer?,
         short_link: bool,
         show_saved_payment_methods: bool,
         subscription_data: Dodopayments::SubscriptionData?,
