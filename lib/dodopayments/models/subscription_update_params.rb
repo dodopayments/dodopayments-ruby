@@ -92,6 +92,25 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :pause, Dodopayments::Internal::Type::Boolean, nil?: true
 
+      # @!attribute pause_at_next_billing_date
+      #   `true` pauses the subscription at `next_billing_date`, the end of the paid
+      #   period. `false` removes the scheduled pause and its resume date. Send it alone,
+      #   or with `resumes_at`.
+      #
+      #   @return [Boolean, nil]
+      optional :pause_at_next_billing_date, Dodopayments::Internal::Type::Boolean, nil?: true
+
+      # @!attribute resumes_at
+      #   The date of the automatic resume. On the resume date, the subscription becomes
+      #   `active` again and starts a new period. `null` removes the date. No field keeps
+      #   the current value.
+      #
+      #   Send it with `pause_at_next_billing_date: true`, with `status: paused`, or alone
+      #   for a subscription that is paused or has a scheduled pause.
+      #
+      #   @return [Time, nil]
+      optional :resumes_at, Time, nil?: true
+
       # @!attribute status
       #   Set to `cancelled` to cancel the subscription. See `cancel_reason`,
       #   `cancellation_feedback`, `cancellation_comment`, and
@@ -147,7 +166,7 @@ module Dodopayments
                enum: -> { Dodopayments::UsageThresholdFailureAction },
                nil?: true
 
-      # @!method initialize(subscription_id:, billing: nil, cancel_at_next_billing_date: nil, cancel_reason: nil, cancellation_comment: nil, cancellation_feedback: nil, credit_entitlement_cart: nil, customer_business_name: nil, customer_name: nil, disable_on_demand: nil, metadata: nil, next_billing_date: nil, pause: nil, status: nil, subscription_period_count: nil, subscription_period_interval: nil, tax_id: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil, request_options: {})
+      # @!method initialize(subscription_id:, billing: nil, cancel_at_next_billing_date: nil, cancel_reason: nil, cancellation_comment: nil, cancellation_feedback: nil, credit_entitlement_cart: nil, customer_business_name: nil, customer_name: nil, disable_on_demand: nil, metadata: nil, next_billing_date: nil, pause: nil, pause_at_next_billing_date: nil, resumes_at: nil, status: nil, subscription_period_count: nil, subscription_period_interval: nil, tax_id: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::SubscriptionUpdateParams} for more details.
       #
@@ -176,6 +195,10 @@ module Dodopayments
       #   @param next_billing_date [Time, nil]
       #
       #   @param pause [Boolean, nil] Removed. Use `status: paused` to pause and `status: active` to resume.
+      #
+      #   @param pause_at_next_billing_date [Boolean, nil] `true` pauses the subscription at `next_billing_date`, the end of the paid perio
+      #
+      #   @param resumes_at [Time, nil] The date of the automatic resume. On the resume date, the subscription becomes
       #
       #   @param status [Symbol, Dodopayments::Models::SubscriptionStatus, nil] Set to `cancelled` to cancel the subscription. See `cancel_reason`,
       #

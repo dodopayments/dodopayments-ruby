@@ -15,6 +15,10 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :id
 
+      # Brand ID of the collection. For the Primary Brand, this is the business ID.
+      sig { returns(String) }
+      attr_accessor :brand_id
+
       # Timestamp when created
       sig { returns(Time) }
       attr_accessor :created_at
@@ -42,6 +46,7 @@ module Dodopayments
       sig do
         params(
           id: String,
+          brand_id: String,
           created_at: Time,
           name: String,
           products_count: Integer,
@@ -53,6 +58,8 @@ module Dodopayments
       def self.new(
         # Collection ID
         id:,
+        # Brand ID of the collection. For the Primary Brand, this is the business ID.
+        brand_id:,
         # Timestamp when created
         created_at:,
         # Collection name
@@ -72,6 +79,7 @@ module Dodopayments
         override.returns(
           {
             id: String,
+            brand_id: String,
             created_at: Time,
             name: String,
             products_count: Integer,

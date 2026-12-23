@@ -10,6 +10,7 @@ module Dodopayments
         product_cart: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart],
         total_price: Integer,
         discount_coverage: ::Array[Dodopayments::DiscountCoverage]?,
+        discount_holds: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold],
         future_payments: ::Array[Dodopayments::FuturePayment]?,
         next_billing_date: Time?,
         recurring_breakup: Dodopayments::Models::CheckoutSessionPreviewResponse::RecurringBreakup?,
@@ -38,6 +39,12 @@ module Dodopayments
       attr_accessor total_price: Integer
 
       attr_accessor discount_coverage: ::Array[Dodopayments::DiscountCoverage]?
+
+      attr_reader discount_holds: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold]?
+
+      def discount_holds=: (
+        ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold]
+      ) -> ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold]
 
       attr_accessor future_payments: ::Array[Dodopayments::FuturePayment]?
 
@@ -68,6 +75,7 @@ module Dodopayments
         product_cart: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart],
         total_price: Integer,
         ?discount_coverage: ::Array[Dodopayments::DiscountCoverage]?,
+        ?discount_holds: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold],
         ?future_payments: ::Array[Dodopayments::FuturePayment]?,
         ?next_billing_date: Time?,
         ?recurring_breakup: Dodopayments::Models::CheckoutSessionPreviewResponse::RecurringBreakup?,
@@ -89,6 +97,7 @@ module Dodopayments
         product_cart: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::ProductCart],
         total_price: Integer,
         discount_coverage: ::Array[Dodopayments::DiscountCoverage]?,
+        discount_holds: ::Array[Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold],
         future_payments: ::Array[Dodopayments::FuturePayment]?,
         next_billing_date: Time?,
         recurring_breakup: Dodopayments::Models::CheckoutSessionPreviewResponse::RecurringBreakup?,
@@ -463,6 +472,43 @@ module Dodopayments
             tax: Integer?
           }
         end
+      end
+
+      type discount_hold =
+        {
+          code: String,
+          discount_id: String,
+          times_reserved: Integer,
+          times_used: Integer,
+          usage_limit: Integer
+        }
+
+      class DiscountHold < Dodopayments::Internal::Type::BaseModel
+        attr_accessor code: String
+
+        attr_accessor discount_id: String
+
+        attr_accessor times_reserved: Integer
+
+        attr_accessor times_used: Integer
+
+        attr_accessor usage_limit: Integer
+
+        def initialize: (
+          code: String,
+          discount_id: String,
+          times_reserved: Integer,
+          times_used: Integer,
+          usage_limit: Integer
+        ) -> void
+
+        def to_hash: -> {
+          code: String,
+          discount_id: String,
+          times_reserved: Integer,
+          times_used: Integer,
+          usage_limit: Integer
+        }
       end
 
       type recurring_breakup =

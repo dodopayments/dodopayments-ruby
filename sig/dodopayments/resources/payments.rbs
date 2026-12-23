@@ -54,6 +54,11 @@ module Dodopayments
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::PaymentListResponse]
 
+      def cancel: (
+        String payment_id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::Payment
+
       def retrieve_line_items: (
         String payment_id,
         ?currency: Dodopayments::Models::currency,

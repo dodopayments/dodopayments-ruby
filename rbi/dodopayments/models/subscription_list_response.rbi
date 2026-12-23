@@ -73,6 +73,10 @@ module Dodopayments
       sig { returns(T::Boolean) }
       attr_accessor :on_demand
 
+      # Indicates if the subscription will pause at the next billing date
+      sig { returns(T::Boolean) }
+      attr_accessor :pause_at_next_billing_date
+
       # Number of payment frequency intervals
       sig { returns(Integer) }
       attr_accessor :payment_frequency_count
@@ -172,6 +176,11 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :product_name
 
+      # The date of the automatic resume of a paused subscription, or of a scheduled
+      # pause. `null` when the subscription has no resume date.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :resumes_at
+
       # Scheduled plan change details, if any
       sig { returns(T.nilable(Dodopayments::ScheduledPlanChange)) }
       attr_reader :scheduled_change
@@ -226,6 +235,7 @@ module Dodopayments
           metadata: T::Hash[Symbol, Dodopayments::MetadataItem::Variants],
           next_billing_date: Time,
           on_demand: T::Boolean,
+          pause_at_next_billing_date: T::Boolean,
           payment_frequency_count: Integer,
           payment_frequency_interval: Dodopayments::TimeInterval::OrSymbol,
           previous_billing_date: Time,
@@ -250,6 +260,7 @@ module Dodopayments
           payment_method_id: T.nilable(String),
           payment_terms_days: T.nilable(Integer),
           product_name: T.nilable(String),
+          resumes_at: T.nilable(Time),
           scheduled_change:
             T.nilable(Dodopayments::ScheduledPlanChange::OrHash),
           tax_id: T.nilable(String),
@@ -284,6 +295,8 @@ module Dodopayments
         next_billing_date:,
         # Wether the subscription is on-demand or not
         on_demand:,
+        # Indicates if the subscription will pause at the next billing date
+        pause_at_next_billing_date:,
         # Number of payment frequency intervals
         payment_frequency_count:,
         # Time interval for payment frequency (e.g. month, year)
@@ -332,6 +345,9 @@ module Dodopayments
         payment_terms_days: nil,
         # Name of the product associated with this subscription
         product_name: nil,
+        # The date of the automatic resume of a paused subscription, or of a scheduled
+        # pause. `null` when the subscription has no resume date.
+        resumes_at: nil,
         # Scheduled plan change details, if any
         scheduled_change: nil,
         # Tax identifier provided for this subscription (if applicable)
@@ -368,6 +384,7 @@ module Dodopayments
             metadata: T::Hash[Symbol, Dodopayments::MetadataItem::Variants],
             next_billing_date: Time,
             on_demand: T::Boolean,
+            pause_at_next_billing_date: T::Boolean,
             payment_frequency_count: Integer,
             payment_frequency_interval:
               Dodopayments::TimeInterval::TaggedSymbol,
@@ -393,6 +410,7 @@ module Dodopayments
             payment_method_id: T.nilable(String),
             payment_terms_days: T.nilable(Integer),
             product_name: T.nilable(String),
+            resumes_at: T.nilable(Time),
             scheduled_change: T.nilable(Dodopayments::ScheduledPlanChange),
             tax_id: T.nilable(String),
             trial_amount: T.nilable(Integer),
