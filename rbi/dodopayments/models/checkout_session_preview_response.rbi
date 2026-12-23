@@ -66,6 +66,29 @@ module Dodopayments
       sig { returns(T.nilable(T::Array[Dodopayments::DiscountCoverage])) }
       attr_accessor :discount_coverage
 
+      # The codes that reached `usage_limit` only because unpaid payments hold uses of
+      # them. A new customer cannot redeem such a code.
+      sig do
+        returns(
+          T.nilable(
+            T::Array[
+              Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold
+            ]
+          )
+        )
+      end
+      attr_reader :discount_holds
+
+      sig do
+        params(
+          discount_holds:
+            T::Array[
+              Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold::OrHash
+            ]
+        ).void
+      end
+      attr_writer :discount_holds
+
       # The renewals of the subscription, one item each time a code ends. Empty for a
       # cart of more than one subscription: `subscriptions` gives the renewals of each
       # one. Absent when the add-on discounts are off.
@@ -144,7 +167,7 @@ module Dodopayments
       sig { returns(T.nilable(Integer)) }
       attr_accessor :trial_period_days
 
-      # Data returned by the calculate checkout session API
+      # The quote of a session, and the merchant data that only the preview shows.
       sig do
         params(
           billing_country: Dodopayments::CountryCode::OrSymbol,
@@ -160,6 +183,10 @@ module Dodopayments
           total_price: Integer,
           discount_coverage:
             T.nilable(T::Array[Dodopayments::DiscountCoverage::OrHash]),
+          discount_holds:
+            T::Array[
+              Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold::OrHash
+            ],
           future_payments:
             T.nilable(T::Array[Dodopayments::FuturePayment::OrHash]),
           next_billing_date: T.nilable(Time),
@@ -203,6 +230,9 @@ module Dodopayments
         total_price:,
         # The lines that each code covers. Absent when the add-on discounts are off.
         discount_coverage: nil,
+        # The codes that reached `usage_limit` only because unpaid payments hold uses of
+        # them. A new customer cannot redeem such a code.
+        discount_holds: nil,
         # The renewals of the subscription, one item each time a code ends. Empty for a
         # cart of more than one subscription: `subscriptions` gives the renewals of each
         # one. Absent when the add-on discounts are off.
@@ -256,6 +286,10 @@ module Dodopayments
             total_price: Integer,
             discount_coverage:
               T.nilable(T::Array[Dodopayments::DiscountCoverage]),
+            discount_holds:
+              T::Array[
+                Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold
+              ],
             future_payments: T.nilable(T::Array[Dodopayments::FuturePayment]),
             next_billing_date: T.nilable(Time),
             recurring_breakup:
@@ -980,6 +1014,66 @@ module Dodopayments
           end
           def to_hash
           end
+        end
+      end
+
+      class DiscountHold < Dodopayments::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Dodopayments::Models::CheckoutSessionPreviewResponse::DiscountHold,
+              Dodopayments::Internal::AnyHash
+            )
+          end
+
+        sig { returns(String) }
+        attr_accessor :code
+
+        sig { returns(String) }
+        attr_accessor :discount_id
+
+        # The uses that unpaid payments and open invoices hold now.
+        sig { returns(Integer) }
+        attr_accessor :times_reserved
+
+        sig { returns(Integer) }
+        attr_accessor :times_used
+
+        sig { returns(Integer) }
+        attr_accessor :usage_limit
+
+        # A discount code that holds of unpaid payments fill.
+        sig do
+          params(
+            code: String,
+            discount_id: String,
+            times_reserved: Integer,
+            times_used: Integer,
+            usage_limit: Integer
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          code:,
+          discount_id:,
+          # The uses that unpaid payments and open invoices hold now.
+          times_reserved:,
+          times_used:,
+          usage_limit:
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              code: String,
+              discount_id: String,
+              times_reserved: Integer,
+              times_used: Integer,
+              usage_limit: Integer
+            }
+          )
+        end
+        def to_hash
         end
       end
 

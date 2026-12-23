@@ -10,6 +10,12 @@ module Dodopayments
       #   @return [String]
       required :id, String
 
+      # @!attribute brand_id
+      #   Brand ID of the collection. For the Primary Brand, this is the business ID.
+      #
+      #   @return [String]
+      required :brand_id, String
+
       # @!attribute created_at
       #   Timestamp when created
       #
@@ -46,8 +52,10 @@ module Dodopayments
       #   @return [String, nil]
       optional :image, String, nil?: true
 
-      # @!method initialize(id:, created_at:, name:, products_count:, updated_at:, description: nil, image: nil)
+      # @!method initialize(id:, brand_id:, created_at:, name:, products_count:, updated_at:, description: nil, image: nil)
       #   @param id [String] Collection ID
+      #
+      #   @param brand_id [String] Brand ID of the collection. For the Primary Brand, this is the business ID.
       #
       #   @param created_at [Time] Timestamp when created
       #

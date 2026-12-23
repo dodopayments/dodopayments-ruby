@@ -29,6 +29,7 @@ class Dodopayments::Test::Resources::DiscountsTest < Dodopayments::Test::Resourc
         per_customer_usage_limit: Integer | nil,
         starts_at: Time | nil,
         subscription_cycles: Integer | nil,
+        times_reserved: Integer | nil,
         usage_limit: Integer | nil
       }
     end
@@ -60,6 +61,7 @@ class Dodopayments::Test::Resources::DiscountsTest < Dodopayments::Test::Resourc
         per_customer_usage_limit: Integer | nil,
         starts_at: Time | nil,
         subscription_cycles: Integer | nil,
+        times_reserved: Integer | nil,
         usage_limit: Integer | nil
       }
     end
@@ -91,6 +93,7 @@ class Dodopayments::Test::Resources::DiscountsTest < Dodopayments::Test::Resourc
         per_customer_usage_limit: Integer | nil,
         starts_at: Time | nil,
         subscription_cycles: Integer | nil,
+        times_reserved: Integer | nil,
         usage_limit: Integer | nil
       }
     end
@@ -129,6 +132,7 @@ class Dodopayments::Test::Resources::DiscountsTest < Dodopayments::Test::Resourc
         per_customer_usage_limit: Integer | nil,
         starts_at: Time | nil,
         subscription_cycles: Integer | nil,
+        times_reserved: Integer | nil,
         usage_limit: Integer | nil
       }
     end
@@ -168,7 +172,22 @@ class Dodopayments::Test::Resources::DiscountsTest < Dodopayments::Test::Resourc
         per_customer_usage_limit: Integer | nil,
         starts_at: Time | nil,
         subscription_cycles: Integer | nil,
+        times_reserved: Integer | nil,
         usage_limit: Integer | nil
+      }
+    end
+  end
+
+  def test_retrieve_reservations
+    response = @dodo_payments.discounts.retrieve_reservations("dsc_qxxEmg5PuM1uNTE0LgkP9")
+
+    assert_pattern do
+      response => Dodopayments::Models::DiscountRetrieveReservationsResponse
+    end
+
+    assert_pattern do
+      response => {
+        items: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::DiscountRetrieveReservationsResponse::Item])
       }
     end
   end

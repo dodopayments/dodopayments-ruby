@@ -108,6 +108,11 @@ module Dodopayments
       | :satispay
       | :splitit
       | :stripe_link
+      | :rabbit_line_pay
+      | :payu
+      | :mybank
+      | :skrill
+      | :spei
 
     module PaymentMethodTypes
       extend Dodopayments::Internal::Type::Enum
@@ -219,6 +224,11 @@ module Dodopayments
       SATISPAY: :satispay
       SPLITIT: :splitit
       STRIPE_LINK: :stripe_link
+      RABBIT_LINE_PAY: :rabbit_line_pay
+      PAYU: :payu
+      MYBANK: :mybank
+      SKRILL: :skrill
+      SPEI: :spei
 
       def self?.values: -> ::Array[Dodopayments::Models::payment_method_types]
     end

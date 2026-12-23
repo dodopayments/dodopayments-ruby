@@ -115,6 +115,11 @@ module Dodopayments
       SATISPAY = :satispay
       SPLITIT = :splitit
       STRIPE_LINK = :stripe_link
+      RABBIT_LINE_PAY = :rabbit_line_pay
+      PAYU = :payu
+      MYBANK = :mybank
+      SKRILL = :skrill
+      SPEI = :spei
 
       # @!method self.values
       #   @return [Array<Symbol>]
