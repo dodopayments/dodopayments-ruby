@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.45.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.44.0...v2.45.0) (2026-12-23)
+
+
+### Features
+
+* **api:** object change webhooks, payment cancel, discount reservations and session expire; sync spec to prod 1.128.19 ([c1e7471](https://github.com/dodopayments/dodopayments-ruby/commit/c1e7471a2cb22323cfe9c896443bcd1efb6c9f25))
+* **api:** object change webhooks, payment cancel, discount reservations and session expire; sync spec to prod 1.128.19 ([7ccefaf](https://github.com/dodopayments/dodopayments-ruby/commit/7ccefafe5b640c1fddaf6dfe6ef5bf8ffb0ded27))
+
 ## [2.44.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.43.0...v2.44.0) (2026-12-21)
 
 
