@@ -1,0 +1,51 @@
+module Dodopayments
+  module Models
+    type subscription_reactivated_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::SubscriptionReactivatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"subscription.reactivated"
+      }
+
+    class SubscriptionReactivatedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::SubscriptionReactivatedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"subscription.reactivated"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::SubscriptionReactivatedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"subscription.reactivated"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::SubscriptionReactivatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"subscription.reactivated"
+      }
+
+      type data = { past_due_ends_at: Time?, payment_id: String? }
+
+      class Data < Dodopayments::Models::Subscription
+        def past_due_ends_at: -> Time?
+
+        def past_due_ends_at=: (Time? _) -> Time?
+
+        def payment_id: -> String?
+
+        def payment_id=: (String? _) -> String?
+
+        def initialize: (?past_due_ends_at: Time?, ?payment_id: String?) -> void
+
+        def to_hash: -> { past_due_ends_at: Time?, payment_id: String? }
+      end
+    end
+  end
+end

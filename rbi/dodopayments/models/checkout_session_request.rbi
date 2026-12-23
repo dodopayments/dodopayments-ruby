@@ -159,6 +159,14 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :return_url
 
+      # The time in minutes from creation until the checkout session expires. The
+      # minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+      # field when `confirm` is true. It does not change the payment deadline. A payment
+      # can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+      # proof of payment.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :session_expires_in_minutes
+
       # If true, returns a shortened checkout URL. Defaults to false if not specified.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :short_link
@@ -219,6 +227,7 @@ module Dodopayments
           payment_method_id: T.nilable(String),
           product_collection_id: T.nilable(String),
           return_url: T.nilable(String),
+          session_expires_in_minutes: T.nilable(Integer),
           short_link: T::Boolean,
           show_saved_payment_methods: T::Boolean,
           subscription_data: T.nilable(Dodopayments::SubscriptionData::OrHash),
@@ -296,6 +305,12 @@ module Dodopayments
         product_collection_id: nil,
         # The url to redirect after payment failure or success.
         return_url: nil,
+        # The time in minutes from creation until the checkout session expires. The
+        # minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+        # field when `confirm` is true. It does not change the payment deadline. A payment
+        # can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+        # proof of payment.
+        session_expires_in_minutes: nil,
         # If true, returns a shortened checkout URL. Defaults to false if not specified.
         short_link: nil,
         # Display saved payment methods of a returning customer False by default
@@ -339,6 +354,7 @@ module Dodopayments
             payment_method_id: T.nilable(String),
             product_collection_id: T.nilable(String),
             return_url: T.nilable(String),
+            session_expires_in_minutes: T.nilable(Integer),
             short_link: T::Boolean,
             show_saved_payment_methods: T::Boolean,
             subscription_data: T.nilable(Dodopayments::SubscriptionData),

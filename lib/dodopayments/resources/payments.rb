@@ -147,6 +147,24 @@ module Dodopayments
         )
       end
 
+      # @overload cancel(payment_id, request_options: {})
+      #
+      # @param payment_id [String] Id of the open payment
+      #
+      # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Dodopayments::Models::Payment]
+      #
+      # @see Dodopayments::Models::PaymentCancelParams
+      def cancel(payment_id, params = {})
+        @client.request(
+          method: :post,
+          path: ["payments/%1$s/cancel", payment_id],
+          model: Dodopayments::Payment,
+          options: params[:request_options]
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::PaymentRetrieveLineItemsParams} for more details.
       #
