@@ -3,6 +3,7 @@ module Dodopayments
     type product_collection_list_response =
       {
         id: String,
+        brand_id: String,
         created_at: Time,
         name: String,
         products_count: Integer,
@@ -13,6 +14,8 @@ module Dodopayments
 
     class ProductCollectionListResponse < Dodopayments::Internal::Type::BaseModel
       attr_accessor id: String
+
+      attr_accessor brand_id: String
 
       attr_accessor created_at: Time
 
@@ -28,6 +31,7 @@ module Dodopayments
 
       def initialize: (
         id: String,
+        brand_id: String,
         created_at: Time,
         name: String,
         products_count: Integer,
@@ -38,6 +42,7 @@ module Dodopayments
 
       def to_hash: -> {
         id: String,
+        brand_id: String,
         created_at: Time,
         name: String,
         products_count: Integer,

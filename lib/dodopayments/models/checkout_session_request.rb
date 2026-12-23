@@ -161,6 +161,16 @@ module Dodopayments
       #   @return [String, nil]
       optional :return_url, String, nil?: true
 
+      # @!attribute session_expires_in_minutes
+      #   The time in minutes from creation until the checkout session expires. The
+      #   minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+      #   field when `confirm` is true. It does not change the payment deadline. A payment
+      #   can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+      #   proof of payment.
+      #
+      #   @return [Integer, nil]
+      optional :session_expires_in_minutes, Integer, nil?: true
+
       # @!attribute short_link
       #   If true, returns a shortened checkout URL. Defaults to false if not specified.
       #
@@ -185,7 +195,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :tax_id, String, nil?: true
 
-      # @!method initialize(product_cart:, allowed_payment_method_types: nil, billing_address: nil, billing_currency: nil, cancel_url: nil, confirm: nil, custom_fields: nil, customer: nil, customer_business_name: nil, customization: nil, discount_code: nil, discount_codes: nil, feature_flags: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, minimal_address: nil, payment_method_id: nil, product_collection_id: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, subscription_data: nil, tax_id: nil)
+      # @!method initialize(product_cart:, allowed_payment_method_types: nil, billing_address: nil, billing_currency: nil, cancel_url: nil, confirm: nil, custom_fields: nil, customer: nil, customer_business_name: nil, customization: nil, discount_code: nil, discount_codes: nil, feature_flags: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, minimal_address: nil, payment_method_id: nil, product_collection_id: nil, return_url: nil, session_expires_in_minutes: nil, short_link: nil, show_saved_payment_methods: nil, subscription_data: nil, tax_id: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionRequest} for more details.
       #
@@ -228,6 +238,8 @@ module Dodopayments
       #   @param product_collection_id [String, nil] Product collection ID for collection-based checkout flow
       #
       #   @param return_url [String, nil] The url to redirect after payment failure or success.
+      #
+      #   @param session_expires_in_minutes [Integer, nil] The time in minutes from creation until the checkout session expires.
       #
       #   @param short_link [Boolean] If true, returns a shortened checkout URL.
       #

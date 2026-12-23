@@ -1,0 +1,47 @@
+module Dodopayments
+  module Models
+    type discount_created_webhook_event =
+      {
+        business_id: String,
+        data: Dodopayments::DiscountCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"discount.created"
+      }
+
+    class DiscountCreatedWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor business_id: String
+
+      attr_accessor data: Dodopayments::DiscountCreatedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"discount.created"
+
+      def initialize: (
+        business_id: String,
+        data: Dodopayments::DiscountCreatedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"discount.created"
+      ) -> void
+
+      def to_hash: -> {
+        business_id: String,
+        data: Dodopayments::DiscountCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"discount.created"
+      }
+
+      type data = { deleted_at: Time? }
+
+      class Data < Dodopayments::Models::Discount
+        def deleted_at: -> Time?
+
+        def deleted_at=: (Time? _) -> Time?
+
+        def initialize: (?deleted_at: Time?) -> void
+
+        def to_hash: -> { deleted_at: Time? }
+      end
+    end
+  end
+end

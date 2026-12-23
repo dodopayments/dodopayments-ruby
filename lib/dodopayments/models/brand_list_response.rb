@@ -78,6 +78,15 @@ module Dodopayments
         #   @return [Symbol, Dodopayments::Models::BrandListResponse::WebsiteDomain::Status]
         required :status, enum: -> { Dodopayments::Models::BrandListResponse::WebsiteDomain::Status }
 
+        # @!attribute submitted_urls
+        #   The pages that the merchant sent, the oldest first, for example
+        #   `https://cakecoco.com/pricing`. The review is for the full host. Empty for a
+        #   domain that Dodo Payments found in earlier payments, and for a domain that is
+        #   older than this field.
+        #
+        #   @return [Array<String>]
+        required :submitted_urls, Dodopayments::Internal::Type::ArrayOf[String]
+
         # @!attribute website_domain_id
         #
         #   @return [String]
@@ -102,7 +111,7 @@ module Dodopayments
         #   @return [String, nil]
         optional :hold_reason, String, nil?: true
 
-        # @!method initialize(appeal_allowed:, brand_id:, can_appeal:, can_resubmit:, created_at:, domain_name:, shared_host:, status:, website_domain_id:, appeal: nil, failure_reason: nil, hold_reason: nil)
+        # @!method initialize(appeal_allowed:, brand_id:, can_appeal:, can_resubmit:, created_at:, domain_name:, shared_host:, status:, submitted_urls:, website_domain_id:, appeal: nil, failure_reason: nil, hold_reason: nil)
         #   Some parameter documentations has been truncated, see
         #   {Dodopayments::Models::BrandListResponse::WebsiteDomain} for more details.
         #
@@ -121,6 +130,8 @@ module Dodopayments
         #   @param shared_host [Boolean] True when a shared host, for example `vercel.app`, gives the domain. The approva
         #
         #   @param status [Symbol, Dodopayments::Models::BrandListResponse::WebsiteDomain::Status] The review state of a website domain. The order matches the Postgres enum.
+        #
+        #   @param submitted_urls [Array<String>] The pages that the merchant sent, the oldest first, for example
         #
         #   @param website_domain_id [String]
         #
