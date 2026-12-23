@@ -73,6 +73,12 @@ module Dodopayments
       #   @return [Boolean]
       required :on_demand, Dodopayments::Internal::Type::Boolean
 
+      # @!attribute pause_at_next_billing_date
+      #   Indicates if the subscription will pause at the next billing date
+      #
+      #   @return [Boolean]
+      required :pause_at_next_billing_date, Dodopayments::Internal::Type::Boolean
+
       # @!attribute payment_frequency_count
       #   Number of payment frequency intervals
       #
@@ -209,6 +215,13 @@ module Dodopayments
       #   @return [String, nil]
       optional :product_name, String, nil?: true
 
+      # @!attribute resumes_at
+      #   The date of the automatic resume of a paused subscription, or of a scheduled
+      #   pause. `null` when the subscription has no resume date.
+      #
+      #   @return [Time, nil]
+      optional :resumes_at, Time, nil?: true
+
       # @!attribute scheduled_change
       #   Scheduled plan change details, if any
       #
@@ -246,7 +259,7 @@ module Dodopayments
                enum: -> { Dodopayments::UsageThresholdFailureAction },
                nil?: true
 
-      # @!method initialize(billing:, billing_mode:, cancel_at_next_billing_date:, created_at:, currency:, customer:, discounts:, has_payment_method:, metadata:, next_billing_date:, on_demand:, payment_frequency_count:, payment_frequency_interval:, previous_billing_date:, product_id:, quantity:, recurring_pre_tax_amount:, status:, subscription_id:, subscription_period_count:, subscription_period_interval:, tax_inclusive:, trial_period_days:, cancelled_at: nil, cancelled_by: nil, collection_method: nil, customer_business_name: nil, discount_cycles_remaining: nil, discount_id: nil, paused_at: nil, payment_method_id: nil, payment_terms_days: nil, product_name: nil, scheduled_change: nil, tax_id: nil, trial_amount: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil)
+      # @!method initialize(billing:, billing_mode:, cancel_at_next_billing_date:, created_at:, currency:, customer:, discounts:, has_payment_method:, metadata:, next_billing_date:, on_demand:, pause_at_next_billing_date:, payment_frequency_count:, payment_frequency_interval:, previous_billing_date:, product_id:, quantity:, recurring_pre_tax_amount:, status:, subscription_id:, subscription_period_count:, subscription_period_interval:, tax_inclusive:, trial_period_days:, cancelled_at: nil, cancelled_by: nil, collection_method: nil, customer_business_name: nil, discount_cycles_remaining: nil, discount_id: nil, paused_at: nil, payment_method_id: nil, payment_terms_days: nil, product_name: nil, resumes_at: nil, scheduled_change: nil, tax_id: nil, trial_amount: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::SubscriptionListResponse} for more details.
       #
@@ -273,6 +286,8 @@ module Dodopayments
       #   @param next_billing_date [Time] Timestamp of the next scheduled billing. Indicates the end of current billing pe
       #
       #   @param on_demand [Boolean] Wether the subscription is on-demand or not
+      #
+      #   @param pause_at_next_billing_date [Boolean] Indicates if the subscription will pause at the next billing date
       #
       #   @param payment_frequency_count [Integer] Number of payment frequency intervals
       #
@@ -317,6 +332,8 @@ module Dodopayments
       #   @param payment_terms_days [Integer, nil] Days from the invoice date to the due date. `null` for `normal`.
       #
       #   @param product_name [String, nil] Name of the product associated with this subscription
+      #
+      #   @param resumes_at [Time, nil] The date of the automatic resume of a paused subscription, or of a scheduled pau
       #
       #   @param scheduled_change [Dodopayments::Models::ScheduledPlanChange, nil] Scheduled plan change details, if any
       #
