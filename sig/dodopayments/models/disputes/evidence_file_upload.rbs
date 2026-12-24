@@ -1,0 +1,28 @@
+module Dodopayments
+  module Models
+    module Disputes
+      type evidence_file_upload =
+        { expires_at: Time, file_id: String, upload_url: String }
+
+      class EvidenceFileUpload < Dodopayments::Internal::Type::BaseModel
+        attr_accessor expires_at: Time
+
+        attr_accessor file_id: String
+
+        attr_accessor upload_url: String
+
+        def initialize: (
+          expires_at: Time,
+          file_id: String,
+          upload_url: String
+        ) -> void
+
+        def to_hash: -> {
+          expires_at: Time,
+          file_id: String,
+          upload_url: String
+        }
+      end
+    end
+  end
+end
