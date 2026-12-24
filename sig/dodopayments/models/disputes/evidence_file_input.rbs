@@ -1,0 +1,32 @@
+module Dodopayments
+  module Models
+    module Disputes
+      type evidence_file_input =
+        {
+          file_id: String,
+          file_name: String,
+          evidence_type: Dodopayments::Models::Disputes::evidence_file_type?
+        }
+
+      class EvidenceFileInput < Dodopayments::Internal::Type::BaseModel
+        attr_accessor file_id: String
+
+        attr_accessor file_name: String
+
+        attr_accessor evidence_type: Dodopayments::Models::Disputes::evidence_file_type?
+
+        def initialize: (
+          file_id: String,
+          file_name: String,
+          ?evidence_type: Dodopayments::Models::Disputes::evidence_file_type?
+        ) -> void
+
+        def to_hash: -> {
+          file_id: String,
+          file_name: String,
+          evidence_type: Dodopayments::Models::Disputes::evidence_file_type?
+        }
+      end
+    end
+  end
+end

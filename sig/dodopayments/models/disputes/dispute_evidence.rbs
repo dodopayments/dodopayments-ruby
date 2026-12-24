@@ -1,0 +1,69 @@
+module Dodopayments
+  module Models
+    class DisputeEvidence = Disputes::DisputeEvidence
+
+    module Disputes
+      type dispute_evidence =
+        {
+          id: String,
+          created_at: Time,
+          files: ::Array[Dodopayments::Disputes::DisputeEvidenceFile],
+          access_log_id: String?,
+          dispute_id: String?,
+          evidence_doc_id: String?,
+          product_service_details: String?,
+          product_type: String?,
+          reason_to_win: String?,
+          remarks: String?
+        }
+
+      class DisputeEvidence < Dodopayments::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor files: ::Array[Dodopayments::Disputes::DisputeEvidenceFile]
+
+        attr_accessor access_log_id: String?
+
+        attr_accessor dispute_id: String?
+
+        attr_accessor evidence_doc_id: String?
+
+        attr_accessor product_service_details: String?
+
+        attr_accessor product_type: String?
+
+        attr_accessor reason_to_win: String?
+
+        attr_accessor remarks: String?
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          files: ::Array[Dodopayments::Disputes::DisputeEvidenceFile],
+          ?access_log_id: String?,
+          ?dispute_id: String?,
+          ?evidence_doc_id: String?,
+          ?product_service_details: String?,
+          ?product_type: String?,
+          ?reason_to_win: String?,
+          ?remarks: String?
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          files: ::Array[Dodopayments::Disputes::DisputeEvidenceFile],
+          access_log_id: String?,
+          dispute_id: String?,
+          evidence_doc_id: String?,
+          product_service_details: String?,
+          product_type: String?,
+          reason_to_win: String?,
+          remarks: String?
+        }
+      end
+    end
+  end
+end
