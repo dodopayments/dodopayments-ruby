@@ -1,0 +1,44 @@
+module Dodopayments
+  module Models
+    class DisputeEvidenceFile = Disputes::DisputeEvidenceFile
+
+    module Disputes
+      type dispute_evidence_file =
+        {
+          file_id: String,
+          content_type: String?,
+          evidence_type: Dodopayments::Models::Disputes::evidence_file_type?,
+          file_name: String?,
+          size_bytes: Integer?
+        }
+
+      class DisputeEvidenceFile < Dodopayments::Internal::Type::BaseModel
+        attr_accessor file_id: String
+
+        attr_accessor content_type: String?
+
+        attr_accessor evidence_type: Dodopayments::Models::Disputes::evidence_file_type?
+
+        attr_accessor file_name: String?
+
+        attr_accessor size_bytes: Integer?
+
+        def initialize: (
+          file_id: String,
+          ?content_type: String?,
+          ?evidence_type: Dodopayments::Models::Disputes::evidence_file_type?,
+          ?file_name: String?,
+          ?size_bytes: Integer?
+        ) -> void
+
+        def to_hash: -> {
+          file_id: String,
+          content_type: String?,
+          evidence_type: Dodopayments::Models::Disputes::evidence_file_type?,
+          file_name: String?,
+          size_bytes: Integer?
+        }
+      end
+    end
+  end
+end
