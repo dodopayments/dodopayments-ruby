@@ -288,11 +288,15 @@ module Dodopayments
   DisputeAcceptedWebhookEvent =
     Dodopayments::Models::DisputeAcceptedWebhookEvent
 
+  DisputeAcceptParams = Dodopayments::Models::DisputeAcceptParams
+
   DisputeCancelledWebhookEvent =
     Dodopayments::Models::DisputeCancelledWebhookEvent
 
   DisputeChallengedWebhookEvent =
     Dodopayments::Models::DisputeChallengedWebhookEvent
+
+  DisputeChallengeParams = Dodopayments::Models::DisputeChallengeParams
 
   DisputeExpiredWebhookEvent = Dodopayments::Models::DisputeExpiredWebhookEvent
 
@@ -303,6 +307,8 @@ module Dodopayments
   DisputeOpenedWebhookEvent = Dodopayments::Models::DisputeOpenedWebhookEvent
 
   DisputeRetrieveParams = Dodopayments::Models::DisputeRetrieveParams
+
+  Disputes = Dodopayments::Models::Disputes
 
   DisputeStage = Dodopayments::Models::DisputeStage
 
