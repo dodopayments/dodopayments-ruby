@@ -1,0 +1,14 @@
+module Dodopayments
+  module Resources
+    class Disputes
+      class EvidenceFiles
+        def create: (
+          String dispute_id,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Disputes::EvidenceFileUpload
+
+        def initialize: (client: Dodopayments::Client) -> void
+      end
+    end
+  end
+end
