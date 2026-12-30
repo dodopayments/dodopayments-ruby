@@ -1,6 +1,10 @@
 module Dodopayments
   module Resources
     class Disputes
+      attr_reader evidences: Dodopayments::Resources::Disputes::Evidences
+
+      attr_reader evidence_files: Dodopayments::Resources::Disputes::EvidenceFiles
+
       def retrieve: (
         String dispute_id,
         ?request_options: Dodopayments::request_opts
@@ -16,6 +20,21 @@ module Dodopayments
         ?page_size: Integer,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::DisputeListResponse]
+
+      def accept: (
+        String dispute_id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::GetDispute
+
+      def challenge: (
+        String dispute_id,
+        ?files: ::Array[Dodopayments::Disputes::EvidenceFileInput]?,
+        ?product_service_details: String?,
+        ?product_type: String?,
+        ?reason_to_win: String?,
+        ?remarks: String?,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::GetDispute
 
       def initialize: (client: Dodopayments::Client) -> void
     end
