@@ -6,6 +6,7 @@ module Dodopayments
         customer: Dodopayments::Models::customer_request,
         product_cart: ::Array[Dodopayments::OneTimeProductCartItem],
         adaptive_currency_fees_inclusive: bool?,
+        allow_upsell: bool?,
         allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         billing_currency: Dodopayments::Models::currency?,
         customer_business_name: String?,
@@ -35,6 +36,8 @@ module Dodopayments
       attr_accessor product_cart: ::Array[Dodopayments::OneTimeProductCartItem]
 
       attr_accessor adaptive_currency_fees_inclusive: bool?
+
+      attr_accessor allow_upsell: bool?
 
       attr_accessor allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?
 
@@ -81,6 +84,7 @@ module Dodopayments
         customer: Dodopayments::Models::customer_request,
         product_cart: ::Array[Dodopayments::OneTimeProductCartItem],
         ?adaptive_currency_fees_inclusive: bool?,
+        ?allow_upsell: bool?,
         ?allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         ?billing_currency: Dodopayments::Models::currency?,
         ?customer_business_name: String?,
@@ -104,6 +108,7 @@ module Dodopayments
         customer: Dodopayments::Models::customer_request,
         product_cart: ::Array[Dodopayments::OneTimeProductCartItem],
         adaptive_currency_fees_inclusive: bool?,
+        allow_upsell: bool?,
         allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         billing_currency: Dodopayments::Models::currency?,
         customer_business_name: String?,

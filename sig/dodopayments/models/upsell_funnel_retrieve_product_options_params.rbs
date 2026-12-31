@@ -1,0 +1,26 @@
+module Dodopayments
+  module Models
+    type upsell_funnel_retrieve_product_options_params =
+      { upgrade_from: String }
+      & Dodopayments::Internal::Type::request_parameters
+
+    class UpsellFunnelRetrieveProductOptionsParams < Dodopayments::Internal::Type::BaseModel
+      extend Dodopayments::Internal::Type::RequestParameters::Converter
+      include Dodopayments::Internal::Type::RequestParameters
+
+      attr_reader upgrade_from: String?
+
+      def upgrade_from=: (String) -> String
+
+      def initialize: (
+        ?upgrade_from: String,
+        ?request_options: Dodopayments::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        upgrade_from: String,
+        request_options: Dodopayments::RequestOptions
+      }
+    end
+  end
+end

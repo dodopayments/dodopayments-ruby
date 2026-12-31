@@ -1,0 +1,60 @@
+module Dodopayments
+  module Models
+    type upsell_journey_step =
+      {
+        created_at: Time,
+        currency: Dodopayments::Models::currency,
+        offer_id: String,
+        outcome: Dodopayments::Models::upsell_step_outcome,
+        payment_ids: ::Array[String],
+        seq: Integer,
+        updated_at: Time,
+        pay_mode: Dodopayments::Models::upsell_pay_mode?,
+        quote_total: Integer?
+      }
+
+    class UpsellJourneyStep < Dodopayments::Internal::Type::BaseModel
+      attr_accessor created_at: Time
+
+      attr_accessor currency: Dodopayments::Models::currency
+
+      attr_accessor offer_id: String
+
+      attr_accessor outcome: Dodopayments::Models::upsell_step_outcome
+
+      attr_accessor payment_ids: ::Array[String]
+
+      attr_accessor seq: Integer
+
+      attr_accessor updated_at: Time
+
+      attr_accessor pay_mode: Dodopayments::Models::upsell_pay_mode?
+
+      attr_accessor quote_total: Integer?
+
+      def initialize: (
+        created_at: Time,
+        currency: Dodopayments::Models::currency,
+        offer_id: String,
+        outcome: Dodopayments::Models::upsell_step_outcome,
+        payment_ids: ::Array[String],
+        seq: Integer,
+        updated_at: Time,
+        ?pay_mode: Dodopayments::Models::upsell_pay_mode?,
+        ?quote_total: Integer?
+      ) -> void
+
+      def to_hash: -> {
+        created_at: Time,
+        currency: Dodopayments::Models::currency,
+        offer_id: String,
+        outcome: Dodopayments::Models::upsell_step_outcome,
+        payment_ids: ::Array[String],
+        seq: Integer,
+        updated_at: Time,
+        pay_mode: Dodopayments::Models::upsell_pay_mode?,
+        quote_total: Integer?
+      }
+    end
+  end
+end

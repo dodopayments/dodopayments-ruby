@@ -1,0 +1,12 @@
+module Dodopayments
+  module Resources
+    class UpsellJourneys
+      def retrieve: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellJourney
+
+      def initialize: (client: Dodopayments::Client) -> void
+    end
+  end
+end

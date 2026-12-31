@@ -1,0 +1,60 @@
+module Dodopayments
+  module Models
+    type upsell_journey =
+      {
+        id: String,
+        created_at: Time,
+        customer_id: String,
+        expires_at: Time,
+        first_payment_id: String,
+        funnel_id: String,
+        status: Dodopayments::Models::upsell_journey_status,
+        steps: ::Array[Dodopayments::UpsellJourneyStep],
+        version_no: Integer
+      }
+
+    class UpsellJourney < Dodopayments::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor created_at: Time
+
+      attr_accessor customer_id: String
+
+      attr_accessor expires_at: Time
+
+      attr_accessor first_payment_id: String
+
+      attr_accessor funnel_id: String
+
+      attr_accessor status: Dodopayments::Models::upsell_journey_status
+
+      attr_accessor steps: ::Array[Dodopayments::UpsellJourneyStep]
+
+      attr_accessor version_no: Integer
+
+      def initialize: (
+        id: String,
+        created_at: Time,
+        customer_id: String,
+        expires_at: Time,
+        first_payment_id: String,
+        funnel_id: String,
+        status: Dodopayments::Models::upsell_journey_status,
+        steps: ::Array[Dodopayments::UpsellJourneyStep],
+        version_no: Integer
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        created_at: Time,
+        customer_id: String,
+        expires_at: Time,
+        first_payment_id: String,
+        funnel_id: String,
+        status: Dodopayments::Models::upsell_journey_status,
+        steps: ::Array[Dodopayments::UpsellJourneyStep],
+        version_no: Integer
+      }
+    end
+  end
+end

@@ -37,6 +37,16 @@ module Dodopayments
       #   @return [Array<Dodopayments::Models::AttachAddon>, nil]
       optional :addons, -> { Dodopayments::Internal::Type::ArrayOf[Dodopayments::AttachAddon] }, nil?: true
 
+      # @!attribute allow_upsell
+      #   If false, the customer gets no upsell offers after this purchase. The offers
+      #   come from the live upsell funnel of a product in the cart. You must also set
+      #   `payment_link` to true.
+      #
+      #   Default is true
+      #
+      #   @return [Boolean, nil]
+      optional :allow_upsell, Dodopayments::Internal::Type::Boolean, nil?: true
+
       # @!attribute allowed_payment_method_types
       #   List of payment methods allowed during checkout.
       #
@@ -179,7 +189,7 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :trial_period_days, Integer, nil?: true
 
-      # @!method initialize(billing:, customer:, product_id:, quantity:, addons: nil, allowed_payment_method_types: nil, billing_currency: nil, customer_business_name: nil, discount_code: nil, discount_codes: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, on_demand: nil, one_time_product_cart: nil, payment_link: nil, payment_method_id: nil, redirect_immediately: nil, require_phone_number: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, tax_id: nil, trial_period_days: nil, request_options: {})
+      # @!method initialize(billing:, customer:, product_id:, quantity:, addons: nil, allow_upsell: nil, allowed_payment_method_types: nil, billing_currency: nil, customer_business_name: nil, discount_code: nil, discount_codes: nil, force_3ds: nil, mandate_min_amount_inr_paise: nil, metadata: nil, on_demand: nil, one_time_product_cart: nil, payment_link: nil, payment_method_id: nil, redirect_immediately: nil, require_phone_number: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, tax_id: nil, trial_period_days: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::SubscriptionCreateParams} for more details.
       #
@@ -192,6 +202,8 @@ module Dodopayments
       #   @param quantity [Integer] Number of units to subscribe for. Must be at least 1.
       #
       #   @param addons [Array<Dodopayments::Models::AttachAddon>, nil] Attach addons to this subscription
+      #
+      #   @param allow_upsell [Boolean, nil] If false, the customer gets no upsell offers after this purchase. The offers com
       #
       #   @param allowed_payment_method_types [Array<Symbol, Dodopayments::Models::PaymentMethodTypes>, nil] List of payment methods allowed during checkout.
       #

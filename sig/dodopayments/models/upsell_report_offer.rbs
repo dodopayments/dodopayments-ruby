@@ -1,0 +1,85 @@
+module Dodopayments
+  module Models
+    type upsell_report_offer =
+      {
+        accepted: Integer,
+        declined: Integer,
+        failed: Integer,
+        kind: Dodopayments::Models::upsell_offer_kind,
+        offer_id: String,
+        open_: Integer,
+        product_id: String,
+        revenue: ::Array[Dodopayments::UpsellReportRevenue],
+        shown: Integer,
+        skipped: Integer,
+        timed_out: Integer,
+        condition: Dodopayments::Models::upsell_offer_condition?,
+        product_name: String?,
+        take_rate: Float?
+      }
+
+    class UpsellReportOffer < Dodopayments::Internal::Type::BaseModel
+      attr_accessor accepted: Integer
+
+      attr_accessor declined: Integer
+
+      attr_accessor failed: Integer
+
+      attr_accessor kind: Dodopayments::Models::upsell_offer_kind
+
+      attr_accessor offer_id: String
+
+      attr_accessor open_: Integer
+
+      attr_accessor product_id: String
+
+      attr_accessor revenue: ::Array[Dodopayments::UpsellReportRevenue]
+
+      attr_accessor shown: Integer
+
+      attr_accessor skipped: Integer
+
+      attr_accessor timed_out: Integer
+
+      attr_accessor condition: Dodopayments::Models::upsell_offer_condition?
+
+      attr_accessor product_name: String?
+
+      attr_accessor take_rate: Float?
+
+      def initialize: (
+        accepted: Integer,
+        declined: Integer,
+        failed: Integer,
+        kind: Dodopayments::Models::upsell_offer_kind,
+        offer_id: String,
+        open_: Integer,
+        product_id: String,
+        revenue: ::Array[Dodopayments::UpsellReportRevenue],
+        shown: Integer,
+        skipped: Integer,
+        timed_out: Integer,
+        ?condition: Dodopayments::Models::upsell_offer_condition?,
+        ?product_name: String?,
+        ?take_rate: Float?
+      ) -> void
+
+      def to_hash: -> {
+        accepted: Integer,
+        declined: Integer,
+        failed: Integer,
+        kind: Dodopayments::Models::upsell_offer_kind,
+        offer_id: String,
+        open_: Integer,
+        product_id: String,
+        revenue: ::Array[Dodopayments::UpsellReportRevenue],
+        shown: Integer,
+        skipped: Integer,
+        timed_out: Integer,
+        condition: Dodopayments::Models::upsell_offer_condition?,
+        product_name: String?,
+        take_rate: Float?
+      }
+    end
+  end
+end

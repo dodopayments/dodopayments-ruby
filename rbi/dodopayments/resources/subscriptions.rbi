@@ -14,6 +14,7 @@ module Dodopayments
           product_id: String,
           quantity: Integer,
           addons: T.nilable(T::Array[Dodopayments::AttachAddon::OrHash]),
+          allow_upsell: T.nilable(T::Boolean),
           allowed_payment_method_types:
             T.nilable(T::Array[Dodopayments::PaymentMethodTypes::OrSymbol]),
           billing_currency: T.nilable(Dodopayments::Currency::OrSymbol),
@@ -49,6 +50,12 @@ module Dodopayments
         quantity:,
         # Attach addons to this subscription
         addons: nil,
+        # If false, the customer gets no upsell offers after this purchase. The offers
+        # come from the live upsell funnel of a product in the cart. You must also set
+        # `payment_link` to true.
+        #
+        # Default is true
+        allow_upsell: nil,
         # List of payment methods allowed during checkout.
         #
         # Customers will **never** see payment methods that are **not** in this list.

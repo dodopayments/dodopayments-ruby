@@ -1,0 +1,22 @@
+module Dodopayments
+  module Models
+    type upsell_report_revenue =
+      { amount: Integer, currency: String, payments: Integer }
+
+    class UpsellReportRevenue < Dodopayments::Internal::Type::BaseModel
+      attr_accessor amount: Integer
+
+      attr_accessor currency: String
+
+      attr_accessor payments: Integer
+
+      def initialize: (
+        amount: Integer,
+        currency: String,
+        payments: Integer
+      ) -> void
+
+      def to_hash: -> { amount: Integer, currency: String, payments: Integer }
+    end
+  end
+end

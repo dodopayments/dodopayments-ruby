@@ -13,6 +13,7 @@ module Dodopayments
             ),
           product_cart: T::Array[Dodopayments::OneTimeProductCartItem::OrHash],
           adaptive_currency_fees_inclusive: T.nilable(T::Boolean),
+          allow_upsell: T.nilable(T::Boolean),
           allowed_payment_method_types:
             T.nilable(T::Array[Dodopayments::PaymentMethodTypes::OrSymbol]),
           billing_currency: T.nilable(Dodopayments::Currency::OrSymbol),
@@ -42,6 +43,12 @@ module Dodopayments
         # Whether adaptive currency fees should be included in the price (true) or added
         # on top (false). If not specified, defaults to the business-level setting.
         adaptive_currency_fees_inclusive: nil,
+        # If false, the customer gets no upsell offers after this purchase. The offers
+        # come from the live upsell funnel of a product in the cart. You must also set
+        # `payment_link` to true.
+        #
+        # Default is true
+        allow_upsell: nil,
         # List of payment methods allowed during checkout.
         #
         # Customers will **never** see payment methods that are **not** in this list.
@@ -131,6 +138,8 @@ module Dodopayments
           subscription_id: String,
           total_amount_gte: Integer,
           total_amount_lte: Integer,
+          upsell: T::Boolean,
+          upsell_journey_id: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(
           Dodopayments::Internal::DefaultPageNumberPagination[
@@ -198,6 +207,12 @@ module Dodopayments
         # Get the payments with a `total_amount` that is equal to or less than this value,
         # in the smallest unit of the payment currency.
         total_amount_lte: nil,
+        # With `true`, the list has only the payments of accepted upsell offers. With
+        # `false`, the list has only the other payments.
+        upsell: nil,
+        # Filter by the upsell journey. The list has each payment of its offers, also a
+        # failed one. It does not have the first payment of the journey.
+        upsell_journey_id: nil,
         request_options: {}
       )
       end

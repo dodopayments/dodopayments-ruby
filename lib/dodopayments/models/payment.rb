@@ -399,7 +399,15 @@ module Dodopayments
       #   @return [Time, nil]
       optional :updated_at, Time, nil?: true
 
-      # @!method initialize(accepted_policies:, billing:, brand_id:, business_id:, created_at:, currency:, customer:, digital_products_delivered:, disputes:, includes_usage:, is_multi_subscription:, is_update_payment_method:, metadata:, payment_id:, payment_provider:, refunds:, retry_attempt:, service_periods:, settlement_amount:, settlement_currency:, subscription_ids:, terms_accepted:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_holder_name: nil, card_issuing_country: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, custom_field_responses: nil, discount_id: nil, discounts: nil, error_code: nil, error_message: nil, invoice_id: nil, invoice_url: nil, payment_link: nil, payment_method: nil, payment_method_id: nil, payment_method_type: nil, product_cart: nil, refund_status: nil, settlement_fee: nil, settlement_tax: nil, status: nil, subscription_id: nil, tax: nil, terms_accepted_at: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil, updated_at: nil)
+      # @!attribute upsell_journey_id
+      #   The upsell journey, when the payment is for an upsell offer. The value is null
+      #   for each other payment, also for the first payment of the journey. Refer to
+      #   `GET /upsell-journeys/{id}`.
+      #
+      #   @return [String, nil]
+      optional :upsell_journey_id, String, nil?: true
+
+      # @!method initialize(accepted_policies:, billing:, brand_id:, business_id:, created_at:, currency:, customer:, digital_products_delivered:, disputes:, includes_usage:, is_multi_subscription:, is_update_payment_method:, metadata:, payment_id:, payment_provider:, refunds:, retry_attempt:, service_periods:, settlement_amount:, settlement_currency:, subscription_ids:, terms_accepted:, total_amount:, card_exp_month: nil, card_exp_year: nil, card_holder_name: nil, card_issuing_country: nil, card_last_four: nil, card_network: nil, card_type: nil, charge_type: nil, checkout_session_id: nil, custom_field_responses: nil, discount_id: nil, discounts: nil, error_code: nil, error_message: nil, invoice_id: nil, invoice_url: nil, payment_link: nil, payment_method: nil, payment_method_id: nil, payment_method_type: nil, product_cart: nil, refund_status: nil, settlement_fee: nil, settlement_tax: nil, status: nil, subscription_id: nil, tax: nil, terms_accepted_at: nil, three_ds_flow: nil, three_ds_status: nil, three_ds_version: nil, updated_at: nil, upsell_journey_id: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::Payment} for more details.
       #
@@ -512,6 +520,8 @@ module Dodopayments
       #   @param three_ds_version [String, nil] The 3DS protocol version, for example `2.2.0`. The value is null when the proces
       #
       #   @param updated_at [Time, nil] Timestamp when the payment was last updated
+      #
+      #   @param upsell_journey_id [String, nil] The upsell journey, when the payment is for an upsell offer. The value is null f
 
       # Which processor handled this payment. `stripe` / `adyen` for BYOP routes (the
       # merchant's own payment connector); `dodo` for everything Dodo processed itself.

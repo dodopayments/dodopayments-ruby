@@ -32,6 +32,16 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :adaptive_currency_fees_inclusive, Dodopayments::Internal::Type::Boolean, nil?: true
 
+      # @!attribute allow_upsell
+      #   If false, the customer gets no upsell offers after this purchase. The offers
+      #   come from the live upsell funnel of a product in the cart. You must also set
+      #   `payment_link` to true.
+      #
+      #   Default is true
+      #
+      #   @return [Boolean, nil]
+      optional :allow_upsell, Dodopayments::Internal::Type::Boolean, nil?: true
+
       # @!attribute allowed_payment_method_types
       #   List of payment methods allowed during checkout.
       #
@@ -144,7 +154,7 @@ module Dodopayments
       #   @return [String, nil]
       optional :tax_id, String, nil?: true
 
-      # @!method initialize(billing:, customer:, product_cart:, adaptive_currency_fees_inclusive: nil, allowed_payment_method_types: nil, billing_currency: nil, customer_business_name: nil, discount_code: nil, discount_codes: nil, force_3ds: nil, metadata: nil, payment_link: nil, payment_method_id: nil, redirect_immediately: nil, require_phone_number: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, tax_id: nil, request_options: {})
+      # @!method initialize(billing:, customer:, product_cart:, adaptive_currency_fees_inclusive: nil, allow_upsell: nil, allowed_payment_method_types: nil, billing_currency: nil, customer_business_name: nil, discount_code: nil, discount_codes: nil, force_3ds: nil, metadata: nil, payment_link: nil, payment_method_id: nil, redirect_immediately: nil, require_phone_number: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, tax_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::PaymentCreateParams} for more details.
       #
@@ -155,6 +165,8 @@ module Dodopayments
       #   @param product_cart [Array<Dodopayments::Models::OneTimeProductCartItem>] List of products in the cart. Must contain at least 1 and at most 100 items.
       #
       #   @param adaptive_currency_fees_inclusive [Boolean, nil] Whether adaptive currency fees should be included in the price (true) or added o
+      #
+      #   @param allow_upsell [Boolean, nil] If false, the customer gets no upsell offers after this purchase. The offers com
       #
       #   @param allowed_payment_method_types [Array<Symbol, Dodopayments::Models::PaymentMethodTypes>, nil] List of payment methods allowed during checkout.
       #

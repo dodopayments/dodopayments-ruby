@@ -56,7 +56,8 @@ module Dodopayments
         three_ds_flow: Dodopayments::Models::three_ds_flow?,
         three_ds_status: Dodopayments::Models::three_ds_status?,
         three_ds_version: String?,
-        updated_at: Time?
+        updated_at: Time?,
+        upsell_journey_id: String?
       }
 
     class Payment < Dodopayments::Internal::Type::BaseModel
@@ -170,6 +171,8 @@ module Dodopayments
 
       attr_accessor updated_at: Time?
 
+      attr_accessor upsell_journey_id: String?
+
       def initialize: (
         accepted_policies: ::Array[Dodopayments::AcceptedPolicy],
         billing: Dodopayments::BillingAddress,
@@ -225,7 +228,8 @@ module Dodopayments
         ?three_ds_flow: Dodopayments::Models::three_ds_flow?,
         ?three_ds_status: Dodopayments::Models::three_ds_status?,
         ?three_ds_version: String?,
-        ?updated_at: Time?
+        ?updated_at: Time?,
+        ?upsell_journey_id: String?
       ) -> void
 
       def to_hash: -> {
@@ -283,7 +287,8 @@ module Dodopayments
         three_ds_flow: Dodopayments::Models::three_ds_flow?,
         three_ds_status: Dodopayments::Models::three_ds_status?,
         three_ds_version: String?,
-        updated_at: Time?
+        updated_at: Time?,
+        upsell_journey_id: String?
       }
 
       type payment_provider = :stripe | :adyen | :dodo
