@@ -1,0 +1,32 @@
+module Dodopayments
+  module Models
+    module Disputes
+      type evidence_file_type =
+        :receipt
+        | :customer_communication
+        | :shipping_documentation
+        | :service_documentation
+        | :refund_policy
+        | :cancellation_policy
+        | :terms_of_service
+        | :access_activity_log
+        | :other
+
+      module EvidenceFileType
+        extend Dodopayments::Internal::Type::Enum
+
+        RECEIPT: :receipt
+        CUSTOMER_COMMUNICATION: :customer_communication
+        SHIPPING_DOCUMENTATION: :shipping_documentation
+        SERVICE_DOCUMENTATION: :service_documentation
+        REFUND_POLICY: :refund_policy
+        CANCELLATION_POLICY: :cancellation_policy
+        TERMS_OF_SERVICE: :terms_of_service
+        ACCESS_ACTIVITY_LOG: :access_activity_log
+        OTHER: :other
+
+        def self?.values: -> ::Array[Dodopayments::Models::Disputes::evidence_file_type]
+      end
+    end
+  end
+end

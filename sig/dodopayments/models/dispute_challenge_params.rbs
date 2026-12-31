@@ -1,0 +1,51 @@
+module Dodopayments
+  module Models
+    type dispute_challenge_params =
+      {
+        dispute_id: String,
+        files: ::Array[Dodopayments::Disputes::EvidenceFileInput]?,
+        product_service_details: String?,
+        product_type: String?,
+        reason_to_win: String?,
+        remarks: String?
+      }
+      & Dodopayments::Internal::Type::request_parameters
+
+    class DisputeChallengeParams < Dodopayments::Internal::Type::BaseModel
+      extend Dodopayments::Internal::Type::RequestParameters::Converter
+      include Dodopayments::Internal::Type::RequestParameters
+
+      attr_accessor dispute_id: String
+
+      attr_accessor files: ::Array[Dodopayments::Disputes::EvidenceFileInput]?
+
+      attr_accessor product_service_details: String?
+
+      attr_accessor product_type: String?
+
+      attr_accessor reason_to_win: String?
+
+      attr_accessor remarks: String?
+
+      def initialize: (
+        dispute_id: String,
+        ?files: ::Array[Dodopayments::Disputes::EvidenceFileInput]?,
+        ?product_service_details: String?,
+        ?product_type: String?,
+        ?reason_to_win: String?,
+        ?remarks: String?,
+        ?request_options: Dodopayments::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        dispute_id: String,
+        files: ::Array[Dodopayments::Disputes::EvidenceFileInput]?,
+        product_service_details: String?,
+        product_type: String?,
+        reason_to_win: String?,
+        remarks: String?,
+        request_options: Dodopayments::RequestOptions
+      }
+    end
+  end
+end

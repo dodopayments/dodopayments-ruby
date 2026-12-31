@@ -37,7 +37,7 @@ module Dodopayments
           {
             query: {
               page_number: @req.fetch(:query).fetch(
-                :page_number, 1
+                :page_number, 0
               ).to_i.succ
             }
           }
