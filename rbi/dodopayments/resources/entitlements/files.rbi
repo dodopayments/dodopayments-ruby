@@ -4,7 +4,8 @@ module Dodopayments
   module Resources
     class Entitlements
       class Files
-        # Detach a previously-attached file from a `digital_files` entitlement.
+        # Detach a previously-attached file from a `digital_files` entitlement. You can
+        # also use this endpoint after you delete the entitlement.
         sig do
           params(
             file_id: String,

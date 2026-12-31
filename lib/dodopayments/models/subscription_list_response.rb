@@ -152,6 +152,13 @@ module Dodopayments
       #   @return [Integer]
       required :trial_period_days, Integer
 
+      # @!attribute trial_type
+      #   The type of the trial. `none` when the subscription has no trial. An imported
+      #   subscription shows `none`.
+      #
+      #   @return [Symbol, Dodopayments::Models::TrialType]
+      required :trial_type, enum: -> { Dodopayments::TrialType }
+
       # @!attribute cancelled_at
       #   Cancelled timestamp if the subscription is cancelled
       #
@@ -242,6 +249,22 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :trial_amount, Integer, nil?: true
 
+      # @!attribute trial_end
+      #   The time when the trial ends. While the trial runs, it is equal to
+      #   `next_billing_date`. After the trial, it is the start of the first paid billing
+      #   period, and it does not change. `null` when the subscription has no trial. A
+      #   trial runs when `status` is `active` and `trial_end` is after the current time.
+      #
+      #   @return [Time, nil]
+      optional :trial_end, Time, nil?: true
+
+      # @!attribute trial_start
+      #   The time when the trial started. This is the activation time of the
+      #   subscription. `null` when the subscription has no trial.
+      #
+      #   @return [Time, nil]
+      optional :trial_start, Time, nil?: true
+
       # @!attribute usage_threshold_amount
       #   When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
       #   usage at once. Represented in the lowest denomination of the subscription
@@ -259,7 +282,7 @@ module Dodopayments
                enum: -> { Dodopayments::UsageThresholdFailureAction },
                nil?: true
 
-      # @!method initialize(billing:, billing_mode:, cancel_at_next_billing_date:, created_at:, currency:, customer:, discounts:, has_payment_method:, metadata:, next_billing_date:, on_demand:, pause_at_next_billing_date:, payment_frequency_count:, payment_frequency_interval:, previous_billing_date:, product_id:, quantity:, recurring_pre_tax_amount:, status:, subscription_id:, subscription_period_count:, subscription_period_interval:, tax_inclusive:, trial_period_days:, cancelled_at: nil, cancelled_by: nil, collection_method: nil, customer_business_name: nil, discount_cycles_remaining: nil, discount_id: nil, paused_at: nil, payment_method_id: nil, payment_terms_days: nil, product_name: nil, resumes_at: nil, scheduled_change: nil, tax_id: nil, trial_amount: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil)
+      # @!method initialize(billing:, billing_mode:, cancel_at_next_billing_date:, created_at:, currency:, customer:, discounts:, has_payment_method:, metadata:, next_billing_date:, on_demand:, pause_at_next_billing_date:, payment_frequency_count:, payment_frequency_interval:, previous_billing_date:, product_id:, quantity:, recurring_pre_tax_amount:, status:, subscription_id:, subscription_period_count:, subscription_period_interval:, tax_inclusive:, trial_period_days:, trial_type:, cancelled_at: nil, cancelled_by: nil, collection_method: nil, customer_business_name: nil, discount_cycles_remaining: nil, discount_id: nil, paused_at: nil, payment_method_id: nil, payment_terms_days: nil, product_name: nil, resumes_at: nil, scheduled_change: nil, tax_id: nil, trial_amount: nil, trial_end: nil, trial_start: nil, usage_threshold_amount: nil, usage_threshold_failure_action: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::SubscriptionListResponse} for more details.
       #
@@ -313,6 +336,8 @@ module Dodopayments
       #
       #   @param trial_period_days [Integer] Number of days in the trial period (0 if no trial)
       #
+      #   @param trial_type [Symbol, Dodopayments::Models::TrialType] The type of the trial. `none` when the subscription has no trial. An imported
+      #
       #   @param cancelled_at [Time, nil] Cancelled timestamp if the subscription is cancelled
       #
       #   @param cancelled_by [Dodopayments::Models::SubscriptionCancelledBy, nil] The caller that cancelled the subscription or scheduled its cancel.
@@ -340,6 +365,10 @@ module Dodopayments
       #   @param tax_id [String, nil] Tax identifier provided for this subscription (if applicable)
       #
       #   @param trial_amount [Integer, nil] Per-unit trial amount after discounts, snapshotted at subscription creation
+      #
+      #   @param trial_end [Time, nil] The time when the trial ends. While the trial runs, it is equal to `next_billing
+      #
+      #   @param trial_start [Time, nil] The time when the trial started. This is the activation time of the subscription
       #
       #   @param usage_threshold_amount [Integer, nil] When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
       #

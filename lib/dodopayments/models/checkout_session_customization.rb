@@ -18,6 +18,16 @@ module Dodopayments
       #   @return [String, nil]
       optional :force_language, String, nil?: true
 
+      # @!attribute google_pay_button_style
+      #   How the Google Pay button looks in a single-page checkout. `logo_only` hides the
+      #   saved cards that Google can show on the button. It does not change the payment.
+      #
+      #   Default is `standard`
+      #
+      #   @return [Symbol, Dodopayments::Models::CheckoutSessionCustomization::GooglePayButtonStyle, nil]
+      optional :google_pay_button_style,
+               enum: -> { Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle }
+
       # @!attribute payment_method_layout
       #   How a single-page checkout shows the payment methods. Set it only with
       #   `feature_flags.single_page: true`. Otherwise, Dodo Payments can ignore it or
@@ -53,6 +63,8 @@ module Dodopayments
       # @!attribute show_on_demand_tag
       #   Show on demand tag
       #
+      #   This field has no effect, because the checkout does not show the on-demand tag.
+      #
       #   Default is true
       #
       #   @return [Boolean, nil]
@@ -80,13 +92,15 @@ module Dodopayments
       #   @return [Dodopayments::Models::ThemeConfig, nil]
       optional :theme_config, -> { Dodopayments::ThemeConfig }, nil?: true
 
-      # @!method initialize(checkout_variant: nil, force_language: nil, payment_method_layout: nil, show_inline_discount_input: nil, show_non_express_payment_methods: nil, show_on_demand_tag: nil, show_order_details: nil, theme: nil, theme_config: nil)
+      # @!method initialize(checkout_variant: nil, force_language: nil, google_pay_button_style: nil, payment_method_layout: nil, show_inline_discount_input: nil, show_non_express_payment_methods: nil, show_on_demand_tag: nil, show_order_details: nil, theme: nil, theme_config: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionCustomization} for more details.
       #
       #   @param checkout_variant [Symbol, Dodopayments::Models::CheckoutSessionCustomization::CheckoutVariant] Which checkout the buyer sees. `express` always uses the single-page checkout,
       #
       #   @param force_language [String, nil] Force the checkout interface to render in a specific language (e.g. `en`, `es`)
+      #
+      #   @param google_pay_button_style [Symbol, Dodopayments::Models::CheckoutSessionCustomization::GooglePayButtonStyle] How the Google Pay button looks in a single-page checkout. `logo_only` hides the
       #
       #   @param payment_method_layout [Symbol, Dodopayments::Models::CheckoutSessionCustomization::PaymentMethodLayout, nil] How a single-page checkout shows the payment methods. Set it only with
       #
@@ -113,6 +127,22 @@ module Dodopayments
 
         STANDARD = :standard
         EXPRESS = :express
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # How the Google Pay button looks in a single-page checkout. `logo_only` hides the
+      # saved cards that Google can show on the button. It does not change the payment.
+      #
+      # Default is `standard`
+      #
+      # @see Dodopayments::Models::CheckoutSessionCustomization#google_pay_button_style
+      module GooglePayButtonStyle
+        extend Dodopayments::Internal::Type::Enum
+
+        STANDARD = :standard
+        LOGO_ONLY = :logo_only
 
         # @!method self.values
         #   @return [Array<Symbol>]

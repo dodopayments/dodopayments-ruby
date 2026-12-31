@@ -73,6 +73,7 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         subscription_period_interval: Dodopayments::TimeInterval,
         tax_inclusive: Dodopayments::Internal::Type::Boolean,
         trial_period_days: Integer,
+        trial_type: Dodopayments::TrialType,
         cancellation_comment: String | nil,
         cancellation_feedback: Dodopayments::CancellationFeedback | nil,
         cancelled_at: Time | nil,
@@ -91,6 +92,8 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         scheduled_change: Dodopayments::ScheduledPlanChange | nil,
         tax_id: String | nil,
         trial_amount: Integer | nil,
+        trial_end: Time | nil,
+        trial_start: Time | nil,
         usage_threshold_amount: Integer | nil,
         usage_threshold_failure_action: Dodopayments::UsageThresholdFailureAction | nil
       }
@@ -134,6 +137,7 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         subscription_period_interval: Dodopayments::TimeInterval,
         tax_inclusive: Dodopayments::Internal::Type::Boolean,
         trial_period_days: Integer,
+        trial_type: Dodopayments::TrialType,
         cancellation_comment: String | nil,
         cancellation_feedback: Dodopayments::CancellationFeedback | nil,
         cancelled_at: Time | nil,
@@ -152,6 +156,8 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         scheduled_change: Dodopayments::ScheduledPlanChange | nil,
         tax_id: String | nil,
         trial_amount: Integer | nil,
+        trial_end: Time | nil,
+        trial_start: Time | nil,
         usage_threshold_amount: Integer | nil,
         usage_threshold_failure_action: Dodopayments::UsageThresholdFailureAction | nil
       }
@@ -198,6 +204,7 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         subscription_period_interval: Dodopayments::TimeInterval,
         tax_inclusive: Dodopayments::Internal::Type::Boolean,
         trial_period_days: Integer,
+        trial_type: Dodopayments::TrialType,
         cancelled_at: Time | nil,
         cancelled_by: Dodopayments::SubscriptionCancelledBy | nil,
         collection_method: Dodopayments::CollectionMethod | nil,
@@ -212,6 +219,8 @@ class Dodopayments::Test::Resources::SubscriptionsTest < Dodopayments::Test::Res
         scheduled_change: Dodopayments::ScheduledPlanChange | nil,
         tax_id: String | nil,
         trial_amount: Integer | nil,
+        trial_end: Time | nil,
+        trial_start: Time | nil,
         usage_threshold_amount: Integer | nil,
         usage_threshold_failure_action: Dodopayments::UsageThresholdFailureAction | nil
       }

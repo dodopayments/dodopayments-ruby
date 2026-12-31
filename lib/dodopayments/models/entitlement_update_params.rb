@@ -13,6 +13,7 @@ module Dodopayments
       required :id, String
 
       # @!attribute description
+      #   Send `null` to clear the description. Leave the field out to keep it.
       #
       #   @return [String, nil]
       optional :description, String, nil?: true
@@ -47,7 +48,7 @@ module Dodopayments
       #
       #   @param id [String]
       #
-      #   @param description [String, nil]
+      #   @param description [String, nil] Send `null` to clear the description. Leave the field out to keep it.
       #
       #   @param integration_config [Dodopayments::Models::IntegrationConfig::FeatureFlagConfig, Dodopayments::Models::IntegrationConfig::GitHubConfig, Dodopayments::Models::IntegrationConfig::DiscordConfig, Dodopayments::Models::IntegrationConfig::TelegramConfig, Dodopayments::Models::IntegrationConfig::FigmaConfig, Dodopayments::Models::IntegrationConfig::FramerConfig, Dodopayments::Models::IntegrationConfig::NotionConfig, Dodopayments::Models::IntegrationConfig::DigitalFilesConfig, Dodopayments::Models::IntegrationConfig::LicenseKeyConfig, nil] Integration-specific configuration supplied when creating or updating
       #
