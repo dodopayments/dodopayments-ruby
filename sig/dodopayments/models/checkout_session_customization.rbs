@@ -4,6 +4,7 @@ module Dodopayments
       {
         checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant,
         force_language: String?,
+        google_pay_button_style: Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style,
         payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?,
         show_inline_discount_input: bool,
         show_non_express_payment_methods: bool,
@@ -21,6 +22,12 @@ module Dodopayments
       ) -> Dodopayments::Models::CheckoutSessionCustomization::checkout_variant
 
       attr_accessor force_language: String?
+
+      attr_reader google_pay_button_style: Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style?
+
+      def google_pay_button_style=: (
+        Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style
+      ) -> Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style
 
       attr_accessor payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?
 
@@ -47,6 +54,7 @@ module Dodopayments
       def initialize: (
         ?checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant,
         ?force_language: String?,
+        ?google_pay_button_style: Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style,
         ?payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?,
         ?show_inline_discount_input: bool,
         ?show_non_express_payment_methods: bool,
@@ -59,6 +67,7 @@ module Dodopayments
       def to_hash: -> {
         checkout_variant: Dodopayments::Models::CheckoutSessionCustomization::checkout_variant,
         force_language: String?,
+        google_pay_button_style: Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style,
         payment_method_layout: Dodopayments::Models::CheckoutSessionCustomization::payment_method_layout?,
         show_inline_discount_input: bool,
         show_non_express_payment_methods: bool,
@@ -77,6 +86,17 @@ module Dodopayments
         EXPRESS: :express
 
         def self?.values: -> ::Array[Dodopayments::Models::CheckoutSessionCustomization::checkout_variant]
+      end
+
+      type google_pay_button_style = :standard | :logo_only
+
+      module GooglePayButtonStyle
+        extend Dodopayments::Internal::Type::Enum
+
+        STANDARD: :standard
+        LOGO_ONLY: :logo_only
+
+        def self?.values: -> ::Array[Dodopayments::Models::CheckoutSessionCustomization::google_pay_button_style]
       end
 
       type payment_method_layout = :accordion | :tabs

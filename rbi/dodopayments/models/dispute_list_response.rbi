@@ -59,9 +59,33 @@ module Dodopayments
       sig { returns(Time) }
       attr_accessor :respond_by
 
+      # The email of the customer who filed the dispute. Null when the dispute has no
+      # customer.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :customer_email
+
+      # The last save of the draft evidence of the merchant. Null when the dispute has
+      # no draft.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :draft_updated_at
+
       # Whether the dispute was resolved by Rapid Dispute Resolution
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :is_resolved_by_rdr
+
+      # The card network that has the reason code in its code list, for example `visa`
+      # or `upi`. If no list has the code, this is the network of the payment.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :network
+
+      # The reason code that the card network gave to the dispute, for example `10.4`.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :network_reason_code
+
+      # A short name for the dispute reason, for example "Fraud: card-absent
+      # transaction".
+      sig { returns(T.nilable(String)) }
+      attr_accessor :reason_title
 
       sig do
         params(
@@ -76,7 +100,12 @@ module Dodopayments
           payment_provider:
             Dodopayments::Models::DisputeListResponse::PaymentProvider::OrSymbol,
           respond_by: Time,
-          is_resolved_by_rdr: T.nilable(T::Boolean)
+          customer_email: T.nilable(String),
+          draft_updated_at: T.nilable(Time),
+          is_resolved_by_rdr: T.nilable(T::Boolean),
+          network: T.nilable(String),
+          network_reason_code: T.nilable(String),
+          reason_title: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -104,8 +133,22 @@ module Dodopayments
         # The time by which the merchant must respond to the dispute, in UTC. An open
         # dispute that has no response by this time is accepted.
         respond_by:,
+        # The email of the customer who filed the dispute. Null when the dispute has no
+        # customer.
+        customer_email: nil,
+        # The last save of the draft evidence of the merchant. Null when the dispute has
+        # no draft.
+        draft_updated_at: nil,
         # Whether the dispute was resolved by Rapid Dispute Resolution
-        is_resolved_by_rdr: nil
+        is_resolved_by_rdr: nil,
+        # The card network that has the reason code in its code list, for example `visa`
+        # or `upi`. If no list has the code, this is the network of the payment.
+        network: nil,
+        # The reason code that the card network gave to the dispute, for example `10.4`.
+        network_reason_code: nil,
+        # A short name for the dispute reason, for example "Fraud: card-absent
+        # transaction".
+        reason_title: nil
       )
       end
 
@@ -123,7 +166,12 @@ module Dodopayments
             payment_provider:
               Dodopayments::Models::DisputeListResponse::PaymentProvider::TaggedSymbol,
             respond_by: Time,
-            is_resolved_by_rdr: T.nilable(T::Boolean)
+            customer_email: T.nilable(String),
+            draft_updated_at: T.nilable(Time),
+            is_resolved_by_rdr: T.nilable(T::Boolean),
+            network: T.nilable(String),
+            network_reason_code: T.nilable(String),
+            reason_title: T.nilable(String)
           }
         )
       end

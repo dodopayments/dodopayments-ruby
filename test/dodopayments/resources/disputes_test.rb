@@ -25,9 +25,13 @@ class Dodopayments::Test::Resources::DisputesTest < Dodopayments::Test::Resource
         payment_id: String,
         payment_provider: Dodopayments::GetDispute::PaymentProvider,
         respond_by: Time,
+        draft_updated_at: Time | nil,
         fee: Dodopayments::FeeAmount | nil,
         is_resolved_by_rdr: Dodopayments::Internal::Type::Boolean | nil,
+        network: String | nil,
+        network_reason_code: String | nil,
         reason: String | nil,
+        reason_title: String | nil,
         remarks: String | nil,
         terms_accepted_at: Time | nil
       }
@@ -60,7 +64,12 @@ class Dodopayments::Test::Resources::DisputesTest < Dodopayments::Test::Resource
         payment_id: String,
         payment_provider: Dodopayments::Models::DisputeListResponse::PaymentProvider,
         respond_by: Time,
-        is_resolved_by_rdr: Dodopayments::Internal::Type::Boolean | nil
+        customer_email: String | nil,
+        draft_updated_at: Time | nil,
+        is_resolved_by_rdr: Dodopayments::Internal::Type::Boolean | nil,
+        network: String | nil,
+        network_reason_code: String | nil,
+        reason_title: String | nil
       }
     end
   end
@@ -87,9 +96,13 @@ class Dodopayments::Test::Resources::DisputesTest < Dodopayments::Test::Resource
         payment_id: String,
         payment_provider: Dodopayments::GetDispute::PaymentProvider,
         respond_by: Time,
+        draft_updated_at: Time | nil,
         fee: Dodopayments::FeeAmount | nil,
         is_resolved_by_rdr: Dodopayments::Internal::Type::Boolean | nil,
+        network: String | nil,
+        network_reason_code: String | nil,
         reason: String | nil,
+        reason_title: String | nil,
         remarks: String | nil,
         terms_accepted_at: Time | nil
       }
@@ -118,9 +131,13 @@ class Dodopayments::Test::Resources::DisputesTest < Dodopayments::Test::Resource
         payment_id: String,
         payment_provider: Dodopayments::GetDispute::PaymentProvider,
         respond_by: Time,
+        draft_updated_at: Time | nil,
         fee: Dodopayments::FeeAmount | nil,
         is_resolved_by_rdr: Dodopayments::Internal::Type::Boolean | nil,
+        network: String | nil,
+        network_reason_code: String | nil,
         reason: String | nil,
+        reason_title: String | nil,
         remarks: String | nil,
         terms_accepted_at: Time | nil
       }

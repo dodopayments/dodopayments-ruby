@@ -1085,6 +1085,31 @@ module Dodopayments
             :fee_credit,
             Dodopayments::BalanceRetrieveLedgerParams::EventType::TaggedSymbol
           )
+        CONNECTED_ACCOUNT_TRANSFER =
+          T.let(
+            :connected_account_transfer,
+            Dodopayments::BalanceRetrieveLedgerParams::EventType::TaggedSymbol
+          )
+        CONNECTED_ACCOUNT_TRANSFER_REVERSAL =
+          T.let(
+            :connected_account_transfer_reversal,
+            Dodopayments::BalanceRetrieveLedgerParams::EventType::TaggedSymbol
+          )
+        CONNECTED_ACCOUNT_FEE =
+          T.let(
+            :connected_account_fee,
+            Dodopayments::BalanceRetrieveLedgerParams::EventType::TaggedSymbol
+          )
+        CONNECTED_ACCOUNT_FEE_REVERSAL =
+          T.let(
+            :connected_account_fee_reversal,
+            Dodopayments::BalanceRetrieveLedgerParams::EventType::TaggedSymbol
+          )
+        CONNECTED_ACCOUNT_ONBOARDING_FEE =
+          T.let(
+            :connected_account_onboarding_fee,
+            Dodopayments::BalanceRetrieveLedgerParams::EventType::TaggedSymbol
+          )
 
         sig do
           override.returns(

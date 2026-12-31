@@ -26,6 +26,7 @@ module Dodopayments
         subscription_period_interval: Dodopayments::Models::time_interval,
         tax_inclusive: bool,
         trial_period_days: Integer,
+        trial_type: Dodopayments::Models::trial_type,
         cancelled_at: Time?,
         cancelled_by: Dodopayments::SubscriptionCancelledBy?,
         collection_method: Dodopayments::Models::collection_method?,
@@ -40,6 +41,8 @@ module Dodopayments
         scheduled_change: Dodopayments::ScheduledPlanChange?,
         tax_id: String?,
         trial_amount: Integer?,
+        trial_end: Time?,
+        trial_start: Time?,
         usage_threshold_amount: Integer?,
         usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       }
@@ -93,6 +96,8 @@ module Dodopayments
 
       attr_accessor trial_period_days: Integer
 
+      attr_accessor trial_type: Dodopayments::Models::trial_type
+
       attr_accessor cancelled_at: Time?
 
       attr_accessor cancelled_by: Dodopayments::SubscriptionCancelledBy?
@@ -120,6 +125,10 @@ module Dodopayments
       attr_accessor tax_id: String?
 
       attr_accessor trial_amount: Integer?
+
+      attr_accessor trial_end: Time?
+
+      attr_accessor trial_start: Time?
 
       attr_accessor usage_threshold_amount: Integer?
 
@@ -150,6 +159,7 @@ module Dodopayments
         subscription_period_interval: Dodopayments::Models::time_interval,
         tax_inclusive: bool,
         trial_period_days: Integer,
+        trial_type: Dodopayments::Models::trial_type,
         ?cancelled_at: Time?,
         ?cancelled_by: Dodopayments::SubscriptionCancelledBy?,
         ?collection_method: Dodopayments::Models::collection_method?,
@@ -164,6 +174,8 @@ module Dodopayments
         ?scheduled_change: Dodopayments::ScheduledPlanChange?,
         ?tax_id: String?,
         ?trial_amount: Integer?,
+        ?trial_end: Time?,
+        ?trial_start: Time?,
         ?usage_threshold_amount: Integer?,
         ?usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       ) -> void
@@ -193,6 +205,7 @@ module Dodopayments
         subscription_period_interval: Dodopayments::Models::time_interval,
         tax_inclusive: bool,
         trial_period_days: Integer,
+        trial_type: Dodopayments::Models::trial_type,
         cancelled_at: Time?,
         cancelled_by: Dodopayments::SubscriptionCancelledBy?,
         collection_method: Dodopayments::Models::collection_method?,
@@ -207,6 +220,8 @@ module Dodopayments
         scheduled_change: Dodopayments::ScheduledPlanChange?,
         tax_id: String?,
         trial_amount: Integer?,
+        trial_end: Time?,
+        trial_start: Time?,
         usage_threshold_amount: Integer?,
         usage_threshold_failure_action: Dodopayments::Models::usage_threshold_failure_action?
       }

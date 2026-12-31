@@ -269,6 +269,11 @@ module Dodopayments
             :system,
             Dodopayments::SecurityHistoryListParams::ActorType::TaggedSymbol
           )
+        CONNECTED_ACCOUNT =
+          T.let(
+            :connected_account,
+            Dodopayments::SecurityHistoryListParams::ActorType::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -357,6 +362,11 @@ module Dodopayments
         SYSTEM =
           T.let(
             :system,
+            Dodopayments::SecurityHistoryListParams::Surface::TaggedSymbol
+          )
+        CONNECTED_ACCOUNT_PORTAL =
+          T.let(
+            :connected_account_portal,
             Dodopayments::SecurityHistoryListParams::Surface::TaggedSymbol
           )
 

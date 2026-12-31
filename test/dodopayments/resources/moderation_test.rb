@@ -14,6 +14,7 @@ class Dodopayments::Test::Resources::ModerationTest < Dodopayments::Test::Resour
       response => {
         daily: ^(Dodopayments::Internal::Type::ArrayOf[Dodopayments::Models::ModerationRetrieveUsageResponse::Daily]),
         screens_to_next_block: Integer,
+        test_screens: Dodopayments::Models::ModerationRetrieveUsageResponse::TestScreens | nil,
         unbilled_screens: Integer
       }
     end
@@ -32,6 +33,7 @@ class Dodopayments::Test::Resources::ModerationTest < Dodopayments::Test::Resour
         compound_triggered: Dodopayments::Internal::Type::Boolean,
         decision: Dodopayments::ModerationDecision,
         latency_ms: Integer,
+        mock: Dodopayments::Internal::Type::Boolean,
         normalized_applied: Dodopayments::Internal::Type::Boolean,
         notes: ^(Dodopayments::Internal::Type::ArrayOf[String]),
         passes: Integer,
