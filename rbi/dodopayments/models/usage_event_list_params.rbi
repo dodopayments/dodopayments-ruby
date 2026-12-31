@@ -52,7 +52,7 @@ module Dodopayments
       sig { params(page_number: Integer).void }
       attr_writer :page_number
 
-      # Number of events to return per page (default: 10)
+      # Number of events to return per page (default: 10, max: 1000)
       sig { returns(T.nilable(Integer)) }
       attr_reader :page_size
 
@@ -93,7 +93,7 @@ module Dodopayments
         meter_id: nil,
         # Page number (0-based, default: 0)
         page_number: nil,
-        # Number of events to return per page (default: 10)
+        # Number of events to return per page (default: 10, max: 1000)
         page_size: nil,
         # Filter events created after this timestamp (default: 30 days before `end`, or
         # before 5 minutes after now when `end` is later)

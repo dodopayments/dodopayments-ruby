@@ -675,6 +675,8 @@ module Dodopayments
 
   class TranslationsListResponse = Dodopayments::Models::TranslationsListResponse
 
+  module TrialType = Dodopayments::Models::TrialType
+
   module UnsafeUnwrapWebhookEvent = Dodopayments::Models::UnsafeUnwrapWebhookEvent
 
   module UnwrapWebhookEvent = Dodopayments::Models::UnwrapWebhookEvent

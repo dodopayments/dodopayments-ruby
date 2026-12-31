@@ -413,6 +413,11 @@ module Dodopayments
         | :scheme_fee
         | :opening_balance
         | :fee_credit
+        | :connected_account_transfer
+        | :connected_account_transfer_reversal
+        | :connected_account_fee
+        | :connected_account_fee_reversal
+        | :connected_account_onboarding_fee
 
       module EventType
         extend Dodopayments::Internal::Type::Enum
@@ -453,6 +458,11 @@ module Dodopayments
         SCHEME_FEE: :scheme_fee
         OPENING_BALANCE: :opening_balance
         FEE_CREDIT: :fee_credit
+        CONNECTED_ACCOUNT_TRANSFER: :connected_account_transfer
+        CONNECTED_ACCOUNT_TRANSFER_REVERSAL: :connected_account_transfer_reversal
+        CONNECTED_ACCOUNT_FEE: :connected_account_fee
+        CONNECTED_ACCOUNT_FEE_REVERSAL: :connected_account_fee_reversal
+        CONNECTED_ACCOUNT_ONBOARDING_FEE: :connected_account_onboarding_fee
 
         def self?.values: -> ::Array[Dodopayments::Models::BalanceRetrieveLedgerParams::event_type]
       end

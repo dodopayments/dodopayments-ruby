@@ -27,21 +27,40 @@ module Dodopayments
         )
       end
 
-      # @overload list(created_at_gte: nil, created_at_lte: nil, customer_id: nil, dispute_stage: nil, dispute_status: nil, page_number: nil, page_size: nil, request_options: {})
+      # Some parameter documentations has been truncated, see
+      # {Dodopayments::Models::DisputeListParams} for more details.
+      #
+      # @overload list(amount_gte: nil, amount_lte: nil, billing_country: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, dispute_stage: nil, dispute_stages: nil, dispute_status: nil, dispute_statuses: nil, page_number: nil, page_size: nil, sort_by: nil, sort_order: nil, request_options: {})
+      #
+      # @param amount_gte [Integer] Get the disputes with an `amount` that is equal to or more than this value, in t
+      #
+      # @param amount_lte [Integer] Get the disputes with an `amount` that is equal to or less than this value, in t
+      #
+      # @param billing_country [Array<Symbol, Dodopayments::Models::DisputeListParams::BillingCountry>] Filter by the billing country of the disputed payment. Each dispute in the list
       #
       # @param created_at_gte [Time] Get events after this created time
       #
       # @param created_at_lte [Time] Get events created before this time
       #
+      # @param currency [Symbol, Dodopayments::Models::DisputeListParams::Currency] Filter by the currency of the disputed amount.
+      #
       # @param customer_id [String] Filter by customer_id
       #
       # @param dispute_stage [Symbol, Dodopayments::Models::DisputeListParams::DisputeStage] Filter by dispute stage
       #
+      # @param dispute_stages [Array<Symbol, Dodopayments::Models::DisputeStage>] Filter by more than one stage. Each dispute in the list has one of these stages.
+      #
       # @param dispute_status [Symbol, Dodopayments::Models::DisputeListParams::DisputeStatus] Filter by dispute status
+      #
+      # @param dispute_statuses [Array<Symbol, Dodopayments::Models::DisputeStatus>] Filter by more than one status. Each dispute in the list has one of these status
       #
       # @param page_number [Integer] Page number default is 0
       #
       # @param page_size [Integer] Page size default is 10 max is 100
+      #
+      # @param sort_by [Symbol, Dodopayments::Models::DisputeListParams::SortBy] The column that sets the order. The default is `created_at`. With `respond_by`,
+      #
+      # @param sort_order [Symbol, Dodopayments::Models::DisputeListParams::SortOrder] The sort direction. The default is `desc`.
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #
