@@ -8,7 +8,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::PaymentCreateParams} for more details.
       #
-      # @overload create(billing:, customer:, product_cart:, adaptive_currency_fees_inclusive: nil, allowed_payment_method_types: nil, billing_currency: nil, customer_business_name: nil, discount_code: nil, discount_codes: nil, force_3ds: nil, metadata: nil, payment_link: nil, payment_method_id: nil, redirect_immediately: nil, require_phone_number: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, tax_id: nil, request_options: {})
+      # @overload create(billing:, customer:, product_cart:, adaptive_currency_fees_inclusive: nil, allow_upsell: nil, allowed_payment_method_types: nil, billing_currency: nil, customer_business_name: nil, discount_code: nil, discount_codes: nil, force_3ds: nil, metadata: nil, payment_link: nil, payment_method_id: nil, redirect_immediately: nil, require_phone_number: nil, return_url: nil, short_link: nil, show_saved_payment_methods: nil, tax_id: nil, request_options: {})
       #
       # @param billing [Dodopayments::Models::BillingAddress] Billing address details for the payment
       #
@@ -17,6 +17,8 @@ module Dodopayments
       # @param product_cart [Array<Dodopayments::Models::OneTimeProductCartItem>] List of products in the cart. Must contain at least 1 and at most 100 items.
       #
       # @param adaptive_currency_fees_inclusive [Boolean, nil] Whether adaptive currency fees should be included in the price (true) or added o
+      #
+      # @param allow_upsell [Boolean, nil] If false, the customer gets no upsell offers after this purchase. The offers com
       #
       # @param allowed_payment_method_types [Array<Symbol, Dodopayments::Models::PaymentMethodTypes>, nil] List of payment methods allowed during checkout.
       #
@@ -85,7 +87,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::PaymentListParams} for more details.
       #
-      # @overload list(billing_country: nil, brand_id: nil, card_network: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, has_dispute: nil, has_refund: nil, page_number: nil, page_size: nil, payment_method_type: nil, product_id: nil, q: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, subscription_id: nil, total_amount_gte: nil, total_amount_lte: nil, request_options: {})
+      # @overload list(billing_country: nil, brand_id: nil, card_network: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, has_dispute: nil, has_refund: nil, page_number: nil, page_size: nil, payment_method_type: nil, product_id: nil, q: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, subscription_id: nil, total_amount_gte: nil, total_amount_lte: nil, upsell: nil, upsell_journey_id: nil, request_options: {})
       #
       # @param billing_country [Array<Symbol, Dodopayments::Models::PaymentListParams::BillingCountry>] Filter by the billing country. Each payment in the list has one of these countri
       #
@@ -128,6 +130,10 @@ module Dodopayments
       # @param total_amount_gte [Integer] Get the payments with a `total_amount` that is equal to or more than this value,
       #
       # @param total_amount_lte [Integer] Get the payments with a `total_amount` that is equal to or less than this value,
+      #
+      # @param upsell [Boolean] With `true`, the list has only the payments of accepted upsell offers.
+      #
+      # @param upsell_journey_id [String] Filter by the upsell journey. The list has each payment of its offers, also a fa
       #
       # @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}, nil]
       #

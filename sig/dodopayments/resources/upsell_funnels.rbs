@@ -1,0 +1,71 @@
+module Dodopayments
+  module Resources
+    class UpsellFunnels
+      def create: (
+        name: String,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def retrieve: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def update: (
+        String id,
+        name: String,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def list: (
+        ?page_number: Integer,
+        ?page_size: Integer,
+        ?status: Dodopayments::Models::upsell_funnel_status,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::UpsellFunnelListItem]
+
+      def archive: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def publish: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def restore: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def retrieve_product_options: (
+        ?upgrade_from: String,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellProductOptions
+
+      def retrieve_report: (
+        String id,
+        ?from: Time,
+        ?to: Time,
+        ?version: Integer,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellReport
+
+      def unpublish: (
+        String id,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def update_draft: (
+        String id,
+        offers: ::Array[Dodopayments::UpsellDraftOffer],
+        triggers: ::Array[Dodopayments::UpsellFunnelTrigger],
+        ?first_offer: String?,
+        ?request_options: Dodopayments::request_opts
+      ) -> Dodopayments::UpsellFunnel
+
+      def initialize: (client: Dodopayments::Client) -> void
+    end
+  end
+end

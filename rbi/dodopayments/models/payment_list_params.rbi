@@ -211,6 +211,22 @@ module Dodopayments
       sig { params(total_amount_lte: Integer).void }
       attr_writer :total_amount_lte
 
+      # With `true`, the list has only the payments of accepted upsell offers. With
+      # `false`, the list has only the other payments.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :upsell
+
+      sig { params(upsell: T::Boolean).void }
+      attr_writer :upsell
+
+      # Filter by the upsell journey. The list has each payment of its offers, also a
+      # failed one. It does not have the first payment of the journey.
+      sig { returns(T.nilable(String)) }
+      attr_reader :upsell_journey_id
+
+      sig { params(upsell_journey_id: String).void }
+      attr_writer :upsell_journey_id
+
       sig do
         params(
           billing_country:
@@ -235,6 +251,8 @@ module Dodopayments
           subscription_id: String,
           total_amount_gte: Integer,
           total_amount_lte: Integer,
+          upsell: T::Boolean,
+          upsell_journey_id: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -298,6 +316,12 @@ module Dodopayments
         # Get the payments with a `total_amount` that is equal to or less than this value,
         # in the smallest unit of the payment currency.
         total_amount_lte: nil,
+        # With `true`, the list has only the payments of accepted upsell offers. With
+        # `false`, the list has only the other payments.
+        upsell: nil,
+        # Filter by the upsell journey. The list has each payment of its offers, also a
+        # failed one. It does not have the first payment of the journey.
+        upsell_journey_id: nil,
         request_options: {}
       )
       end
@@ -329,6 +353,8 @@ module Dodopayments
             subscription_id: String,
             total_amount_gte: Integer,
             total_amount_lte: Integer,
+            upsell: T::Boolean,
+            upsell_journey_id: String,
             request_options: Dodopayments::RequestOptions
           }
         )

@@ -35,7 +35,8 @@ module Dodopayments
         subscription_id: String?,
         three_ds_flow: Dodopayments::Models::three_ds_flow?,
         three_ds_status: Dodopayments::Models::three_ds_status?,
-        three_ds_version: String?
+        three_ds_version: String?,
+        upsell_journey_id: String?
       }
 
     class PaymentListResponse < Dodopayments::Internal::Type::BaseModel
@@ -107,6 +108,8 @@ module Dodopayments
 
       attr_accessor three_ds_version: String?
 
+      attr_accessor upsell_journey_id: String?
+
       def initialize: (
         billing_country: Dodopayments::Models::country_code,
         brand_id: String,
@@ -141,7 +144,8 @@ module Dodopayments
         ?subscription_id: String?,
         ?three_ds_flow: Dodopayments::Models::three_ds_flow?,
         ?three_ds_status: Dodopayments::Models::three_ds_status?,
-        ?three_ds_version: String?
+        ?three_ds_version: String?,
+        ?upsell_journey_id: String?
       ) -> void
 
       def to_hash: -> {
@@ -178,7 +182,8 @@ module Dodopayments
         subscription_id: String?,
         three_ds_flow: Dodopayments::Models::three_ds_flow?,
         three_ds_status: Dodopayments::Models::three_ds_status?,
-        three_ds_version: String?
+        three_ds_version: String?,
+        upsell_journey_id: String?
       }
 
       type payment_provider = :stripe | :adyen | :dodo

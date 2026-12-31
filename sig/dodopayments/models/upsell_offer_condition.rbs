@@ -1,0 +1,94 @@
+module Dodopayments
+  module Models
+    type upsell_offer_condition =
+      Dodopayments::UpsellOfferCondition::OneClickAvailable
+      | Dodopayments::UpsellOfferCondition::CountryIn
+      | Dodopayments::UpsellOfferCondition::ProductBoughtIn
+
+    module UpsellOfferCondition
+      extend Dodopayments::Internal::Type::Union
+
+      type one_click_available = { kind: :one_click_available, params: top }
+
+      class OneClickAvailable < Dodopayments::Internal::Type::BaseModel
+        attr_accessor kind: :one_click_available
+
+        attr_accessor params: top
+
+        def initialize: (params: top, ?kind: :one_click_available) -> void
+
+        def to_hash: -> { kind: :one_click_available, params: top }
+      end
+
+      type country_in =
+        {
+          kind: :country_in,
+          params: Dodopayments::UpsellOfferCondition::CountryIn::Params
+        }
+
+      class CountryIn < Dodopayments::Internal::Type::BaseModel
+        attr_accessor kind: :country_in
+
+        attr_accessor params: Dodopayments::UpsellOfferCondition::CountryIn::Params
+
+        def initialize: (
+          params: Dodopayments::UpsellOfferCondition::CountryIn::Params,
+          ?kind: :country_in
+        ) -> void
+
+        def to_hash: -> {
+          kind: :country_in,
+          params: Dodopayments::UpsellOfferCondition::CountryIn::Params
+        }
+
+        type params = { countries: ::Array[Dodopayments::Models::country_code] }
+
+        class Params < Dodopayments::Internal::Type::BaseModel
+          attr_accessor countries: ::Array[Dodopayments::Models::country_code]
+
+          def initialize: (
+            countries: ::Array[Dodopayments::Models::country_code]
+          ) -> void
+
+          def to_hash: -> {
+            countries: ::Array[Dodopayments::Models::country_code]
+          }
+        end
+      end
+
+      type product_bought_in =
+        {
+          kind: :product_bought_in,
+          params: Dodopayments::UpsellOfferCondition::ProductBoughtIn::Params
+        }
+
+      class ProductBoughtIn < Dodopayments::Internal::Type::BaseModel
+        attr_accessor kind: :product_bought_in
+
+        attr_accessor params: Dodopayments::UpsellOfferCondition::ProductBoughtIn::Params
+
+        def initialize: (
+          params: Dodopayments::UpsellOfferCondition::ProductBoughtIn::Params,
+          ?kind: :product_bought_in
+        ) -> void
+
+        def to_hash: -> {
+          kind: :product_bought_in,
+          params: Dodopayments::UpsellOfferCondition::ProductBoughtIn::Params
+        }
+
+        type params = { product_ids: ::Array[String] }
+
+        class Params < Dodopayments::Internal::Type::BaseModel
+          attr_accessor product_ids: ::Array[String]
+
+          def initialize: (product_ids: ::Array[String]) -> void
+
+          def to_hash: -> { product_ids: ::Array[String] }
+        end
+      end
+
+      def self?.variants: -> ::Array[Dodopayments::Models::upsell_offer_condition]
+    end
+  end
+end

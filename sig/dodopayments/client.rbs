@@ -49,6 +49,10 @@ module Dodopayments
 
     attr_reader discounts: Dodopayments::Resources::Discounts
 
+    attr_reader upsell_funnels: Dodopayments::Resources::UpsellFunnels
+
+    attr_reader upsell_journeys: Dodopayments::Resources::UpsellJourneys
+
     attr_reader addons: Dodopayments::Resources::Addons
 
     attr_reader brands: Dodopayments::Resources::Brands

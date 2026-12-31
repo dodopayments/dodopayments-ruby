@@ -1,0 +1,22 @@
+module Dodopayments
+  module Models
+    type upsell_funnel_trigger =
+      { ref_id: String, scope: Dodopayments::Models::upsell_trigger_scope }
+
+    class UpsellFunnelTrigger < Dodopayments::Internal::Type::BaseModel
+      attr_accessor ref_id: String
+
+      attr_accessor scope: Dodopayments::Models::upsell_trigger_scope
+
+      def initialize: (
+        ref_id: String,
+        scope: Dodopayments::Models::upsell_trigger_scope
+      ) -> void
+
+      def to_hash: -> {
+        ref_id: String,
+        scope: Dodopayments::Models::upsell_trigger_scope
+      }
+    end
+  end
+end

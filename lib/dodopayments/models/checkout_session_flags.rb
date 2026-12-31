@@ -99,6 +99,16 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :allow_tax_id, Dodopayments::Internal::Type::Boolean
 
+      # @!attribute allow_upsell
+      #   If false, the customer gets no upsell offers after this purchase.
+      #
+      #   The offers come from the live upsell funnel of a product in the cart.
+      #
+      #   Default is true
+      #
+      #   @return [Boolean, nil]
+      optional :allow_upsell, Dodopayments::Internal::Type::Boolean
+
       # @!attribute always_create_new_customer
       #   Set to true if a new customer object should be created. By default email is used
       #   to find an existing customer to attach the session to
@@ -178,7 +188,7 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :single_page, Dodopayments::Internal::Type::Boolean
 
-      # @!method initialize(allow_currency_selection: nil, allow_customer_editing_business_name: nil, allow_customer_editing_city: nil, allow_customer_editing_country: nil, allow_customer_editing_email: nil, allow_customer_editing_name: nil, allow_customer_editing_state: nil, allow_customer_editing_street: nil, allow_customer_editing_tax_id: nil, allow_customer_editing_zipcode: nil, allow_discount_code: nil, allow_editing_addons: nil, allow_phone_number_collection: nil, allow_tax_id: nil, always_create_new_customer: nil, redirect_immediately: nil, require_cardholder_name: nil, require_phone_number: nil, require_tax_id: nil, require_terms_acceptance: nil, single_page: nil)
+      # @!method initialize(allow_currency_selection: nil, allow_customer_editing_business_name: nil, allow_customer_editing_city: nil, allow_customer_editing_country: nil, allow_customer_editing_email: nil, allow_customer_editing_name: nil, allow_customer_editing_state: nil, allow_customer_editing_street: nil, allow_customer_editing_tax_id: nil, allow_customer_editing_zipcode: nil, allow_discount_code: nil, allow_editing_addons: nil, allow_phone_number_collection: nil, allow_tax_id: nil, allow_upsell: nil, always_create_new_customer: nil, redirect_immediately: nil, require_cardholder_name: nil, require_phone_number: nil, require_tax_id: nil, require_terms_acceptance: nil, single_page: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::CheckoutSessionFlags} for more details.
       #
@@ -209,6 +219,8 @@ module Dodopayments
       #   @param allow_phone_number_collection [Boolean] If phone number is collected from customer, set it to rue
       #
       #   @param allow_tax_id [Boolean] If the customer is allowed to add tax id, set it to true
+      #
+      #   @param allow_upsell [Boolean] If false, the customer gets no upsell offers after this purchase.
       #
       #   @param always_create_new_customer [Boolean] Set to true if a new customer object should be created.
       #

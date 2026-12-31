@@ -1,0 +1,42 @@
+module Dodopayments
+  module Models
+    type upsell_funnel_retrieve_report_params =
+      { id: String, from: Time, to: Time, version: Integer }
+      & Dodopayments::Internal::Type::request_parameters
+
+    class UpsellFunnelRetrieveReportParams < Dodopayments::Internal::Type::BaseModel
+      extend Dodopayments::Internal::Type::RequestParameters::Converter
+      include Dodopayments::Internal::Type::RequestParameters
+
+      attr_accessor id: String
+
+      attr_reader from: Time?
+
+      def from=: (Time) -> Time
+
+      attr_reader to: Time?
+
+      def to=: (Time) -> Time
+
+      attr_reader version: Integer?
+
+      def version=: (Integer) -> Integer
+
+      def initialize: (
+        id: String,
+        ?from: Time,
+        ?to: Time,
+        ?version: Integer,
+        ?request_options: Dodopayments::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        from: Time,
+        to: Time,
+        version: Integer,
+        request_options: Dodopayments::RequestOptions
+      }
+    end
+  end
+end

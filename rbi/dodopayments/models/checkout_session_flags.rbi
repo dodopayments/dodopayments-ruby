@@ -121,6 +121,17 @@ module Dodopayments
       sig { params(allow_tax_id: T::Boolean).void }
       attr_writer :allow_tax_id
 
+      # If false, the customer gets no upsell offers after this purchase.
+      #
+      # The offers come from the live upsell funnel of a product in the cart.
+      #
+      # Default is true
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :allow_upsell
+
+      sig { params(allow_upsell: T::Boolean).void }
+      attr_writer :allow_upsell
+
       # Set to true if a new customer object should be created. By default email is used
       # to find an existing customer to attach the session to
       #
@@ -223,6 +234,7 @@ module Dodopayments
           allow_editing_addons: T::Boolean,
           allow_phone_number_collection: T::Boolean,
           allow_tax_id: T::Boolean,
+          allow_upsell: T::Boolean,
           always_create_new_customer: T::Boolean,
           redirect_immediately: T::Boolean,
           require_cardholder_name: T::Boolean,
@@ -273,6 +285,12 @@ module Dodopayments
         #
         # Default is true
         allow_tax_id: nil,
+        # If false, the customer gets no upsell offers after this purchase.
+        #
+        # The offers come from the live upsell funnel of a product in the cart.
+        #
+        # Default is true
+        allow_upsell: nil,
         # Set to true if a new customer object should be created. By default email is used
         # to find an existing customer to attach the session to
         #
@@ -344,6 +362,7 @@ module Dodopayments
             allow_editing_addons: T::Boolean,
             allow_phone_number_collection: T::Boolean,
             allow_tax_id: T::Boolean,
+            allow_upsell: T::Boolean,
             always_create_new_customer: T::Boolean,
             redirect_immediately: T::Boolean,
             require_cardholder_name: T::Boolean,

@@ -1,0 +1,30 @@
+module Dodopayments
+  module Models
+    type upsell_report_edge =
+      { count: Integer, from: String, to: String, outcome: String? }
+
+    class UpsellReportEdge < Dodopayments::Internal::Type::BaseModel
+      attr_accessor count: Integer
+
+      attr_accessor from: String
+
+      attr_accessor to: String
+
+      attr_accessor outcome: String?
+
+      def initialize: (
+        count: Integer,
+        from: String,
+        to: String,
+        ?outcome: String?
+      ) -> void
+
+      def to_hash: -> {
+        count: Integer,
+        from: String,
+        to: String,
+        outcome: String?
+      }
+    end
+  end
+end

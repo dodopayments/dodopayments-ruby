@@ -1,0 +1,44 @@
+module Dodopayments
+  module Models
+    type upsell_funnel_list_params =
+      {
+        page_number: Integer,
+        page_size: Integer,
+        status: Dodopayments::Models::upsell_funnel_status
+      }
+      & Dodopayments::Internal::Type::request_parameters
+
+    class UpsellFunnelListParams < Dodopayments::Internal::Type::BaseModel
+      extend Dodopayments::Internal::Type::RequestParameters::Converter
+      include Dodopayments::Internal::Type::RequestParameters
+
+      attr_reader page_number: Integer?
+
+      def page_number=: (Integer) -> Integer
+
+      attr_reader page_size: Integer?
+
+      def page_size=: (Integer) -> Integer
+
+      attr_reader status: Dodopayments::Models::upsell_funnel_status?
+
+      def status=: (
+        Dodopayments::Models::upsell_funnel_status
+      ) -> Dodopayments::Models::upsell_funnel_status
+
+      def initialize: (
+        ?page_number: Integer,
+        ?page_size: Integer,
+        ?status: Dodopayments::Models::upsell_funnel_status,
+        ?request_options: Dodopayments::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        page_number: Integer,
+        page_size: Integer,
+        status: Dodopayments::Models::upsell_funnel_status,
+        request_options: Dodopayments::RequestOptions
+      }
+    end
+  end
+end

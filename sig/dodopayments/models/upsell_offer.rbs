@@ -1,0 +1,65 @@
+module Dodopayments
+  module Models
+    type upsell_offer =
+      {
+        id: String,
+        addons: ::Array[Dodopayments::UpsellOfferAddon],
+        kind: Dodopayments::Models::upsell_offer_kind,
+        product_id: String,
+        accepted: String?,
+        condition: Dodopayments::Models::upsell_offer_condition?,
+        declined: String?,
+        discount_id: String?,
+        headline: String?,
+        timer_seconds: Integer?
+      }
+
+    class UpsellOffer < Dodopayments::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor addons: ::Array[Dodopayments::UpsellOfferAddon]
+
+      attr_accessor kind: Dodopayments::Models::upsell_offer_kind
+
+      attr_accessor product_id: String
+
+      attr_accessor accepted: String?
+
+      attr_accessor condition: Dodopayments::Models::upsell_offer_condition?
+
+      attr_accessor declined: String?
+
+      attr_accessor discount_id: String?
+
+      attr_accessor headline: String?
+
+      attr_accessor timer_seconds: Integer?
+
+      def initialize: (
+        id: String,
+        addons: ::Array[Dodopayments::UpsellOfferAddon],
+        kind: Dodopayments::Models::upsell_offer_kind,
+        product_id: String,
+        ?accepted: String?,
+        ?condition: Dodopayments::Models::upsell_offer_condition?,
+        ?declined: String?,
+        ?discount_id: String?,
+        ?headline: String?,
+        ?timer_seconds: Integer?
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        addons: ::Array[Dodopayments::UpsellOfferAddon],
+        kind: Dodopayments::Models::upsell_offer_kind,
+        product_id: String,
+        accepted: String?,
+        condition: Dodopayments::Models::upsell_offer_condition?,
+        declined: String?,
+        discount_id: String?,
+        headline: String?,
+        timer_seconds: Integer?
+      }
+    end
+  end
+end

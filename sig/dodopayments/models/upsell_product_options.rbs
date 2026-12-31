@@ -1,0 +1,30 @@
+module Dodopayments
+  module Models
+    type upsell_product_options =
+      {
+        live_collections: ::Array[Dodopayments::UpsellLiveCollection],
+        live_products: ::Array[Dodopayments::UpsellLiveProduct],
+        upgrade_products: ::Array[Dodopayments::UpsellUpgradeProduct]
+      }
+
+    class UpsellProductOptions < Dodopayments::Internal::Type::BaseModel
+      attr_accessor live_collections: ::Array[Dodopayments::UpsellLiveCollection]
+
+      attr_accessor live_products: ::Array[Dodopayments::UpsellLiveProduct]
+
+      attr_accessor upgrade_products: ::Array[Dodopayments::UpsellUpgradeProduct]
+
+      def initialize: (
+        live_collections: ::Array[Dodopayments::UpsellLiveCollection],
+        live_products: ::Array[Dodopayments::UpsellLiveProduct],
+        upgrade_products: ::Array[Dodopayments::UpsellUpgradeProduct]
+      ) -> void
+
+      def to_hash: -> {
+        live_collections: ::Array[Dodopayments::UpsellLiveCollection],
+        live_products: ::Array[Dodopayments::UpsellLiveProduct],
+        upgrade_products: ::Array[Dodopayments::UpsellUpgradeProduct]
+      }
+    end
+  end
+end

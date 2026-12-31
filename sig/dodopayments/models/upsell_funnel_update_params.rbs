@@ -1,0 +1,28 @@
+module Dodopayments
+  module Models
+    type upsell_funnel_update_params =
+      { id: String, name: String }
+      & Dodopayments::Internal::Type::request_parameters
+
+    class UpsellFunnelUpdateParams < Dodopayments::Internal::Type::BaseModel
+      extend Dodopayments::Internal::Type::RequestParameters::Converter
+      include Dodopayments::Internal::Type::RequestParameters
+
+      attr_accessor id: String
+
+      attr_accessor name: String
+
+      def initialize: (
+        id: String,
+        name: String,
+        ?request_options: Dodopayments::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        name: String,
+        request_options: Dodopayments::RequestOptions
+      }
+    end
+  end
+end

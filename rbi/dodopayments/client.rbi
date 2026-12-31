@@ -74,6 +74,12 @@ module Dodopayments
     sig { returns(Dodopayments::Resources::Discounts) }
     attr_reader :discounts
 
+    sig { returns(Dodopayments::Resources::UpsellFunnels) }
+    attr_reader :upsell_funnels
+
+    sig { returns(Dodopayments::Resources::UpsellJourneys) }
+    attr_reader :upsell_journeys
+
     sig { returns(Dodopayments::Resources::Addons) }
     attr_reader :addons
 

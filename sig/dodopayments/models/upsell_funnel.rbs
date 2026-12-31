@@ -1,0 +1,50 @@
+module Dodopayments
+  module Models
+    type upsell_funnel =
+      {
+        id: String,
+        created_at: Time,
+        name: String,
+        status: Dodopayments::Models::upsell_funnel_status,
+        updated_at: Time,
+        draft: Dodopayments::UpsellFunnelVersion?,
+        live_version: Dodopayments::UpsellFunnelVersion?
+      }
+
+    class UpsellFunnel < Dodopayments::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor created_at: Time
+
+      attr_accessor name: String
+
+      attr_accessor status: Dodopayments::Models::upsell_funnel_status
+
+      attr_accessor updated_at: Time
+
+      attr_accessor draft: Dodopayments::UpsellFunnelVersion?
+
+      attr_accessor live_version: Dodopayments::UpsellFunnelVersion?
+
+      def initialize: (
+        id: String,
+        created_at: Time,
+        name: String,
+        status: Dodopayments::Models::upsell_funnel_status,
+        updated_at: Time,
+        ?draft: Dodopayments::UpsellFunnelVersion?,
+        ?live_version: Dodopayments::UpsellFunnelVersion?
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        created_at: Time,
+        name: String,
+        status: Dodopayments::Models::upsell_funnel_status,
+        updated_at: Time,
+        draft: Dodopayments::UpsellFunnelVersion?,
+        live_version: Dodopayments::UpsellFunnelVersion?
+      }
+    end
+  end
+end
