@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type upsell_live_product =
+      {
+        funnel_id: String,
+        funnel_name: String,
+        product_id: String,
+        collection_id: String?
+      }
+
+    class UpsellLiveProduct < Dodopayments::Internal::Type::BaseModel
+      attr_accessor funnel_id: String
+
+      attr_accessor funnel_name: String
+
+      attr_accessor product_id: String
+
+      attr_accessor collection_id: String?
+
+      def initialize: (
+        funnel_id: String,
+        funnel_name: String,
+        product_id: String,
+        ?collection_id: String?
+      ) -> void
+
+      def to_hash: -> {
+        funnel_id: String,
+        funnel_name: String,
+        product_id: String,
+        collection_id: String?
+      }
+    end
+  end
+end

@@ -178,6 +178,12 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :three_ds_version
 
+      # The upsell journey, when the payment is for an upsell offer. The value is null
+      # for each other payment, also for the first payment of the journey. Refer to
+      # `GET /upsell-journeys/{id}`.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :upsell_journey_id
+
       sig do
         params(
           billing_country: Dodopayments::CountryCode::OrSymbol,
@@ -215,7 +221,8 @@ module Dodopayments
           subscription_id: T.nilable(String),
           three_ds_flow: T.nilable(Dodopayments::ThreeDSFlow::OrSymbol),
           three_ds_status: T.nilable(Dodopayments::ThreeDSStatus::OrSymbol),
-          three_ds_version: T.nilable(String)
+          three_ds_version: T.nilable(String),
+          upsell_journey_id: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -306,7 +313,11 @@ module Dodopayments
         three_ds_status: nil,
         # The 3DS protocol version, for example `2.2.0`. The value is null when the
         # processor does not report it.
-        three_ds_version: nil
+        three_ds_version: nil,
+        # The upsell journey, when the payment is for an upsell offer. The value is null
+        # for each other payment, also for the first payment of the journey. Refer to
+        # `GET /upsell-journeys/{id}`.
+        upsell_journey_id: nil
       )
       end
 
@@ -350,7 +361,8 @@ module Dodopayments
             three_ds_flow: T.nilable(Dodopayments::ThreeDSFlow::TaggedSymbol),
             three_ds_status:
               T.nilable(Dodopayments::ThreeDSStatus::TaggedSymbol),
-            three_ds_version: T.nilable(String)
+            three_ds_version: T.nilable(String),
+            upsell_journey_id: T.nilable(String)
           }
         )
       end

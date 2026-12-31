@@ -151,7 +151,21 @@ module Dodopayments
       #   @return [Integer, nil]
       optional :total_amount_lte, Integer
 
-      # @!method initialize(billing_country: nil, brand_id: nil, card_network: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, has_dispute: nil, has_refund: nil, page_number: nil, page_size: nil, payment_method_type: nil, product_id: nil, q: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, subscription_id: nil, total_amount_gte: nil, total_amount_lte: nil, request_options: {})
+      # @!attribute upsell
+      #   With `true`, the list has only the payments of accepted upsell offers. With
+      #   `false`, the list has only the other payments.
+      #
+      #   @return [Boolean, nil]
+      optional :upsell, Dodopayments::Internal::Type::Boolean
+
+      # @!attribute upsell_journey_id
+      #   Filter by the upsell journey. The list has each payment of its offers, also a
+      #   failed one. It does not have the first payment of the journey.
+      #
+      #   @return [String, nil]
+      optional :upsell_journey_id, String
+
+      # @!method initialize(billing_country: nil, brand_id: nil, card_network: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, has_dispute: nil, has_refund: nil, page_number: nil, page_size: nil, payment_method_type: nil, product_id: nil, q: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, subscription_id: nil, total_amount_gte: nil, total_amount_lte: nil, upsell: nil, upsell_journey_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::PaymentListParams} for more details.
       #
@@ -196,6 +210,10 @@ module Dodopayments
       #   @param total_amount_gte [Integer] Get the payments with a `total_amount` that is equal to or more than this value,
       #
       #   @param total_amount_lte [Integer] Get the payments with a `total_amount` that is equal to or less than this value,
+      #
+      #   @param upsell [Boolean] With `true`, the list has only the payments of accepted upsell offers.
+      #
+      #   @param upsell_journey_id [String] Filter by the upsell journey. The list has each payment of its offers, also a fa
       #
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
 

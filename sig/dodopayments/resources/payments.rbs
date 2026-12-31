@@ -6,6 +6,7 @@ module Dodopayments
         customer: Dodopayments::Models::customer_request,
         product_cart: ::Array[Dodopayments::OneTimeProductCartItem],
         ?adaptive_currency_fees_inclusive: bool?,
+        ?allow_upsell: bool?,
         ?allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         ?billing_currency: Dodopayments::Models::currency?,
         ?customer_business_name: String?,
@@ -51,6 +52,8 @@ module Dodopayments
         ?subscription_id: String,
         ?total_amount_gte: Integer,
         ?total_amount_lte: Integer,
+        ?upsell: bool,
+        ?upsell_journey_id: String,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::PaymentListResponse]
 

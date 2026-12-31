@@ -789,6 +789,87 @@ module Dodopayments
 
   UpdateSubscriptionPlanReq = Dodopayments::Models::UpdateSubscriptionPlanReq
 
+  UpsellDraftOffer = Dodopayments::Models::UpsellDraftOffer
+
+  UpsellFunnel = Dodopayments::Models::UpsellFunnel
+
+  UpsellFunnelArchiveParams = Dodopayments::Models::UpsellFunnelArchiveParams
+
+  UpsellFunnelCreateParams = Dodopayments::Models::UpsellFunnelCreateParams
+
+  UpsellFunnelDraft = Dodopayments::Models::UpsellFunnelDraft
+
+  UpsellFunnelListItem = Dodopayments::Models::UpsellFunnelListItem
+
+  UpsellFunnelListParams = Dodopayments::Models::UpsellFunnelListParams
+
+  UpsellFunnelPublishParams = Dodopayments::Models::UpsellFunnelPublishParams
+
+  UpsellFunnelRestoreParams = Dodopayments::Models::UpsellFunnelRestoreParams
+
+  UpsellFunnelRetrieveParams = Dodopayments::Models::UpsellFunnelRetrieveParams
+
+  UpsellFunnelRetrieveProductOptionsParams =
+    Dodopayments::Models::UpsellFunnelRetrieveProductOptionsParams
+
+  UpsellFunnelRetrieveReportParams =
+    Dodopayments::Models::UpsellFunnelRetrieveReportParams
+
+  UpsellFunnelStatus = Dodopayments::Models::UpsellFunnelStatus
+
+  UpsellFunnelTrigger = Dodopayments::Models::UpsellFunnelTrigger
+
+  UpsellFunnelUnpublishParams =
+    Dodopayments::Models::UpsellFunnelUnpublishParams
+
+  UpsellFunnelUpdateDraftParams =
+    Dodopayments::Models::UpsellFunnelUpdateDraftParams
+
+  UpsellFunnelUpdateParams = Dodopayments::Models::UpsellFunnelUpdateParams
+
+  UpsellFunnelVersion = Dodopayments::Models::UpsellFunnelVersion
+
+  UpsellJourney = Dodopayments::Models::UpsellJourney
+
+  UpsellJourneyRetrieveParams =
+    Dodopayments::Models::UpsellJourneyRetrieveParams
+
+  UpsellJourneyStatus = Dodopayments::Models::UpsellJourneyStatus
+
+  UpsellJourneyStep = Dodopayments::Models::UpsellJourneyStep
+
+  UpsellLiveCollection = Dodopayments::Models::UpsellLiveCollection
+
+  UpsellLiveProduct = Dodopayments::Models::UpsellLiveProduct
+
+  UpsellOffer = Dodopayments::Models::UpsellOffer
+
+  UpsellOfferAddon = Dodopayments::Models::UpsellOfferAddon
+
+  UpsellOfferCondition = Dodopayments::Models::UpsellOfferCondition
+
+  UpsellOfferKind = Dodopayments::Models::UpsellOfferKind
+
+  UpsellPayMode = Dodopayments::Models::UpsellPayMode
+
+  UpsellProductOptions = Dodopayments::Models::UpsellProductOptions
+
+  UpsellReport = Dodopayments::Models::UpsellReport
+
+  UpsellReportEdge = Dodopayments::Models::UpsellReportEdge
+
+  UpsellReportOffer = Dodopayments::Models::UpsellReportOffer
+
+  UpsellReportRevenue = Dodopayments::Models::UpsellReportRevenue
+
+  UpsellStepOutcome = Dodopayments::Models::UpsellStepOutcome
+
+  UpsellTriggerScope = Dodopayments::Models::UpsellTriggerScope
+
+  UpsellTriggerSummary = Dodopayments::Models::UpsellTriggerSummary
+
+  UpsellUpgradeProduct = Dodopayments::Models::UpsellUpgradeProduct
+
   UsageEventIngestParams = Dodopayments::Models::UsageEventIngestParams
 
   UsageEventListParams = Dodopayments::Models::UsageEventListParams

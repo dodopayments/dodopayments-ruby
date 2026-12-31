@@ -77,6 +77,12 @@ module Dodopayments
     # @return [Dodopayments::Resources::Discounts]
     attr_reader :discounts
 
+    # @return [Dodopayments::Resources::UpsellFunnels]
+    attr_reader :upsell_funnels
+
+    # @return [Dodopayments::Resources::UpsellJourneys]
+    attr_reader :upsell_journeys
+
     # @return [Dodopayments::Resources::Addons]
     attr_reader :addons
 
@@ -330,6 +336,8 @@ module Dodopayments
       @products = Dodopayments::Resources::Products.new(client: self)
       @misc = Dodopayments::Resources::Misc.new(client: self)
       @discounts = Dodopayments::Resources::Discounts.new(client: self)
+      @upsell_funnels = Dodopayments::Resources::UpsellFunnels.new(client: self)
+      @upsell_journeys = Dodopayments::Resources::UpsellJourneys.new(client: self)
       @addons = Dodopayments::Resources::Addons.new(client: self)
       @brands = Dodopayments::Resources::Brands.new(client: self)
       @webhooks = Dodopayments::Resources::Webhooks.new(client: self)

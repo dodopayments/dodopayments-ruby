@@ -1,0 +1,15 @@
+module Dodopayments
+  module Models
+    type upsell_funnel_status = :draft | :live | :archived
+
+    module UpsellFunnelStatus
+      extend Dodopayments::Internal::Type::Enum
+
+      DRAFT: :draft
+      LIVE: :live
+      ARCHIVED: :archived
+
+      def self?.values: -> ::Array[Dodopayments::Models::upsell_funnel_status]
+    end
+  end
+end

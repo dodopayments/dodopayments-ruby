@@ -94,7 +94,8 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
         three_ds_flow: Dodopayments::ThreeDSFlow | nil,
         three_ds_status: Dodopayments::ThreeDSStatus | nil,
         three_ds_version: String | nil,
-        updated_at: Time | nil
+        updated_at: Time | nil,
+        upsell_journey_id: String | nil
       }
     end
   end
@@ -148,7 +149,8 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
         subscription_id: String | nil,
         three_ds_flow: Dodopayments::ThreeDSFlow | nil,
         three_ds_status: Dodopayments::ThreeDSStatus | nil,
-        three_ds_version: String | nil
+        three_ds_version: String | nil,
+        upsell_journey_id: String | nil
       }
     end
   end
@@ -216,7 +218,8 @@ class Dodopayments::Test::Resources::PaymentsTest < Dodopayments::Test::Resource
         three_ds_flow: Dodopayments::ThreeDSFlow | nil,
         three_ds_status: Dodopayments::ThreeDSStatus | nil,
         three_ds_version: String | nil,
-        updated_at: Time | nil
+        updated_at: Time | nil,
+        upsell_journey_id: String | nil
       }
     end
   end

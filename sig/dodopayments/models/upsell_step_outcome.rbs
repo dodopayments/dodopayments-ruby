@@ -1,0 +1,28 @@
+module Dodopayments
+  module Models
+    type upsell_step_outcome =
+      :shown
+      | :skipped
+      | :paying
+      | :processing
+      | :accepted
+      | :declined
+      | :timed_out
+      | :failed
+
+    module UpsellStepOutcome
+      extend Dodopayments::Internal::Type::Enum
+
+      SHOWN: :shown
+      SKIPPED: :skipped
+      PAYING: :paying
+      PROCESSING: :processing
+      ACCEPTED: :accepted
+      DECLINED: :declined
+      TIMED_OUT: :timed_out
+      FAILED: :failed
+
+      def self?.values: -> ::Array[Dodopayments::Models::upsell_step_outcome]
+    end
+  end
+end

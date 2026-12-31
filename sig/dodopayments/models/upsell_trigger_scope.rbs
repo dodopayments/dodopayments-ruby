@@ -1,0 +1,14 @@
+module Dodopayments
+  module Models
+    type upsell_trigger_scope = :product | :collection
+
+    module UpsellTriggerScope
+      extend Dodopayments::Internal::Type::Enum
+
+      PRODUCT: :product
+      COLLECTION: :collection
+
+      def self?.values: -> ::Array[Dodopayments::Models::upsell_trigger_scope]
+    end
+  end
+end

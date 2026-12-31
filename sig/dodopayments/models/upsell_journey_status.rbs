@@ -1,0 +1,15 @@
+module Dodopayments
+  module Models
+    type upsell_journey_status = :active | :completed | :expired
+
+    module UpsellJourneyStatus
+      extend Dodopayments::Internal::Type::Enum
+
+      ACTIVE: :active
+      COMPLETED: :completed
+      EXPIRED: :expired
+
+      def self?.values: -> ::Array[Dodopayments::Models::upsell_journey_status]
+    end
+  end
+end

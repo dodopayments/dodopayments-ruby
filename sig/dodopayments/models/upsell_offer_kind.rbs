@@ -1,0 +1,14 @@
+module Dodopayments
+  module Models
+    type upsell_offer_kind = :purchase | :upgrade
+
+    module UpsellOfferKind
+      extend Dodopayments::Internal::Type::Enum
+
+      PURCHASE: :purchase
+      UPGRADE: :upgrade
+
+      def self?.values: -> ::Array[Dodopayments::Models::upsell_offer_kind]
+    end
+  end
+end

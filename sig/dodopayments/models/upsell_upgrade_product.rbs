@@ -1,0 +1,15 @@
+module Dodopayments
+  module Models
+    type upsell_upgrade_product = { product_id: String, name: String? }
+
+    class UpsellUpgradeProduct < Dodopayments::Internal::Type::BaseModel
+      attr_accessor product_id: String
+
+      attr_accessor name: String?
+
+      def initialize: (product_id: String, ?name: String?) -> void
+
+      def to_hash: -> { product_id: String, name: String? }
+    end
+  end
+end

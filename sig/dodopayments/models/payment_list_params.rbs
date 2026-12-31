@@ -22,7 +22,9 @@ module Dodopayments
         statuses: ::Array[Dodopayments::Models::intent_status],
         subscription_id: String,
         total_amount_gte: Integer,
-        total_amount_lte: Integer
+        total_amount_lte: Integer,
+        upsell: bool,
+        upsell_journey_id: String
       }
       & Dodopayments::Internal::Type::request_parameters
 
@@ -126,6 +128,14 @@ module Dodopayments
 
       def total_amount_lte=: (Integer) -> Integer
 
+      attr_reader upsell: bool?
+
+      def upsell=: (bool) -> bool
+
+      attr_reader upsell_journey_id: String?
+
+      def upsell_journey_id=: (String) -> String
+
       def initialize: (
         ?billing_country: ::Array[Dodopayments::Models::PaymentListParams::billing_country],
         ?brand_id: String,
@@ -148,6 +158,8 @@ module Dodopayments
         ?subscription_id: String,
         ?total_amount_gte: Integer,
         ?total_amount_lte: Integer,
+        ?upsell: bool,
+        ?upsell_journey_id: String,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
@@ -173,6 +185,8 @@ module Dodopayments
         subscription_id: String,
         total_amount_gte: Integer,
         total_amount_lte: Integer,
+        upsell: bool,
+        upsell_journey_id: String,
         request_options: Dodopayments::RequestOptions
       }
 

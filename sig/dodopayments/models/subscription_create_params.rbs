@@ -7,6 +7,7 @@ module Dodopayments
         product_id: String,
         quantity: Integer,
         addons: ::Array[Dodopayments::AttachAddon]?,
+        allow_upsell: bool?,
         allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         billing_currency: Dodopayments::Models::currency?,
         customer_business_name: String?,
@@ -42,6 +43,8 @@ module Dodopayments
       attr_accessor quantity: Integer
 
       attr_accessor addons: ::Array[Dodopayments::AttachAddon]?
+
+      attr_accessor allow_upsell: bool?
 
       attr_accessor allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?
 
@@ -97,6 +100,7 @@ module Dodopayments
         product_id: String,
         quantity: Integer,
         ?addons: ::Array[Dodopayments::AttachAddon]?,
+        ?allow_upsell: bool?,
         ?allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         ?billing_currency: Dodopayments::Models::currency?,
         ?customer_business_name: String?,
@@ -125,6 +129,7 @@ module Dodopayments
         product_id: String,
         quantity: Integer,
         addons: ::Array[Dodopayments::AttachAddon]?,
+        allow_upsell: bool?,
         allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
         billing_currency: Dodopayments::Models::currency?,
         customer_business_name: String?,

@@ -1,0 +1,15 @@
+module Dodopayments
+  module Models
+    type upsell_pay_mode = :one_click | :wallet | :form
+
+    module UpsellPayMode
+      extend Dodopayments::Internal::Type::Enum
+
+      ONE_CLICK: :one_click
+      WALLET: :wallet
+      FORM: :form
+
+      def self?.values: -> ::Array[Dodopayments::Models::upsell_pay_mode]
+    end
+  end
+end

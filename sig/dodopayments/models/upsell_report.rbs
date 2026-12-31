@@ -1,0 +1,35 @@
+module Dodopayments
+  module Models
+    type upsell_report =
+      {
+        edges: ::Array[Dodopayments::UpsellReportEdge],
+        journeys: Integer,
+        offers: ::Array[Dodopayments::UpsellReportOffer],
+        version_no: Integer
+      }
+
+    class UpsellReport < Dodopayments::Internal::Type::BaseModel
+      attr_accessor edges: ::Array[Dodopayments::UpsellReportEdge]
+
+      attr_accessor journeys: Integer
+
+      attr_accessor offers: ::Array[Dodopayments::UpsellReportOffer]
+
+      attr_accessor version_no: Integer
+
+      def initialize: (
+        edges: ::Array[Dodopayments::UpsellReportEdge],
+        journeys: Integer,
+        offers: ::Array[Dodopayments::UpsellReportOffer],
+        version_no: Integer
+      ) -> void
+
+      def to_hash: -> {
+        edges: ::Array[Dodopayments::UpsellReportEdge],
+        journeys: Integer,
+        offers: ::Array[Dodopayments::UpsellReportOffer],
+        version_no: Integer
+      }
+    end
+  end
+end

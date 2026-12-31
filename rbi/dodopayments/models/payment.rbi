@@ -292,6 +292,12 @@ module Dodopayments
       sig { returns(T.nilable(Time)) }
       attr_accessor :updated_at
 
+      # The upsell journey, when the payment is for an upsell offer. The value is null
+      # for each other payment, also for the first payment of the journey. Refer to
+      # `GET /upsell-journeys/{id}`.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :upsell_journey_id
+
       sig do
         params(
           accepted_policies: T::Array[Dodopayments::AcceptedPolicy::OrHash],
@@ -351,7 +357,8 @@ module Dodopayments
           three_ds_flow: T.nilable(Dodopayments::ThreeDSFlow::OrSymbol),
           three_ds_status: T.nilable(Dodopayments::ThreeDSStatus::OrSymbol),
           three_ds_version: T.nilable(String),
-          updated_at: T.nilable(Time)
+          updated_at: T.nilable(Time),
+          upsell_journey_id: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -518,7 +525,11 @@ module Dodopayments
         # processor does not report it.
         three_ds_version: nil,
         # Timestamp when the payment was last updated
-        updated_at: nil
+        updated_at: nil,
+        # The upsell journey, when the payment is for an upsell offer. The value is null
+        # for each other payment, also for the first payment of the journey. Refer to
+        # `GET /upsell-journeys/{id}`.
+        upsell_journey_id: nil
       )
       end
 
@@ -585,7 +596,8 @@ module Dodopayments
             three_ds_status:
               T.nilable(Dodopayments::ThreeDSStatus::TaggedSymbol),
             three_ds_version: T.nilable(String),
-            updated_at: T.nilable(Time)
+            updated_at: T.nilable(Time),
+            upsell_journey_id: T.nilable(String)
           }
         )
       end
