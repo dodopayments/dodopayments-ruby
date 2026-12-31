@@ -26,6 +26,11 @@ module Dodopayments
       attr_writer :billing
 
       # When set, the subscription will remain active until the end of billing period
+      #
+      # An on-demand subscription has no next billing date. For it, `true` fails with
+      # 400, unless the same request sends `disable_on_demand`. `false` removes a
+      # scheduled cancel. To cancel an on-demand subscription now, send
+      # `status: cancelled`.
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :cancel_at_next_billing_date
 
@@ -207,6 +212,11 @@ module Dodopayments
         subscription_id:,
         billing: nil,
         # When set, the subscription will remain active until the end of billing period
+        #
+        # An on-demand subscription has no next billing date. For it, `true` fails with
+        # 400, unless the same request sends `disable_on_demand`. `false` removes a
+        # scheduled cancel. To cancel an on-demand subscription now, send
+        # `status: cancelled`.
         cancel_at_next_billing_date: nil,
         cancel_reason: nil,
         # Free-text cancellation comment (only valid when cancelling or scheduling

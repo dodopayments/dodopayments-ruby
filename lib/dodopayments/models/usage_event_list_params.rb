@@ -41,7 +41,7 @@ module Dodopayments
       optional :page_number, Integer
 
       # @!attribute page_size
-      #   Number of events to return per page (default: 10)
+      #   Number of events to return per page (default: 10, max: 1000)
       #
       #   @return [Integer, nil]
       optional :page_size, Integer
@@ -67,7 +67,7 @@ module Dodopayments
       #
       #   @param page_number [Integer] Page number (0-based, default: 0)
       #
-      #   @param page_size [Integer] Number of events to return per page (default: 10)
+      #   @param page_size [Integer] Number of events to return per page (default: 10, max: 1000)
       #
       #   @param start [Time] Filter events created after this timestamp (default: 30 days before `end`, or be
       #

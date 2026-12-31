@@ -126,6 +126,11 @@ module Dodopayments
       sig { returns(Integer) }
       attr_accessor :trial_period_days
 
+      # The type of the trial. `none` when the subscription has no trial. An imported
+      # subscription shows `none`.
+      sig { returns(Dodopayments::TrialType::TaggedSymbol) }
+      attr_accessor :trial_type
+
       # Cancelled timestamp if the subscription is cancelled
       sig { returns(T.nilable(Time)) }
       attr_accessor :cancelled_at
@@ -202,6 +207,18 @@ module Dodopayments
       sig { returns(T.nilable(Integer)) }
       attr_accessor :trial_amount
 
+      # The time when the trial ends. While the trial runs, it is equal to
+      # `next_billing_date`. After the trial, it is the start of the first paid billing
+      # period, and it does not change. `null` when the subscription has no trial. A
+      # trial runs when `status` is `active` and `trial_end` is after the current time.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :trial_end
+
+      # The time when the trial started. This is the activation time of the
+      # subscription. `null` when the subscription has no trial.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :trial_start
+
       # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
       # usage at once. Represented in the lowest denomination of the subscription
       # currency. `null` when the subscription has no usage threshold.
@@ -248,6 +265,7 @@ module Dodopayments
           subscription_period_interval: Dodopayments::TimeInterval::OrSymbol,
           tax_inclusive: T::Boolean,
           trial_period_days: Integer,
+          trial_type: Dodopayments::TrialType::OrSymbol,
           cancelled_at: T.nilable(Time),
           cancelled_by:
             T.nilable(Dodopayments::SubscriptionCancelledBy::OrHash),
@@ -265,6 +283,8 @@ module Dodopayments
             T.nilable(Dodopayments::ScheduledPlanChange::OrHash),
           tax_id: T.nilable(String),
           trial_amount: T.nilable(Integer),
+          trial_end: T.nilable(Time),
+          trial_start: T.nilable(Time),
           usage_threshold_amount: T.nilable(Integer),
           usage_threshold_failure_action:
             T.nilable(Dodopayments::UsageThresholdFailureAction::OrSymbol)
@@ -322,6 +342,9 @@ module Dodopayments
         tax_inclusive:,
         # Number of days in the trial period (0 if no trial)
         trial_period_days:,
+        # The type of the trial. `none` when the subscription has no trial. An imported
+        # subscription shows `none`.
+        trial_type:,
         # Cancelled timestamp if the subscription is cancelled
         cancelled_at: nil,
         # The caller that cancelled the subscription or scheduled its cancel. `null` when
@@ -356,6 +379,14 @@ module Dodopayments
         # (price currency minor units, pre-quantity, pre-tax). Null for a free trial or no
         # trial.
         trial_amount: nil,
+        # The time when the trial ends. While the trial runs, it is equal to
+        # `next_billing_date`. After the trial, it is the start of the first paid billing
+        # period, and it does not change. `null` when the subscription has no trial. A
+        # trial runs when `status` is `active` and `trial_end` is after the current time.
+        trial_end: nil,
+        # The time when the trial started. This is the activation time of the
+        # subscription. `null` when the subscription has no trial.
+        trial_start: nil,
         # When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
         # usage at once. Represented in the lowest denomination of the subscription
         # currency. `null` when the subscription has no usage threshold.
@@ -399,6 +430,7 @@ module Dodopayments
               Dodopayments::TimeInterval::TaggedSymbol,
             tax_inclusive: T::Boolean,
             trial_period_days: Integer,
+            trial_type: Dodopayments::TrialType::TaggedSymbol,
             cancelled_at: T.nilable(Time),
             cancelled_by: T.nilable(Dodopayments::SubscriptionCancelledBy),
             collection_method:
@@ -414,6 +446,8 @@ module Dodopayments
             scheduled_change: T.nilable(Dodopayments::ScheduledPlanChange),
             tax_id: T.nilable(String),
             trial_amount: T.nilable(Integer),
+            trial_end: T.nilable(Time),
+            trial_start: T.nilable(Time),
             usage_threshold_amount: T.nilable(Integer),
             usage_threshold_failure_action:
               T.nilable(Dodopayments::UsageThresholdFailureAction::TaggedSymbol)

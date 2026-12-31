@@ -99,6 +99,7 @@ module Dodopayments
       def update(
         # Entitlement ID
         id,
+        # Send `null` to clear the description. Leave the field out to keep it.
         description: nil,
         # Integration-specific configuration supplied when creating or updating an
         # entitlement. The shape required matches the entitlement's `integration_type`.

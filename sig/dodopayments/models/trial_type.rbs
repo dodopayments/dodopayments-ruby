@@ -1,0 +1,15 @@
+module Dodopayments
+  module Models
+    type trial_type = :none | :free | :paid
+
+    module TrialType
+      extend Dodopayments::Internal::Type::Enum
+
+      NONE: :none
+      FREE: :free
+      PAID: :paid
+
+      def self?.values: -> ::Array[Dodopayments::Models::trial_type]
+    end
+  end
+end

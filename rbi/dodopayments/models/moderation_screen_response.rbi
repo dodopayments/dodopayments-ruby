@@ -34,6 +34,11 @@ module Dodopayments
       sig { returns(Integer) }
       attr_accessor :latency_ms
 
+      # True for a mock verdict of test mode, which does not come from the moderation
+      # model. It is always false in live mode.
+      sig { returns(T::Boolean) }
+      attr_accessor :mock
+
       # True when the text was also screened in a normalized form, with obfuscation such
       # as invisible or look-alike characters removed.
       sig { returns(T::Boolean) }
@@ -75,6 +80,7 @@ module Dodopayments
           compound_triggered: T::Boolean,
           decision: Dodopayments::ModerationDecision::OrSymbol,
           latency_ms: Integer,
+          mock: T::Boolean,
           normalized_applied: T::Boolean,
           notes: T::Array[String],
           passes: Integer,
@@ -94,6 +100,9 @@ module Dodopayments
         decision:,
         # The time the screen took, in milliseconds.
         latency_ms:,
+        # True for a mock verdict of test mode, which does not come from the moderation
+        # model. It is always false in live mode.
+        mock:,
         # True when the text was also screened in a normalized form, with obfuscation such
         # as invisible or look-alike characters removed.
         normalized_applied:,
@@ -119,6 +128,7 @@ module Dodopayments
             compound_triggered: T::Boolean,
             decision: Dodopayments::ModerationDecision::TaggedSymbol,
             latency_ms: Integer,
+            mock: T::Boolean,
             normalized_applied: T::Boolean,
             notes: T::Array[String],
             passes: Integer,

@@ -9,6 +9,7 @@ module Dodopayments
         created_at_lte: Time,
         currency: Dodopayments::Models::SubscriptionListParams::currency,
         customer_id: String,
+        in_trial: bool,
         locale: String,
         next_billing_date_gte: Time,
         next_billing_date_lte: Time,
@@ -61,6 +62,10 @@ module Dodopayments
       attr_reader customer_id: String?
 
       def customer_id=: (String) -> String
+
+      attr_reader in_trial: bool?
+
+      def in_trial=: (bool) -> bool
 
       attr_reader locale: String?
 
@@ -136,6 +141,7 @@ module Dodopayments
         ?created_at_lte: Time,
         ?currency: Dodopayments::Models::SubscriptionListParams::currency,
         ?customer_id: String,
+        ?in_trial: bool,
         ?locale: String,
         ?next_billing_date_gte: Time,
         ?next_billing_date_lte: Time,
@@ -161,6 +167,7 @@ module Dodopayments
         created_at_lte: Time,
         currency: Dodopayments::Models::SubscriptionListParams::currency,
         customer_id: String,
+        in_trial: bool,
         locale: String,
         next_billing_date_gte: Time,
         next_billing_date_lte: Time,
