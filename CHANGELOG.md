@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.46.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.45.0...v2.46.0) (2026-12-31)
+
+
+### Features
+
+* **api:** trial dates on subscriptions, dispute list filters and network details, Google Pay button style; sync spec to prod 1.129.15 ([f36e206](https://github.com/dodopayments/dodopayments-ruby/commit/f36e2062d4095d7de962116dd2622f89fadf723d))
+
 ## [2.45.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.44.0...v2.45.0) (2026-12-31)
 
 
