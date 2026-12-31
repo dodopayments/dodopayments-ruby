@@ -1,0 +1,22 @@
+module Dodopayments
+  module Resources
+    class Disputes
+      class Evidences
+        def retrieve: (
+          String evidence_id,
+          dispute_id: String,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Disputes::DisputeEvidence
+
+        def list: (
+          String dispute_id,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Disputes::DisputeEvidence]
+
+        def initialize: (client: Dodopayments::Client) -> void
+      end
+    end
+  end
+end
