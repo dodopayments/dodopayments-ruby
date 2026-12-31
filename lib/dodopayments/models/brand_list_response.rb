@@ -93,7 +93,8 @@ module Dodopayments
         required :website_domain_id, String
 
         # @!attribute appeal
-        #   The last appeal of the domain. Null when the domain has no appeal.
+        #   The last appeal of the domain. Null when the domain has no appeal, and after a
+        #   reviewer reopened the domain.
         #
         #   @return [Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal, nil]
         optional :appeal, -> { Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal }, nil?: true
@@ -135,7 +136,7 @@ module Dodopayments
         #
         #   @param website_domain_id [String]
         #
-        #   @param appeal [Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal, nil] The last appeal of the domain. Null when the domain has no appeal.
+        #   @param appeal [Dodopayments::Models::BrandListResponse::WebsiteDomain::Appeal, nil] The last appeal of the domain. Null when the domain has no appeal, and after a r
         #
         #   @param failure_reason [String, nil] The reason of a failed review.
         #
@@ -188,7 +189,8 @@ module Dodopayments
           optional :url, String, nil?: true
 
           # @!method initialize(note:, sent_at:, status:, decided_at: nil, url: nil)
-          #   The last appeal of the domain. Null when the domain has no appeal.
+          #   The last appeal of the domain. Null when the domain has no appeal, and after a
+          #   reviewer reopened the domain.
           #
           #   @param note [String] What the merchant changed after the failed review.
           #

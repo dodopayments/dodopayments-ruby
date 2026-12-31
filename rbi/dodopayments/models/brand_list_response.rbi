@@ -125,7 +125,8 @@ module Dodopayments
         sig { returns(String) }
         attr_accessor :website_domain_id
 
-        # The last appeal of the domain. Null when the domain has no appeal.
+        # The last appeal of the domain. Null when the domain has no appeal, and after a
+        # reviewer reopened the domain.
         sig do
           returns(
             T.nilable(
@@ -200,7 +201,8 @@ module Dodopayments
           # older than this field.
           submitted_urls:,
           website_domain_id:,
-          # The last appeal of the domain. Null when the domain has no appeal.
+          # The last appeal of the domain. Null when the domain has no appeal, and after a
+          # reviewer reopened the domain.
           appeal: nil,
           # The reason of a failed review.
           failure_reason: nil,
@@ -317,7 +319,8 @@ module Dodopayments
           sig { returns(T.nilable(String)) }
           attr_accessor :url
 
-          # The last appeal of the domain. Null when the domain has no appeal.
+          # The last appeal of the domain. Null when the domain has no appeal, and after a
+          # reviewer reopened the domain.
           sig do
             params(
               note: String,

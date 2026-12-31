@@ -285,6 +285,11 @@ module Dodopayments
             )
           SYSTEM =
             T.let(:system, Dodopayments::AuditEntry::Actor::Type::TaggedSymbol)
+          CONNECTED_ACCOUNT =
+            T.let(
+              :connected_account,
+              Dodopayments::AuditEntry::Actor::Type::TaggedSymbol
+            )
 
           sig do
             override.returns(
@@ -576,6 +581,11 @@ module Dodopayments
         DODO_INTERNAL =
           T.let(:dodo_internal, Dodopayments::AuditEntry::Surface::TaggedSymbol)
         SYSTEM = T.let(:system, Dodopayments::AuditEntry::Surface::TaggedSymbol)
+        CONNECTED_ACCOUNT_PORTAL =
+          T.let(
+            :connected_account_portal,
+            Dodopayments::AuditEntry::Surface::TaggedSymbol
+          )
 
         sig do
           override.returns(

@@ -124,6 +124,11 @@ module Dodopayments
         SCHEME_FEE = :scheme_fee
         OPENING_BALANCE = :opening_balance
         FEE_CREDIT = :fee_credit
+        CONNECTED_ACCOUNT_TRANSFER = :connected_account_transfer
+        CONNECTED_ACCOUNT_TRANSFER_REVERSAL = :connected_account_transfer_reversal
+        CONNECTED_ACCOUNT_FEE = :connected_account_fee
+        CONNECTED_ACCOUNT_FEE_REVERSAL = :connected_account_fee_reversal
+        CONNECTED_ACCOUNT_ONBOARDING_FEE = :connected_account_onboarding_fee
 
         # @!method self.values
         #   @return [Array<Symbol>]
