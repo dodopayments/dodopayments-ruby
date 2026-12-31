@@ -180,6 +180,11 @@ module Dodopayments
         subscription_id,
         billing: nil,
         # When set, the subscription will remain active until the end of billing period
+        #
+        # An on-demand subscription has no next billing date. For it, `true` fails with
+        # 400, unless the same request sends `disable_on_demand`. `false` removes a
+        # scheduled cancel. To cancel an on-demand subscription now, send
+        # `status: cancelled`.
         cancel_at_next_billing_date: nil,
         cancel_reason: nil,
         # Free-text cancellation comment (only valid when cancelling or scheduling
@@ -260,6 +265,7 @@ module Dodopayments
           created_at_lte: Time,
           currency: Dodopayments::SubscriptionListParams::Currency::OrSymbol,
           customer_id: String,
+          in_trial: T::Boolean,
           locale: String,
           next_billing_date_gte: Time,
           next_billing_date_lte: Time,
@@ -300,6 +306,12 @@ module Dodopayments
         currency: nil,
         # Filter by customer id
         customer_id: nil,
+        # Filter by the trial. `true` gives the subscriptions with a trial that runs now:
+        # `status` is `active` and `trial_end` is after the current time. `false` gives
+        # all other subscriptions. For a business with a very large number of
+        # subscriptions, `false` can use all of the time of a list query. Then add a
+        # filter, for example `created_at_gte`.
+        in_trial: nil,
         # Shows the translated name, description and unit of the catalog entities in this
         # locale. The value must be a code from `GET /locales`, for example `fr`. A field
         # with no translation, an unknown code, or no code shows the base text.

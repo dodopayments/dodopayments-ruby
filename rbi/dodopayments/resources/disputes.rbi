@@ -24,15 +24,24 @@ module Dodopayments
 
       sig do
         params(
+          amount_gte: Integer,
+          amount_lte: Integer,
+          billing_country:
+            T::Array[Dodopayments::DisputeListParams::BillingCountry::OrSymbol],
           created_at_gte: Time,
           created_at_lte: Time,
+          currency: Dodopayments::DisputeListParams::Currency::OrSymbol,
           customer_id: String,
           dispute_stage:
             Dodopayments::DisputeListParams::DisputeStage::OrSymbol,
+          dispute_stages: T::Array[Dodopayments::DisputeStage::OrSymbol],
           dispute_status:
             Dodopayments::DisputeListParams::DisputeStatus::OrSymbol,
+          dispute_statuses: T::Array[Dodopayments::DisputeStatus::OrSymbol],
           page_number: Integer,
           page_size: Integer,
+          sort_by: Dodopayments::DisputeListParams::SortBy::OrSymbol,
+          sort_order: Dodopayments::DisputeListParams::SortOrder::OrSymbol,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(
           Dodopayments::Internal::DefaultPageNumberPagination[
@@ -41,20 +50,43 @@ module Dodopayments
         )
       end
       def list(
+        # Get the disputes with an `amount` that is equal to or more than this value, in
+        # the smallest unit of the dispute currency.
+        amount_gte: nil,
+        # Get the disputes with an `amount` that is equal to or less than this value, in
+        # the smallest unit of the dispute currency.
+        amount_lte: nil,
+        # Filter by the billing country of the disputed payment. Each dispute in the list
+        # is for a payment with one of these countries.
+        billing_country: nil,
         # Get events after this created time
         created_at_gte: nil,
         # Get events created before this time
         created_at_lte: nil,
+        # Filter by the currency of the disputed amount.
+        currency: nil,
         # Filter by customer_id
         customer_id: nil,
         # Filter by dispute stage
         dispute_stage: nil,
+        # Filter by more than one stage. Each dispute in the list has one of these stages.
+        # With `dispute_stage`, each dispute must also have that stage.
+        dispute_stages: nil,
         # Filter by dispute status
         dispute_status: nil,
+        # Filter by more than one status. Each dispute in the list has one of these
+        # statuses. With `dispute_status`, each dispute must also have that status.
+        dispute_statuses: nil,
         # Page number default is 0
         page_number: nil,
         # Page size default is 10 max is 100
         page_size: nil,
+        # The column that sets the order. The default is `created_at`. With `respond_by`,
+        # open disputes are first, then the deadline in the direction of `sort_order`. To
+        # show the nearest deadline first, send `sort_order=asc`.
+        sort_by: nil,
+        # The sort direction. The default is `desc`.
+        sort_order: nil,
         request_options: {}
       )
       end

@@ -281,6 +281,11 @@ module Dodopayments
             :system,
             Dodopayments::AuditLogListParams::ActorType::TaggedSymbol
           )
+        CONNECTED_ACCOUNT =
+          T.let(
+            :connected_account,
+            Dodopayments::AuditLogListParams::ActorType::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -365,6 +370,11 @@ module Dodopayments
         SYSTEM =
           T.let(
             :system,
+            Dodopayments::AuditLogListParams::Surface::TaggedSymbol
+          )
+        CONNECTED_ACCOUNT_PORTAL =
+          T.let(
+            :connected_account_portal,
             Dodopayments::AuditLogListParams::Surface::TaggedSymbol
           )
 

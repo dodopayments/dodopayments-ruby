@@ -6,6 +6,7 @@ module Dodopayments
         compound_triggered: bool,
         decision: Dodopayments::Models::moderation_decision,
         latency_ms: Integer,
+        mock: bool,
         normalized_applied: bool,
         notes: ::Array[String],
         passes: Integer,
@@ -22,6 +23,8 @@ module Dodopayments
       attr_accessor decision: Dodopayments::Models::moderation_decision
 
       attr_accessor latency_ms: Integer
+
+      attr_accessor mock: bool
 
       attr_accessor normalized_applied: bool
 
@@ -40,6 +43,7 @@ module Dodopayments
         compound_triggered: bool,
         decision: Dodopayments::Models::moderation_decision,
         latency_ms: Integer,
+        mock: bool,
         normalized_applied: bool,
         notes: ::Array[String],
         passes: Integer,
@@ -53,6 +57,7 @@ module Dodopayments
         compound_triggered: bool,
         decision: Dodopayments::Models::moderation_decision,
         latency_ms: Integer,
+        mock: bool,
         normalized_applied: bool,
         notes: ::Array[String],
         passes: Integer,

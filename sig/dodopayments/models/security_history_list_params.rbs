@@ -121,6 +121,7 @@ module Dodopayments
         | :customer
         | :dodo_team
         | :system
+        | :connected_account
 
       module ActorType
         extend Dodopayments::Internal::Type::Enum
@@ -131,6 +132,7 @@ module Dodopayments
         CUSTOMER: :customer
         DODO_TEAM: :dodo_team
         SYSTEM: :system
+        CONNECTED_ACCOUNT: :connected_account
 
         def self?.values: -> ::Array[Dodopayments::Models::SecurityHistoryListParams::actor_type]
       end
@@ -154,6 +156,7 @@ module Dodopayments
         | :customer_portal
         | :dodo_internal
         | :system
+        | :connected_account_portal
 
       module Surface
         extend Dodopayments::Internal::Type::Enum
@@ -165,6 +168,7 @@ module Dodopayments
         CUSTOMER_PORTAL: :customer_portal
         DODO_INTERNAL: :dodo_internal
         SYSTEM: :system
+        CONNECTED_ACCOUNT_PORTAL: :connected_account_portal
 
         def self?.values: -> ::Array[Dodopayments::Models::SecurityHistoryListParams::surface]
       end

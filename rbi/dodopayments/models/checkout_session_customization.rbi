@@ -36,6 +36,27 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :force_language
 
+      # How the Google Pay button looks in a single-page checkout. `logo_only` hides the
+      # saved cards that Google can show on the button. It does not change the payment.
+      #
+      # Default is `standard`
+      sig do
+        returns(
+          T.nilable(
+            Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::OrSymbol
+          )
+        )
+      end
+      attr_reader :google_pay_button_style
+
+      sig do
+        params(
+          google_pay_button_style:
+            Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::OrSymbol
+        ).void
+      end
+      attr_writer :google_pay_button_style
+
       # How a single-page checkout shows the payment methods. Set it only with
       # `feature_flags.single_page: true`. Otherwise, Dodo Payments can ignore it or
       # refuse the request.
@@ -73,6 +94,8 @@ module Dodopayments
       attr_writer :show_non_express_payment_methods
 
       # Show on demand tag
+      #
+      # This field has no effect, because the checkout does not show the on-demand tag.
       #
       # Default is true
       sig { returns(T.nilable(T::Boolean)) }
@@ -114,6 +137,8 @@ module Dodopayments
           checkout_variant:
             Dodopayments::CheckoutSessionCustomization::CheckoutVariant::OrSymbol,
           force_language: T.nilable(String),
+          google_pay_button_style:
+            Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::OrSymbol,
           payment_method_layout:
             T.nilable(
               Dodopayments::CheckoutSessionCustomization::PaymentMethodLayout::OrSymbol
@@ -137,6 +162,11 @@ module Dodopayments
         checkout_variant: nil,
         # Force the checkout interface to render in a specific language (e.g. `en`, `es`)
         force_language: nil,
+        # How the Google Pay button looks in a single-page checkout. `logo_only` hides the
+        # saved cards that Google can show on the button. It does not change the payment.
+        #
+        # Default is `standard`
+        google_pay_button_style: nil,
         # How a single-page checkout shows the payment methods. Set it only with
         # `feature_flags.single_page: true`. Otherwise, Dodo Payments can ignore it or
         # refuse the request.
@@ -156,6 +186,8 @@ module Dodopayments
         # Default is true
         show_non_express_payment_methods: nil,
         # Show on demand tag
+        #
+        # This field has no effect, because the checkout does not show the on-demand tag.
         #
         # Default is true
         show_on_demand_tag: nil,
@@ -178,6 +210,8 @@ module Dodopayments
             checkout_variant:
               Dodopayments::CheckoutSessionCustomization::CheckoutVariant::OrSymbol,
             force_language: T.nilable(String),
+            google_pay_button_style:
+              Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::OrSymbol,
             payment_method_layout:
               T.nilable(
                 Dodopayments::CheckoutSessionCustomization::PaymentMethodLayout::OrSymbol
@@ -228,6 +262,44 @@ module Dodopayments
           override.returns(
             T::Array[
               Dodopayments::CheckoutSessionCustomization::CheckoutVariant::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # How the Google Pay button looks in a single-page checkout. `logo_only` hides the
+      # saved cards that Google can show on the button. It does not change the payment.
+      #
+      # Default is `standard`
+      module GooglePayButtonStyle
+        extend Dodopayments::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(
+              Symbol,
+              Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle
+            )
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        STANDARD =
+          T.let(
+            :standard,
+            Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::TaggedSymbol
+          )
+        LOGO_ONLY =
+          T.let(
+            :logo_only,
+            Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Dodopayments::CheckoutSessionCustomization::GooglePayButtonStyle::TaggedSymbol
             ]
           )
         end

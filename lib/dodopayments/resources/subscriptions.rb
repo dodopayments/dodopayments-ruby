@@ -166,7 +166,7 @@ module Dodopayments
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::SubscriptionListParams} for more details.
       #
-      # @overload list(billing_country: nil, brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, locale: nil, next_billing_date_gte: nil, next_billing_date_lte: nil, page_number: nil, page_size: nil, payment_frequency_interval: nil, product_id: nil, q: nil, recurring_pre_tax_amount_gte: nil, recurring_pre_tax_amount_lte: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, request_options: {})
+      # @overload list(billing_country: nil, brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, in_trial: nil, locale: nil, next_billing_date_gte: nil, next_billing_date_lte: nil, page_number: nil, page_size: nil, payment_frequency_interval: nil, product_id: nil, q: nil, recurring_pre_tax_amount_gte: nil, recurring_pre_tax_amount_lte: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, request_options: {})
       #
       # @param billing_country [Array<Symbol, Dodopayments::Models::SubscriptionListParams::BillingCountry>] Filter by the billing country. Each subscription in the list has one of these co
       #
@@ -181,6 +181,8 @@ module Dodopayments
       # @param currency [Symbol, Dodopayments::Models::SubscriptionListParams::Currency] Filter by currency
       #
       # @param customer_id [String] Filter by customer id
+      #
+      # @param in_trial [Boolean] Filter by the trial. `true` gives the subscriptions with a trial that runs now:
       #
       # @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #

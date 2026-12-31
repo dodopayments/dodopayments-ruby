@@ -204,6 +204,7 @@ module Dodopayments
           CUSTOMER = :customer
           DODO_TEAM = :dodo_team
           SYSTEM = :system
+          CONNECTED_ACCOUNT = :connected_account
 
           # @!method self.values
           #   @return [Array<Symbol>]
@@ -388,6 +389,7 @@ module Dodopayments
         CUSTOMER_PORTAL = :customer_portal
         DODO_INTERNAL = :dodo_internal
         SYSTEM = :system
+        CONNECTED_ACCOUNT_PORTAL = :connected_account_portal
 
         # @!method self.values
         #   @return [Array<Symbol>]
