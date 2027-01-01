@@ -60,6 +60,7 @@
     }
   ],
   "release-type": "ruby",
+  "package-name": "dodopayments",
   "version-file": "lib/dodopayments/version.rb",
   "extra-files": [
     "README.md"

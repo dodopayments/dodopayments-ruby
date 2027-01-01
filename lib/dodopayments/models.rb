@@ -33,11 +33,11 @@ module Dodopayments
                               .lazy
                               .grep(Dodopayments::Internal::Type::Union)
                               .each do |mod|
-    const = :Variants
-    next if mod.sorbet_constant_defined?(const)
+                                const = :Variants
+                                next if mod.sorbet_constant_defined?(const)
 
-    mod.define_sorbet_constant!(const) { T.type_alias { mod.to_sorbet_type } }
-  end
+                                mod.define_sorbet_constant!(const) { T.type_alias { mod.to_sorbet_type } }
+                              end
 
   AbandonedCheckoutDetectedWebhookEvent = Dodopayments::Models::AbandonedCheckoutDetectedWebhookEvent
 
