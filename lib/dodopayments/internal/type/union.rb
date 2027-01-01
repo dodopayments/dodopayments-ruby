@@ -103,7 +103,7 @@ module Dodopayments
         # @param value [Object]
         #
         # @return [Dodopayments::Internal::Type::Converter, Class, nil]
-        private def resolve_variant(value)
+        def resolve_variant(value)
           case [@discriminator, value]
           in [_, Dodopayments::Internal::Type::BaseModel]
             value.class

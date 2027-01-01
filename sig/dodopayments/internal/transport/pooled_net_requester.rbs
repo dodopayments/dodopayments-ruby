@@ -10,7 +10,7 @@ module Dodopayments
             url: URI::Generic,
             headers: ::Hash[String, String],
             body: top,
-            deadline: Float
+            deadline: Float?
           }
 
         KEEP_ALIVE_TIMEOUT: 30
@@ -22,7 +22,7 @@ module Dodopayments
           url: URI::Generic
         ) -> top
 
-        def self.calibrate_socket_timeout: (top conn, Float deadline) -> void
+        def self.calibrate_socket_timeout: (top conn, Float? deadline) -> void
 
         def self.build_request: (
           Dodopayments::Internal::Transport::PooledNetRequester::request request
@@ -32,7 +32,7 @@ module Dodopayments
 
         private def with_pool: (
           URI::Generic url,
-          deadline: Float
+          deadline: Float?
         ) {
           (top arg0) -> void
         } -> void

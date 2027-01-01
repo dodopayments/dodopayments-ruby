@@ -358,6 +358,23 @@ class DodopaymentsTest < Minitest::Test
     )
   end
 
+  def test_idempotency_key_on_every_write
+    stub_request(:any, "http://localhost/things").to_return_json(status: 200, body: {})
+
+    dodo_payments = Dodopayments::Client.new(base_url: "http://localhost", bearer_token: "My Bearer Token")
+
+    [:post, :put, :patch, :delete, :get].each { dodo_payments.request(method: _1, path: "things") }
+
+    keys = {}
+    assert_requested(:any, "http://localhost/things", times: 5) do |req|
+      keys[req.method] = req.headers.transform_keys(&:downcase)["x-idempotency-key"]
+      true
+    end
+
+    assert_nil(keys.delete(:get))
+    assert_equal(4, keys.values.compact.uniq.length)
+  end
+
   def test_default_headers
     stub_request(:post, "http://localhost/checkouts").to_return_json(status: 200, body: {})
 
@@ -369,6 +386,67 @@ class DodopaymentsTest < Minitest::Test
       headers = req.headers.transform_keys(&:downcase)
       expected = req.body.nil? ? ["accept"] : %w[accept content-type]
       headers.fetch_values(*expected).each { refute_empty(_1) }
+    end
+  end
+
+  def test_path_parameter_must_name_a_segment
+    stub_request(:any, "http://localhost/things").to_return_json(status: 200, body: {})
+
+    dodo_payments = Dodopayments::Client.new(base_url: "http://localhost", bearer_token: "My Bearer Token")
+
+    [nil, "", ".", ".."].each do |value|
+      assert_raises(ArgumentError) { dodo_payments.request(method: :get, path: ["things/%1$s", value]) }
+    end
+
+    assert_not_requested(:any, /./)
+  end
+
+  def test_timeout_nil_has_no_deadline
+    server = TCPServer.new("127.0.0.1", 0)
+    thread = Thread.new do
+      2.times do
+        socket = server.accept
+        socket.gets("\r\n\r\n")
+        socket.write("HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 2\r\nconnection: close\r\n\r\n{}")
+        socket.close
+      end
+    end
+    WebMock.allow_net_connect!
+
+    options =
+      {base_url: "http://127.0.0.1:#{server.addr[1]}", bearer_token: "My Bearer Token", max_retries: 0}
+
+    for_client = Dodopayments::Client.new(**options, timeout: nil)
+    for_request = Dodopayments::Client.new(**options)
+
+    assert_equal({}, for_client.request(method: :get, path: "things"))
+    assert_equal({}, for_request.request(method: :get, path: "things", options: {timeout: nil}))
+  ensure
+    WebMock.disable_net_connect!
+    thread&.kill
+    server&.close
+  end
+
+  def test_retry_delay
+    stub_request(:any, "http://localhost/things").to_return_json(status: 200, body: {})
+
+    dodo_payments = Dodopayments::Client.new(base_url: "http://localhost", bearer_token: "My Bearer Token")
+
+    {
+      {"retry-after" => "0"} => 0,
+      {"retry-after" => "60"} => 60,
+      {"retry-after-ms" => "1500"} => 1.5
+    }.each do |headers, delay|
+      assert_equal(delay, dodo_payments.send(:retry_delay, headers, retry_count: 0))
+    end
+
+    past, later = [-5, 3600].map { (Time.now + _1).httpdate }
+    ignored = [nil, "-1", "61", "soon", past, later].map { {"retry-after" => _1} }
+    ignored += ["-1", "60001", "soon"].map { {"retry-after-ms" => _1} }
+
+    ignored.product([0, 1, 2, 3, 9]).each do |headers, retry_count|
+      max = [dodo_payments.initial_retry_delay * (2**retry_count), dodo_payments.max_retry_delay].min
+      assert_includes((max * 0.75)..max, dodo_payments.send(:retry_delay, headers, retry_count: retry_count))
     end
   end
 end

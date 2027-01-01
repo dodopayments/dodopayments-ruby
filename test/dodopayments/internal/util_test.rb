@@ -111,6 +111,15 @@ class Dodopayments::Test::UtilUriHandlingTest < Minitest::Test
     end
   end
 
+  def test_path_parameters
+    path = Dodopayments::Internal::Util.interpolate_path(["a/%1$s/f", "../b c?d#e%2e"])
+    assert_equal("a/..%2Fb%20c%3Fd%23e%252e/f", path)
+
+    [nil, "", ".", ".."].each do |value|
+      assert_raises(ArgumentError) { Dodopayments::Internal::Util.interpolate_path(["a/%1$s", value]) }
+    end
+  end
+
   def test_joining
     cases = [
       [

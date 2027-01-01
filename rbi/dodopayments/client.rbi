@@ -139,7 +139,7 @@ module Dodopayments
         environment: T.nilable(T.any(Symbol, String)),
         base_url: T.nilable(String),
         max_retries: Integer,
-        timeout: Float,
+        timeout: T.nilable(Float),
         initial_retry_delay: Float,
         max_retry_delay: Float,
         idempotency_header: String
@@ -165,6 +165,7 @@ module Dodopayments
       base_url: ENV["DODO_PAYMENTS_BASE_URL"],
       # Max number of retries to attempt after a failed retryable request.
       max_retries: Dodopayments::Client::DEFAULT_MAX_RETRIES,
+      # Request timeout in seconds. `nil` turns it off.
       timeout: Dodopayments::Client::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: Dodopayments::Client::DEFAULT_INITIAL_RETRY_DELAY,
       max_retry_delay: Dodopayments::Client::DEFAULT_MAX_RETRY_DELAY,

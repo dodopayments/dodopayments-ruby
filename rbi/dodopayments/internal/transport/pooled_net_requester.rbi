@@ -14,7 +14,7 @@ module Dodopayments
               url: URI::Generic,
               headers: T::Hash[String, String],
               body: T.anything,
-              deadline: Float
+              deadline: T.nilable(Float)
             }
           end
 
@@ -35,7 +35,7 @@ module Dodopayments
           end
 
           # @api private
-          sig { params(conn: Net::HTTP, deadline: Float).void }
+          sig { params(conn: Net::HTTP, deadline: T.nilable(Float)).void }
           def calibrate_socket_timeout(conn, deadline)
           end
 
@@ -55,7 +55,7 @@ module Dodopayments
         sig do
           params(
             url: URI::Generic,
-            deadline: Float,
+            deadline: T.nilable(Float),
             blk: T.proc.params(arg0: Net::HTTP).void
           ).void
         end

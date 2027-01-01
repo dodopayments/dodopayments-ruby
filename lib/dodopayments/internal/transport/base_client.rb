@@ -81,7 +81,7 @@ module Dodopayments
           #
           #   @option request [Integer] :max_retries
           #
-          #   @option request [Float] :timeout
+          #   @option request [Float, nil] :timeout
           #
           # @param status [Integer]
           #
@@ -156,7 +156,7 @@ module Dodopayments
         # @return [URI::Generic]
         attr_reader :base_url
 
-        # @return [Float]
+        # @return [Float, nil]
         attr_reader :timeout
 
         # @return [Integer]
@@ -181,7 +181,7 @@ module Dodopayments
         # @api private
         #
         # @param base_url [String]
-        # @param timeout [Float]
+        # @param timeout [Float, nil]
         # @param max_retries [Integer]
         # @param initial_retry_delay [Float]
         # @param max_retry_delay [Float]
@@ -283,7 +283,7 @@ module Dodopayments
 
           if @idempotency_header &&
              !headers.key?(@idempotency_header) &&
-             (!Net::HTTP::IDEMPOTENT_METHODS_.include?(method.to_s.upcase) || opts.key?(:idempotency_key))
+             (method != :get || opts.key?(:idempotency_key))
             headers[@idempotency_header] = opts.fetch(:idempotency_key) { generate_idempotency_key }
           end
 
@@ -291,8 +291,8 @@ module Dodopayments
             headers["x-stainless-retry-count"] = "0"
           end
 
-          timeout = opts.fetch(:timeout, @timeout).to_f.clamp(0..)
-          unless headers.key?("x-stainless-timeout") || timeout.zero?
+          timeout = opts.fetch(:timeout, @timeout)&.to_f&.clamp(0..)
+          unless headers.key?("x-stainless-timeout") || timeout.to_f.zero?
             headers["x-stainless-timeout"] = timeout.to_s
           end
 
@@ -332,19 +332,18 @@ module Dodopayments
         private def retry_delay(headers, retry_count:)
           # Non-standard extension
           span = Float(headers["retry-after-ms"], exception: false)&.then { _1 / 1000 }
-          return span if span
+          return span if span&.between?(0, 60)
 
           retry_header = headers["retry-after"]
-          return span if (span = Float(retry_header, exception: false))
-
-          span = retry_header&.then do
+          span = Float(retry_header, exception: false)
+          span ||= retry_header&.then do
             Time.httpdate(_1) - Time.now
           rescue ArgumentError
             nil
           end
-          return span if span
+          return span if span&.between?(0, 60)
 
-          scale = retry_count**2
+          scale = 2**retry_count
           jitter = 1 - (0.25 * rand)
           (@initial_retry_delay * scale * jitter).clamp(0, @max_retry_delay)
         end
@@ -363,7 +362,7 @@ module Dodopayments
         #
         #   @option request [Integer] :max_retries
         #
-        #   @option request [Float] :timeout
+        #   @option request [Float, nil] :timeout
         #
         # @param redirect_count [Integer]
         #
@@ -375,7 +374,7 @@ module Dodopayments
         # @return [Array(Integer, Net::HTTPResponse, Enumerable<String>)]
         def send_request(request, redirect_count:, retry_count:, send_retry_header:)
           url, headers, max_retries, timeout = request.fetch_values(:url, :headers, :max_retries, :timeout)
-          input = {**request.except(:timeout), deadline: Dodopayments::Internal::Util.monotonic_secs + timeout}
+          input = {**request.except(:timeout), deadline: timeout && (Dodopayments::Internal::Util.monotonic_secs + timeout)}
 
           if send_retry_header
             headers["x-stainless-retry-count"] = retry_count.to_s
@@ -565,7 +564,7 @@ module Dodopayments
               headers: T::Hash[String, String],
               body: T.anything,
               max_retries: Integer,
-              timeout: Float
+              timeout: T.nilable(Float)
             }
           end
         end
