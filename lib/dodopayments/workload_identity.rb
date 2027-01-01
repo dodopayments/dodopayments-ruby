@@ -228,7 +228,8 @@ module Dodopayments
           url = env!("ACTIONS_ID_TOKEN_REQUEST_URL")
           request_token = env!("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
           separator = url.include?("?") ? "&" : "?"
-          uri = URI("#{url}#{separator}audience=#{CGI.escape(audience || context.audience)}")
+          query = URI.encode_www_form(audience: audience || context.audience)
+          uri = URI("#{url}#{separator}#{query}")
           body = http_get(uri, {"authorization" => "bearer #{request_token}"})
           JSON.parse(body).fetch("value")
         end

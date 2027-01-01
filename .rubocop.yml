@@ -192,6 +192,9 @@ Style/ClassAndModuleChildren:
 Style/CommentAnnotation:
   Enabled: false
 
+Style/DirectiveScope:
+  Enabled: false
+
 # We should go back and add these docs, but ignore for now.
 Style/Documentation:
   Enabled: false
