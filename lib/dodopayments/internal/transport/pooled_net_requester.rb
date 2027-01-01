@@ -42,9 +42,9 @@ module Dodopayments
           # @api private
           #
           # @param conn [Net::HTTP]
-          # @param deadline [Float]
+          # @param deadline [Float, nil]
           def calibrate_socket_timeout(conn, deadline)
-            timeout = deadline - Dodopayments::Internal::Util.monotonic_secs
+            timeout = deadline && (deadline - Dodopayments::Internal::Util.monotonic_secs)
             conn.open_timeout = conn.read_timeout = conn.write_timeout = conn.continue_timeout = timeout
           end
 
@@ -94,14 +94,15 @@ module Dodopayments
         # @api private
         #
         # @param url [URI::Generic]
-        # @param deadline [Float]
+        # @param deadline [Float, nil]
         # @param blk [Proc]
         #
         # @raise [Timeout::Error]
         # @yieldparam [Net::HTTP]
         private def with_pool(url, deadline:, &blk)
           origin = Dodopayments::Internal::Util.uri_origin(url)
-          timeout = deadline - Dodopayments::Internal::Util.monotonic_secs
+          # A pool needs a limit, so a request without a deadline waits up to one year for a connection.
+          timeout = deadline ? deadline - Dodopayments::Internal::Util.monotonic_secs : 31_536_000
           pool =
             @mutex.synchronize do
               @pools[origin] ||= ConnectionPool.new(size: @size) do
@@ -124,7 +125,7 @@ module Dodopayments
         #
         #   @option request [Object] :body
         #
-        #   @option request [Float] :deadline
+        #   @option request [Float, nil] :deadline
         #
         # @return [Array(Integer, Net::HTTPResponse, Enumerable<String>)]
         def execute(request)
@@ -202,7 +203,9 @@ module Dodopayments
         end
 
         define_sorbet_constant!(:Request) do
-          T.type_alias { {method: Symbol, url: URI::Generic, headers: T::Hash[String, String], body: T.anything, deadline: Float} }
+          T.type_alias do
+            {method: Symbol, url: URI::Generic, headers: T::Hash[String, String], body: T.anything, deadline: T.nilable(Float)}
+          end
         end
       end
     end

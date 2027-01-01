@@ -69,7 +69,7 @@ module Dodopayments
 
         # @api private
         sig { params(value: T.anything).returns(T.nilable(T.anything)) }
-        private def resolve_variant(value)
+        def resolve_variant(value)
         end
 
         sig { params(other: T.anything).returns(T::Boolean) }
