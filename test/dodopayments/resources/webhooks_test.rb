@@ -146,4 +146,60 @@ class Dodopayments::Test::Resources::WebhooksTest < Dodopayments::Test::Resource
       end
     end
   end
+
+  def test_unwrap_without_headers
+    data =
+      "{\"business_id\":\"business_id\",\"data\":{\"abandoned_at\":\"2019-12-27T18:11:19.117Z\",\"abandonment_reason\":\"payment_failed\",\"brand_id\":\"brand_id\",\"customer_id\":\"customer_id\",\"payment_id\":\"payment_id\",\"status\":\"abandoned\",\"recovered_payment_id\":\"recovered_payment_id\"},\"timestamp\":\"2019-12-27T18:11:19.117Z\",\"type\":\"abandoned_checkout.detected\"}"
+
+    assert_raises(ArgumentError) do
+      @dodo_payments.webhooks.unwrap(data, headers: nil, key: "whsec_c2VjcmV0Cg==")
+    end
+  end
+
+  def test_unwrap_with_empty_headers
+    data =
+      "{\"business_id\":\"business_id\",\"data\":{\"abandoned_at\":\"2019-12-27T18:11:19.117Z\",\"abandonment_reason\":\"payment_failed\",\"brand_id\":\"brand_id\",\"customer_id\":\"customer_id\",\"payment_id\":\"payment_id\",\"status\":\"abandoned\",\"recovered_payment_id\":\"recovered_payment_id\"},\"timestamp\":\"2019-12-27T18:11:19.117Z\",\"type\":\"abandoned_checkout.detected\"}"
+
+    assert_raises(StandardWebhooks::WebhookVerificationError) do
+      @dodo_payments.webhooks.unwrap(data, headers: {}, key: "whsec_c2VjcmV0Cg==")
+    end
+  end
+
+  def test_unwrap_without_key
+    key = "whsec_c2VjcmV0Cg=="
+
+    webhook = StandardWebhooks::Webhook.new(key)
+
+    data =
+      "{\"business_id\":\"business_id\",\"data\":{\"abandoned_at\":\"2019-12-27T18:11:19.117Z\",\"abandonment_reason\":\"payment_failed\",\"brand_id\":\"brand_id\",\"customer_id\":\"customer_id\",\"payment_id\":\"payment_id\",\"status\":\"abandoned\",\"recovered_payment_id\":\"recovered_payment_id\"},\"timestamp\":\"2019-12-27T18:11:19.117Z\",\"type\":\"abandoned_checkout.detected\"}"
+    message_id = "1"
+    timestamp = Time.now.to_i.to_s
+    signature = webhook.sign(message_id, timestamp, data)
+    headers =
+      {"webhook-id" => message_id, "webhook-timestamp" => timestamp, "webhook-signature" => signature}
+
+    assert_raises(ArgumentError) do
+      @dodo_payments.webhooks.unwrap(data, headers: headers, key: nil)
+    end
+  end
+
+  def test_unwrap_with_empty_key
+    key = "whsec_c2VjcmV0Cg=="
+
+    webhook = StandardWebhooks::Webhook.new(key)
+
+    data =
+      "{\"business_id\":\"business_id\",\"data\":{\"abandoned_at\":\"2019-12-27T18:11:19.117Z\",\"abandonment_reason\":\"payment_failed\",\"brand_id\":\"brand_id\",\"customer_id\":\"customer_id\",\"payment_id\":\"payment_id\",\"status\":\"abandoned\",\"recovered_payment_id\":\"recovered_payment_id\"},\"timestamp\":\"2019-12-27T18:11:19.117Z\",\"type\":\"abandoned_checkout.detected\"}"
+    message_id = "1"
+    timestamp = Time.now.to_i.to_s
+    signature = webhook.sign(message_id, timestamp, data)
+    headers =
+      {"webhook-id" => message_id, "webhook-timestamp" => timestamp, "webhook-signature" => signature}
+
+    ["", "whsec_"].each do |empty_key|
+      assert_raises(ArgumentError) do
+        @dodo_payments.webhooks.unwrap(data, headers: headers, key: empty_key)
+      end
+    end
+  end
 end
