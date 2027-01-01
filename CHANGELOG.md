@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.46.1](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.0...v2.46.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **webhooks:** unwrap always verifies the signature, and raises ArgumentError when the headers are nil or the key is nil or empty. Use unsafe_unwrap to read an event without the check ([8acf193](https://github.com/dodopayments/dodopayments-ruby/commit/8acf193be8709a76cd79beb1fb4b01384f58ca54))
+
+
+### Documentation
+
+* name security@dodopayments.com in SECURITY.md ([8acf193](https://github.com/dodopayments/dodopayments-ruby/commit/8acf193be8709a76cd79beb1fb4b01384f58ca54))
+
 ## [2.46.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.45.0...v2.46.0) (2026-12-31)
 
 
