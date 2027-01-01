@@ -1,0 +1,22 @@
+module Dodopayments
+  module Models
+    type unknown_webhook_event =
+      { type: String?, business_id: String?, timestamp: Time? }
+
+    class UnknownWebhookEvent < Dodopayments::Internal::Type::BaseModel
+      attr_accessor type: String?
+
+      attr_accessor business_id: String?
+
+      attr_accessor timestamp: Time?
+
+      def initialize: (
+        ?type: String?,
+        ?business_id: String?,
+        ?timestamp: Time?
+      ) -> void
+
+      def to_hash: -> { type: String?, business_id: String?, timestamp: Time? }
+    end
+  end
+end
