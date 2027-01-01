@@ -60,7 +60,7 @@ module Dodopayments
     optional :max_retries, Integer
 
     # @!attribute timeout
-    #   Request timeout in seconds.
+    #   Request timeout in seconds. `nil` turns it off.
     #
     #   @return [Float, nil]
     optional :timeout, Float

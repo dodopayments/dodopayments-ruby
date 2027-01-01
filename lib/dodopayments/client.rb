@@ -143,6 +143,11 @@ module Dodopayments
     def request(req)
       return super if @workload_identity.nil?
 
+      # Both attempts send the same idempotency key.
+      unless req[:method] == :get
+        req = {**req, options: {idempotency_key: generate_idempotency_key, **req[:options].to_h}}
+      end
+
       token = @workload_identity.access_token
       begin
         super(workload_identity_authorize(req, token))
@@ -251,7 +256,7 @@ module Dodopayments
     #
     # @param max_retries [Integer] Max number of retries to attempt after a failed retryable request.
     #
-    # @param timeout [Float]
+    # @param timeout [Float, nil] Request timeout in seconds. `nil` turns it off.
     #
     # @param initial_retry_delay [Float]
     #
@@ -270,7 +275,7 @@ module Dodopayments
       max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY,
       idempotency_header: "X-Idempotency-Key"
     )
-      base_url ||= Dodopayments::Client::ENVIRONMENTS.fetch(environment&.to_sym || :live_mode) do
+      base_url ||= Dodopayments::Client::ENVIRONMENTS.fetch(environment&.to_sym || :production) do
         message = "environment must be one of #{Dodopayments::Client::ENVIRONMENTS.keys}, got #{environment}"
         raise ArgumentError.new(message)
       end

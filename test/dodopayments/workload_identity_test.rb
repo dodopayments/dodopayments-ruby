@@ -131,6 +131,17 @@ class DodopaymentsWorkloadIdentityTest < Minitest::Test
     assert_requested(:get, PROBE_URL, times: 1, headers: {"Authorization" => "Bearer access-2"})
   end
 
+  def test_unauthorized_retry_keeps_idempotency_key
+    stub_request(:post, TOKEN_URL).to_return_json(token_response("access-1"))
+    stub_request(:put, PROBE_URL).to_return_json({status: 401, body: {}}, {status: 200, body: {}})
+
+    new_client.request(method: :put, path: "probe")
+
+    keys = []
+    assert_requested(:put, PROBE_URL, times: 2) { keys << _1.headers["X-Idempotency-Key"] }
+    assert_equal(1, keys.compact.uniq.length)
+  end
+
   def test_bearer_token_and_workload_identity_are_exclusive
     e = assert_raises(ArgumentError) do
       Dodopayments::Client.new(

@@ -29,7 +29,7 @@ module Dodopayments
             headers: ::Hash[String, String],
             body: top,
             max_retries: Integer,
-            timeout: Float
+            timeout: Float?
           }
 
         MAX_REDIRECTS: 20
@@ -58,7 +58,7 @@ module Dodopayments
 
         attr_reader base_url: URI::Generic
 
-        attr_reader timeout: Float
+        attr_reader timeout: Float?
 
         attr_reader max_retries: Integer
 
@@ -75,7 +75,7 @@ module Dodopayments
 
         def initialize: (
           base_url: String,
-          ?timeout: Float,
+          ?timeout: Float?,
           ?max_retries: Integer,
           ?initial_retry_delay: Float,
           ?max_retry_delay: Float,

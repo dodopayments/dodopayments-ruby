@@ -258,7 +258,12 @@ module Dodopayments
         #
         # @return [String]
         def encode_path(path)
-          path.to_s.gsub(Dodopayments::Internal::Util::RFC_3986_NOT_PCHARS) { ERB::Util.url_encode(_1) }
+          segment = path.to_s
+          if ["", ".", ".."].include?(segment)
+            raise ArgumentError.new("A path parameter must not be empty, \".\" or \"..\", got #{segment.inspect}")
+          end
+
+          segment.gsub(Dodopayments::Internal::Util::RFC_3986_NOT_PCHARS) { ERB::Util.url_encode(_1) }
         end
 
         # @api private

@@ -23,7 +23,7 @@ module Dodopayments
           | Dodopayments::Internal::Type::Converter::input spec
         ) -> void
 
-        private def self.resolve_variant: (
+        def self.resolve_variant: (
           top value
         ) -> Dodopayments::Internal::Type::Converter::input?
 
