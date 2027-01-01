@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.46.3](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.2...v2.46.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **client:** an ID that is empty, "." or ".." raises ArgumentError before the request ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+* **client:** PUT requests send an idempotency key ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+* **client:** timeout: nil turns the timeout off ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+* **client:** use a Retry-After header only from 0 to 60 seconds, and the normal back-off otherwise ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+* **client:** with workload identity, a request that is sent again after a 401 keeps its idempotency key ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+* **webhooks:** an event type that this version does not know is an UnknownWebhookEvent. Before, it got the class of another event ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+* **webhooks:** unwrap accepts the request headers of Rack, Rails and other frameworks as they are, and a signature header that a proxy split or joined with commas ([1fe90eb](https://github.com/dodopayments/dodopayments-ruby/commit/1fe90eb6ca98da4ff563aa37f073a7b077110abc))
+
 ## [2.46.2](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.1...v2.46.2) (2027-01-01)
 
 
