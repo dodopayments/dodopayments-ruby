@@ -783,6 +783,8 @@ module Dodopayments
 
   TranslationsListResponse = Dodopayments::Models::TranslationsListResponse
 
+  TrialType = Dodopayments::Models::TrialType
+
   UnsafeUnwrapWebhookEvent = Dodopayments::Models::UnsafeUnwrapWebhookEvent
 
   UnwrapWebhookEvent = Dodopayments::Models::UnwrapWebhookEvent

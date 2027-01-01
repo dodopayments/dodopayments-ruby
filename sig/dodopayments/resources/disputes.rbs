@@ -11,13 +11,21 @@ module Dodopayments
       ) -> Dodopayments::GetDispute
 
       def list: (
+        ?amount_gte: Integer,
+        ?amount_lte: Integer,
+        ?billing_country: ::Array[Dodopayments::Models::DisputeListParams::billing_country],
         ?created_at_gte: Time,
         ?created_at_lte: Time,
+        ?currency: Dodopayments::Models::DisputeListParams::currency,
         ?customer_id: String,
         ?dispute_stage: Dodopayments::Models::DisputeListParams::dispute_stage,
+        ?dispute_stages: ::Array[Dodopayments::Models::dispute_stage],
         ?dispute_status: Dodopayments::Models::DisputeListParams::dispute_status,
+        ?dispute_statuses: ::Array[Dodopayments::Models::dispute_status],
         ?page_number: Integer,
         ?page_size: Integer,
+        ?sort_by: Dodopayments::Models::DisputeListParams::sort_by,
+        ?sort_order: Dodopayments::Models::DisputeListParams::sort_order,
         ?request_options: Dodopayments::request_opts
       ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Models::DisputeListResponse]
 

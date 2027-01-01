@@ -30,6 +30,13 @@ module Dodopayments
       #   @return [Integer]
       required :latency_ms, Integer
 
+      # @!attribute mock
+      #   True for a mock verdict of test mode, which does not come from the moderation
+      #   model. It is always false in live mode.
+      #
+      #   @return [Boolean]
+      required :mock, Dodopayments::Internal::Type::Boolean
+
       # @!attribute normalized_applied
       #   True when the text was also screened in a normalized form, with obfuscation such
       #   as invisible or look-alike characters removed.
@@ -69,7 +76,7 @@ module Dodopayments
       #   @return [Array<Symbol, Dodopayments::Models::ModerationCategory>]
       required :triggered, -> { Dodopayments::Internal::Type::ArrayOf[enum: Dodopayments::ModerationCategory] }
 
-      # @!method initialize(categories:, compound_triggered:, decision:, latency_ms:, normalized_applied:, notes:, passes:, provenance:, request_id:, triggered:)
+      # @!method initialize(categories:, compound_triggered:, decision:, latency_ms:, mock:, normalized_applied:, notes:, passes:, provenance:, request_id:, triggered:)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::ModerationScreenResponse} for more details.
       #
@@ -82,6 +89,8 @@ module Dodopayments
       #   @param decision [Symbol, Dodopayments::Models::ModerationDecision] The verdict. `allow` means the content passed. `deny` means block the content. `
       #
       #   @param latency_ms [Integer] The time the screen took, in milliseconds.
+      #
+      #   @param mock [Boolean] True for a mock verdict of test mode, which does not come from the moderation mo
       #
       #   @param normalized_applied [Boolean] True when the text was also screened in a normalized form, with obfuscation such
       #

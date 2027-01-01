@@ -68,6 +68,7 @@ module Dodopayments
         ?created_at_lte: Time,
         ?currency: Dodopayments::Models::SubscriptionListParams::currency,
         ?customer_id: String,
+        ?in_trial: bool,
         ?locale: String,
         ?next_billing_date_gte: Time,
         ?next_billing_date_lte: Time,

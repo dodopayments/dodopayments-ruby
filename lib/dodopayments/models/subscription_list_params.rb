@@ -51,6 +51,16 @@ module Dodopayments
       #   @return [String, nil]
       optional :customer_id, String
 
+      # @!attribute in_trial
+      #   Filter by the trial. `true` gives the subscriptions with a trial that runs now:
+      #   `status` is `active` and `trial_end` is after the current time. `false` gives
+      #   all other subscriptions. For a business with a very large number of
+      #   subscriptions, `false` can use all of the time of a list query. Then add a
+      #   filter, for example `created_at_gte`.
+      #
+      #   @return [Boolean, nil]
+      optional :in_trial, Dodopayments::Internal::Type::Boolean
+
       # @!attribute locale
       #   Shows the translated name, description and unit of the catalog entities in this
       #   locale. The value must be a code from `GET /locales`, for example `fr`. A field
@@ -150,7 +160,7 @@ module Dodopayments
       #   @return [Array<Symbol, Dodopayments::Models::SubscriptionStatus>, nil]
       optional :statuses, -> { Dodopayments::Internal::Type::ArrayOf[enum: Dodopayments::SubscriptionStatus] }
 
-      # @!method initialize(billing_country: nil, brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, locale: nil, next_billing_date_gte: nil, next_billing_date_lte: nil, page_number: nil, page_size: nil, payment_frequency_interval: nil, product_id: nil, q: nil, recurring_pre_tax_amount_gte: nil, recurring_pre_tax_amount_lte: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, request_options: {})
+      # @!method initialize(billing_country: nil, brand_id: nil, cancel_at_next_billing_date: nil, created_at_gte: nil, created_at_lte: nil, currency: nil, customer_id: nil, in_trial: nil, locale: nil, next_billing_date_gte: nil, next_billing_date_lte: nil, page_number: nil, page_size: nil, payment_frequency_interval: nil, product_id: nil, q: nil, recurring_pre_tax_amount_gte: nil, recurring_pre_tax_amount_lte: nil, sort_by: nil, sort_order: nil, status: nil, statuses: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::SubscriptionListParams} for more details.
       #
@@ -167,6 +177,8 @@ module Dodopayments
       #   @param currency [Symbol, Dodopayments::Models::SubscriptionListParams::Currency] Filter by currency
       #
       #   @param customer_id [String] Filter by customer id
+      #
+      #   @param in_trial [Boolean] Filter by the trial. `true` gives the subscriptions with a trial that runs now:
       #
       #   @param locale [String] Shows the translated name, description and unit of the catalog entities in this
       #

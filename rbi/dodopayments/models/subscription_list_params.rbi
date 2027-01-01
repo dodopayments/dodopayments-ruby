@@ -87,6 +87,17 @@ module Dodopayments
       sig { params(customer_id: String).void }
       attr_writer :customer_id
 
+      # Filter by the trial. `true` gives the subscriptions with a trial that runs now:
+      # `status` is `active` and `trial_end` is after the current time. `false` gives
+      # all other subscriptions. For a business with a very large number of
+      # subscriptions, `false` can use all of the time of a list query. Then add a
+      # filter, for example `created_at_gte`.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :in_trial
+
+      sig { params(in_trial: T::Boolean).void }
+      attr_writer :in_trial
+
       # Shows the translated name, description and unit of the catalog entities in this
       # locale. The value must be a code from `GET /locales`, for example `fr`. A field
       # with no translation, an unknown code, or no code shows the base text.
@@ -256,6 +267,7 @@ module Dodopayments
           created_at_lte: Time,
           currency: Dodopayments::SubscriptionListParams::Currency::OrSymbol,
           customer_id: String,
+          in_trial: T::Boolean,
           locale: String,
           next_billing_date_gte: Time,
           next_billing_date_lte: Time,
@@ -292,6 +304,12 @@ module Dodopayments
         currency: nil,
         # Filter by customer id
         customer_id: nil,
+        # Filter by the trial. `true` gives the subscriptions with a trial that runs now:
+        # `status` is `active` and `trial_end` is after the current time. `false` gives
+        # all other subscriptions. For a business with a very large number of
+        # subscriptions, `false` can use all of the time of a list query. Then add a
+        # filter, for example `created_at_gte`.
+        in_trial: nil,
         # Shows the translated name, description and unit of the catalog entities in this
         # locale. The value must be a code from `GET /locales`, for example `fr`. A field
         # with no translation, an unknown code, or no code shows the base text.
@@ -351,6 +369,7 @@ module Dodopayments
             created_at_lte: Time,
             currency: Dodopayments::SubscriptionListParams::Currency::OrSymbol,
             customer_id: String,
+            in_trial: T::Boolean,
             locale: String,
             next_billing_date_gte: Time,
             next_billing_date_lte: Time,

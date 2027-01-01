@@ -69,6 +69,11 @@ module Dodopayments
       sig { returns(Time) }
       attr_accessor :respond_by
 
+      # The last save of the draft evidence of the merchant. Null when the dispute has
+      # no draft.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :draft_updated_at
+
       # Dodo's fee for this dispute, net of reversals. It changes when the dispute is
       # resolved through Visa RDR. Null when no fee applies.
       sig { returns(T.nilable(Dodopayments::FeeAmount)) }
@@ -81,9 +86,23 @@ module Dodopayments
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :is_resolved_by_rdr
 
+      # The card network that has the reason code in its code list, for example `visa`
+      # or `upi`. If no list has the code, this is the network of the payment.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :network
+
+      # The reason code that the card network gave to the dispute, for example `10.4`.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :network_reason_code
+
       # Reason for the dispute
       sig { returns(T.nilable(String)) }
       attr_accessor :reason
+
+      # A short name for the dispute reason, for example "Fraud: card-absent
+      # transaction".
+      sig { returns(T.nilable(String)) }
+      attr_accessor :reason_title
 
       # Remarks
       sig { returns(T.nilable(String)) }
@@ -110,9 +129,13 @@ module Dodopayments
           payment_id: String,
           payment_provider: Dodopayments::GetDispute::PaymentProvider::OrSymbol,
           respond_by: Time,
+          draft_updated_at: T.nilable(Time),
           fee: T.nilable(Dodopayments::FeeAmount::OrHash),
           is_resolved_by_rdr: T.nilable(T::Boolean),
+          network: T.nilable(String),
+          network_reason_code: T.nilable(String),
           reason: T.nilable(String),
+          reason_title: T.nilable(String),
           remarks: T.nilable(String),
           terms_accepted_at: T.nilable(Time)
         ).returns(T.attached_class)
@@ -148,13 +171,24 @@ module Dodopayments
         # The time by which the merchant must respond to the dispute, in UTC. An open
         # dispute that has no response by this time is accepted.
         respond_by:,
+        # The last save of the draft evidence of the merchant. Null when the dispute has
+        # no draft.
+        draft_updated_at: nil,
         # Dodo's fee for this dispute, net of reversals. It changes when the dispute is
         # resolved through Visa RDR. Null when no fee applies.
         fee: nil,
         # Whether the dispute was resolved by Rapid Dispute Resolution
         is_resolved_by_rdr: nil,
+        # The card network that has the reason code in its code list, for example `visa`
+        # or `upi`. If no list has the code, this is the network of the payment.
+        network: nil,
+        # The reason code that the card network gave to the dispute, for example `10.4`.
+        network_reason_code: nil,
         # Reason for the dispute
         reason: nil,
+        # A short name for the dispute reason, for example "Fraud: card-absent
+        # transaction".
+        reason_title: nil,
         # Remarks
         remarks: nil,
         # The time when the customer accepted the policy links of the merchant at
@@ -181,9 +215,13 @@ module Dodopayments
             payment_provider:
               Dodopayments::GetDispute::PaymentProvider::TaggedSymbol,
             respond_by: Time,
+            draft_updated_at: T.nilable(Time),
             fee: T.nilable(Dodopayments::FeeAmount),
             is_resolved_by_rdr: T.nilable(T::Boolean),
+            network: T.nilable(String),
+            network_reason_code: T.nilable(String),
             reason: T.nilable(String),
+            reason_title: T.nilable(String),
             remarks: T.nilable(String),
             terms_accepted_at: T.nilable(Time)
           }

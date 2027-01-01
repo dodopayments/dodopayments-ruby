@@ -4,6 +4,7 @@ module Dodopayments
       {
         daily: ::Array[Dodopayments::Models::ModerationRetrieveUsageResponse::Daily],
         screens_to_next_block: Integer,
+        test_screens: Dodopayments::Models::ModerationRetrieveUsageResponse::TestScreens?,
         unbilled_screens: Integer
       }
 
@@ -12,17 +13,21 @@ module Dodopayments
 
       attr_accessor screens_to_next_block: Integer
 
+      attr_accessor test_screens: Dodopayments::Models::ModerationRetrieveUsageResponse::TestScreens?
+
       attr_accessor unbilled_screens: Integer
 
       def initialize: (
         daily: ::Array[Dodopayments::Models::ModerationRetrieveUsageResponse::Daily],
         screens_to_next_block: Integer,
+        test_screens: Dodopayments::Models::ModerationRetrieveUsageResponse::TestScreens?,
         unbilled_screens: Integer
       ) -> void
 
       def to_hash: -> {
         daily: ::Array[Dodopayments::Models::ModerationRetrieveUsageResponse::Daily],
         screens_to_next_block: Integer,
+        test_screens: Dodopayments::Models::ModerationRetrieveUsageResponse::TestScreens?,
         unbilled_screens: Integer
       }
 
@@ -36,6 +41,38 @@ module Dodopayments
         def initialize: (date: Date, screens: Integer) -> void
 
         def to_hash: -> { date: Date, screens: Integer }
+      end
+
+      type test_screens =
+        {
+          remaining: Integer,
+          resets_at: Time,
+          used: Integer,
+          weekly_limit: Integer
+        }
+
+      class TestScreens < Dodopayments::Internal::Type::BaseModel
+        attr_accessor remaining: Integer
+
+        attr_accessor resets_at: Time
+
+        attr_accessor used: Integer
+
+        attr_accessor weekly_limit: Integer
+
+        def initialize: (
+          remaining: Integer,
+          resets_at: Time,
+          used: Integer,
+          weekly_limit: Integer
+        ) -> void
+
+        def to_hash: -> {
+          remaining: Integer,
+          resets_at: Time,
+          used: Integer,
+          weekly_limit: Integer
+        }
       end
     end
   end

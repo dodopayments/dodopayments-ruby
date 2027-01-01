@@ -86,6 +86,13 @@ module Dodopayments
       #   @return [Time]
       required :respond_by, Time
 
+      # @!attribute draft_updated_at
+      #   The last save of the draft evidence of the merchant. Null when the dispute has
+      #   no draft.
+      #
+      #   @return [Time, nil]
+      optional :draft_updated_at, Time, nil?: true
+
       # @!attribute fee
       #   Dodo's fee for this dispute, net of reversals. It changes when the dispute is
       #   resolved through Visa RDR. Null when no fee applies.
@@ -99,11 +106,31 @@ module Dodopayments
       #   @return [Boolean, nil]
       optional :is_resolved_by_rdr, Dodopayments::Internal::Type::Boolean, nil?: true
 
+      # @!attribute network
+      #   The card network that has the reason code in its code list, for example `visa`
+      #   or `upi`. If no list has the code, this is the network of the payment.
+      #
+      #   @return [String, nil]
+      optional :network, String, nil?: true
+
+      # @!attribute network_reason_code
+      #   The reason code that the card network gave to the dispute, for example `10.4`.
+      #
+      #   @return [String, nil]
+      optional :network_reason_code, String, nil?: true
+
       # @!attribute reason
       #   Reason for the dispute
       #
       #   @return [String, nil]
       optional :reason, String, nil?: true
+
+      # @!attribute reason_title
+      #   A short name for the dispute reason, for example "Fraud: card-absent
+      #   transaction".
+      #
+      #   @return [String, nil]
+      optional :reason_title, String, nil?: true
 
       # @!attribute remarks
       #   Remarks
@@ -119,7 +146,7 @@ module Dodopayments
       #   @return [Time, nil]
       optional :terms_accepted_at, Time, nil?: true
 
-      # @!method initialize(accepted_policies:, amount:, brand_id:, business_id:, created_at:, currency:, customer:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, payment_provider:, respond_by:, fee: nil, is_resolved_by_rdr: nil, reason: nil, remarks: nil, terms_accepted_at: nil)
+      # @!method initialize(accepted_policies:, amount:, brand_id:, business_id:, created_at:, currency:, customer:, dispute_id:, dispute_stage:, dispute_status:, payment_id:, payment_provider:, respond_by:, draft_updated_at: nil, fee: nil, is_resolved_by_rdr: nil, network: nil, network_reason_code: nil, reason: nil, reason_title: nil, remarks: nil, terms_accepted_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Dodopayments::Models::GetDispute} for more details.
       #
@@ -149,11 +176,19 @@ module Dodopayments
       #
       #   @param respond_by [Time] The time by which the merchant must respond to the dispute, in UTC. An open disp
       #
+      #   @param draft_updated_at [Time, nil] The last save of the draft evidence of the merchant. Null when the dispute has n
+      #
       #   @param fee [Dodopayments::Models::FeeAmount, nil] Dodo's fee for this dispute, net of reversals. It changes when the dispute is re
       #
       #   @param is_resolved_by_rdr [Boolean, nil] Whether the dispute was resolved by Rapid Dispute Resolution
       #
+      #   @param network [String, nil] The card network that has the reason code in its code list, for example `visa` o
+      #
+      #   @param network_reason_code [String, nil] The reason code that the card network gave to the dispute, for example `10.4`.
+      #
       #   @param reason [String, nil] Reason for the dispute
+      #
+      #   @param reason_title [String, nil] A short name for the dispute reason, for example "Fraud: card-absent transaction
       #
       #   @param remarks [String, nil] Remarks
       #
