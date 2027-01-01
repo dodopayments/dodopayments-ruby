@@ -270,7 +270,7 @@ module Dodopayments
       max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY,
       idempotency_header: "X-Idempotency-Key"
     )
-      base_url ||= Dodopayments::Client::ENVIRONMENTS.fetch(environment&.to_sym || :live_mode) do
+      base_url ||= Dodopayments::Client::ENVIRONMENTS.fetch(environment&.to_sym || :production) do
         message = "environment must be one of #{Dodopayments::Client::ENVIRONMENTS.keys}, got #{environment}"
         raise ArgumentError.new(message)
       end
