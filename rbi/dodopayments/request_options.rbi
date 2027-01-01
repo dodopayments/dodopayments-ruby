@@ -45,7 +45,7 @@ module Dodopayments
     sig { returns(T.nilable(Integer)) }
     attr_accessor :max_retries
 
-    # Request timeout in seconds.
+    # Request timeout in seconds. `nil` turns it off.
     sig { returns(T.nilable(Float)) }
     attr_accessor :timeout
 
