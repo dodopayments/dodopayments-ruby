@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.46.2](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.1...v2.46.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **client:** keep query parameters without a value in a base URL or a request path, and no longer split them at a semicolon ([13a7baa](https://github.com/dodopayments/dodopayments-ruby/commit/13a7baa0992f7ddb1cf3dce4f0e93f900ac171d0))
+* **client:** skip empty segments of a query string, as before ([33ccc90](https://github.com/dodopayments/dodopayments-ruby/commit/33ccc90698fe7e677f6042c886222f5891dbf907))
+* **deps:** remove the cgi dependency, so that the gem installs without a compiler. If your app uses CGI, require it yourself ([13a7baa](https://github.com/dodopayments/dodopayments-ruby/commit/13a7baa0992f7ddb1cf3dce4f0e93f900ac171d0))
+
 ## [2.46.1](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.0...v2.46.1) (2027-01-01)
 
 
