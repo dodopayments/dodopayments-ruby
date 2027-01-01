@@ -287,6 +287,8 @@ module Dodopayments
         # @return [Hash{String=>Array<String>}]
         def decode_query(query)
           URI.decode_www_form(query.to_s).each_with_object({}) do |(key, value), acc|
+            next if key.empty? && value.empty?
+
             (acc[key] ||= []) << value
           end
         end

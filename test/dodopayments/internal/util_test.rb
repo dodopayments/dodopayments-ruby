@@ -153,7 +153,8 @@ class Dodopayments::Test::UtilUriHandlingTest < Minitest::Test
     cases = {
       "c2" => "h://a.b/c/c2",
       "/c2?f=g" => "h://a.b/c2?f=g",
-      "/c?f=g" => "h://a.b/c?d=e&f=g"
+      "/c?f=g" => "h://a.b/c?d=e&f=g",
+      "/c?f=g&&h=" => "h://a.b/c?d=e&f=g&h="
     }
 
     cases.each do |path, expected|
