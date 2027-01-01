@@ -49,7 +49,7 @@ module Dodopayments
 
       def unsafe_unwrap: (
         String payload
-      ) -> (Dodopayments::AbandonedCheckoutDetectedWebhookEvent
+      ) -> ((Dodopayments::AbandonedCheckoutDetectedWebhookEvent
       | Dodopayments::AbandonedCheckoutRecoveredWebhookEvent
       | Dodopayments::CheckoutSessionBlockedWebhookEvent
       | Dodopayments::CheckoutSessionCreatedWebhookEvent
@@ -121,12 +121,13 @@ module Dodopayments
       | Dodopayments::SubscriptionUpcomingResumeWebhookEvent
       | Dodopayments::SubscriptionUpdatePaymentMethodWebhookEvent
       | Dodopayments::SubscriptionUpdatedWebhookEvent)
+      | Dodopayments::Models::UnknownWebhookEvent)
 
       def unwrap: (
         String payload,
-        headers: ::Hash[String, String],
+        headers: ::Hash[String, String | ::Array[String]] | ::Enumerable[top],
         ?key: String?
-      ) -> (Dodopayments::AbandonedCheckoutDetectedWebhookEvent
+      ) -> ((Dodopayments::AbandonedCheckoutDetectedWebhookEvent
       | Dodopayments::AbandonedCheckoutRecoveredWebhookEvent
       | Dodopayments::CheckoutSessionBlockedWebhookEvent
       | Dodopayments::CheckoutSessionCreatedWebhookEvent
@@ -198,6 +199,7 @@ module Dodopayments
       | Dodopayments::SubscriptionUpcomingResumeWebhookEvent
       | Dodopayments::SubscriptionUpdatePaymentMethodWebhookEvent
       | Dodopayments::SubscriptionUpdatedWebhookEvent)
+      | Dodopayments::Models::UnknownWebhookEvent)
 
       def initialize: (client: Dodopayments::Client) -> void
     end
