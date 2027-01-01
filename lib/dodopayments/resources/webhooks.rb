@@ -206,8 +206,8 @@ module Dodopayments
         end
         values.each { |name, found| found.concat(Array(headers[name])) if found.empty? }
 
-        # A proxy can join the signatures with commas. The lookbehind keeps the time linear for a long header.
-        signatures = values.fetch("webhook-signature").join(" ").gsub(/(?<!\s)\s*,\s*(?=v\d+[a-z]*,)/, " ")
+        # A proxy can join the signatures with commas.
+        signatures = values.fetch("webhook-signature").join(" ").gsub(/,(?=\s*v\d+[a-z]*,)/, " ")
         signed_headers = {
           "webhook-id" => values.fetch("webhook-id").first,
           "webhook-timestamp" => values.fetch("webhook-timestamp").first,
