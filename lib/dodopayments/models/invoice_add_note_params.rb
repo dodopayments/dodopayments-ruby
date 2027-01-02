@@ -12,7 +12,8 @@ module Dodopayments
       #   @return [String]
       required :invoice_id, String
 
-      # @!method initialize(invoice_id:, request_options: {})
+      # @!method initialize(text:, invoice_id:, request_options: {})
+      #   @param text [String]
       #   @param invoice_id [String]
       #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
     end

@@ -4,7 +4,7 @@ module Dodopayments
   module Models
     module Blocklist
       module Customers
-        class NoteUpdateParams < Dodopayments::Models::Blocklist::Customers::NoteRequest
+        class NoteUpdateParams < Dodopayments::Models::Blocklist::Customers::BlocklistNoteRequest
           extend Dodopayments::Internal::Type::RequestParameters::Converter
           include Dodopayments::Internal::Type::RequestParameters
 
@@ -24,17 +24,25 @@ module Dodopayments
 
           sig do
             params(
+              note: String,
               entry_id: String,
               note_id: String,
               request_options: Dodopayments::RequestOptions::OrHash
             ).returns(T.attached_class)
           end
-          def self.new(entry_id:, note_id:, request_options: {})
+          def self.new(
+            # The text of the note
+            note:,
+            entry_id:,
+            note_id:,
+            request_options: {}
+          )
           end
 
           sig do
             override.returns(
               {
+                note: String,
                 entry_id: String,
                 note_id: String,
                 request_options: Dodopayments::RequestOptions

@@ -6,7 +6,7 @@ module Dodopayments
           { entry_id: String }
           & Dodopayments::Internal::Type::request_parameters
 
-        class NoteCreateParams < Dodopayments::Models::Blocklist::Customers::NoteRequest
+        class NoteCreateParams < Dodopayments::Models::Blocklist::Customers::BlocklistNoteRequest
           extend Dodopayments::Internal::Type::RequestParameters::Converter
           include Dodopayments::Internal::Type::RequestParameters
 
@@ -15,11 +15,13 @@ module Dodopayments
           def entry_id=: (String _) -> String
 
           def initialize: (
+            note: String,
             entry_id: String,
             ?request_options: Dodopayments::request_opts
           ) -> void
 
           def to_hash: -> {
+            note: String,
             entry_id: String,
             request_options: Dodopayments::RequestOptions
           }

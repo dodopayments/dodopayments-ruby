@@ -13,11 +13,17 @@ module Dodopayments
         def id=: (String _) -> String
 
         def initialize: (
+          products: ::Array[Dodopayments::ProductCollections::GroupProduct],
           id: String,
+          ?group_name: String?,
+          ?status: bool?,
           ?request_options: Dodopayments::request_opts
         ) -> void
 
         def to_hash: -> {
+          products: ::Array[Dodopayments::ProductCollections::GroupProduct],
+          group_name: String?,
+          status: bool?,
           id: String,
           request_options: Dodopayments::RequestOptions
         }

@@ -16,7 +16,7 @@ module Dodopayments
         updated_at: Time,
         addons: ::Array[String]?,
         description: String?,
-        digital_product_delivery: Dodopayments::DigitalProductDelivery?,
+        digital_product_delivery: Dodopayments::ProductDigitalDelivery?,
         image: String?,
         license_key_activation_message: String?,
         license_key_activations_limit: Integer?,
@@ -56,7 +56,7 @@ module Dodopayments
 
       attr_accessor description: String?
 
-      attr_accessor digital_product_delivery: Dodopayments::DigitalProductDelivery?
+      attr_accessor digital_product_delivery: Dodopayments::ProductDigitalDelivery?
 
       attr_accessor image: String?
 
@@ -89,7 +89,7 @@ module Dodopayments
         updated_at: Time,
         ?addons: ::Array[String]?,
         ?description: String?,
-        ?digital_product_delivery: Dodopayments::DigitalProductDelivery?,
+        ?digital_product_delivery: Dodopayments::ProductDigitalDelivery?,
         ?image: String?,
         ?license_key_activation_message: String?,
         ?license_key_activations_limit: Integer?,
@@ -115,7 +115,7 @@ module Dodopayments
         updated_at: Time,
         addons: ::Array[String]?,
         description: String?,
-        digital_product_delivery: Dodopayments::DigitalProductDelivery?,
+        digital_product_delivery: Dodopayments::ProductDigitalDelivery?,
         image: String?,
         license_key_activation_message: String?,
         license_key_activations_limit: Integer?,

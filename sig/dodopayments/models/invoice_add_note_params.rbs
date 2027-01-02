@@ -12,11 +12,13 @@ module Dodopayments
       def invoice_id=: (String _) -> String
 
       def initialize: (
+        text: String,
         invoice_id: String,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
       def to_hash: -> {
+        text: String,
         invoice_id: String,
         request_options: Dodopayments::RequestOptions
       }
