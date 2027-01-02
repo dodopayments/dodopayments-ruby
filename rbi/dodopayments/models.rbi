@@ -276,6 +276,8 @@ module Dodopayments
   DiscountRetrieveReservationsParams =
     Dodopayments::Models::DiscountRetrieveReservationsParams
 
+  Discounts = Dodopayments::Models::Discounts
+
   DiscountType = Dodopayments::Models::DiscountType
 
   DiscountUpdatedWebhookEvent =

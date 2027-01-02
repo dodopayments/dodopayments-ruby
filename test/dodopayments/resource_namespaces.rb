@@ -25,6 +25,9 @@ module Dodopayments
         end
       end
 
+      module Discounts
+      end
+
       module Disputes
       end
 
