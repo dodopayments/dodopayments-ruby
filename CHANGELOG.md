@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.48.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.47.0...v2.48.0) (2027-01-02)
+
+
+### Features
+
+* the SDK needs Ruby 3.3 or later. On Ruby 3.2, RubyGems and Bundler install the last version that supports it ([21370f7](https://github.com/dodopayments/dodopayments-ruby/commit/21370f74f131b74d3ca7fad1ba8ca90ae85f8055))
+
 ## [2.47.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.3...v2.47.0) (2027-01-02)
 
 
