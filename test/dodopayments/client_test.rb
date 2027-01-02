@@ -401,6 +401,51 @@ class DodopaymentsTest < Minitest::Test
     assert_not_requested(:any, /./)
   end
 
+  def test_error_code
+    stub_request(:any, "http://localhost/things").to_return_json(status: 404, body: {})
+
+    dodo_payments = Dodopayments::Client.new(base_url: "http://localhost", bearer_token: "My Bearer Token")
+
+    {
+      '{"code":"NOT_FOUND","message":"no such product"}' => "NOT_FOUND",
+      '{"error":"Unauthorized"}' => nil,
+      '{"code":404}' => nil,
+      '{"code":null}' => nil,
+      '["code"]' => nil,
+      '"code"' => nil,
+      "Not found" => nil,
+      "" => nil
+    }.each do |body, code|
+      stub_request(:get, "http://localhost/things").to_return(
+        status: 404,
+        body: body,
+        headers: {"content-type" => "application/json"}
+      )
+      error = assert_raises(Dodopayments::Errors::APIStatusError) { dodo_payments.request(method: :get, path: "things") }
+      code.nil? ? assert_nil(error.code, body) : assert_equal(code, error.code)
+    end
+  end
+
+  def test_auto_paging_each_without_a_block
+    stub_request(:any, "http://localhost/things").to_return_json(status: 200, body: {})
+
+    dodo_payments = Dodopayments::Client.new(base_url: "http://localhost", bearer_token: "My Bearer Token")
+
+    stub_request(:get, %r{\Ahttp://localhost/payments}).to_return_json(
+      {status: 200, body: {items: [{}, {}]}},
+      {status: 200, body: {items: [{}]}},
+      {status: 200, body: {items: []}}
+    )
+
+    page = dodo_payments.payments.list
+    items = page.auto_paging_each
+    assert_kind_of(Enumerator, items)
+    assert_equal(2, items.first(2).length)
+    assert_requested(:any, /./, times: 1)
+    assert_equal(3, items.count)
+    assert_requested(:any, /./, times: 3)
+  end
+
   def test_timeout_nil_has_no_deadline
     server = TCPServer.new("127.0.0.1", 0)
     thread = Thread.new do

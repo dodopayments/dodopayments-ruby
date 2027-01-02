@@ -233,6 +233,8 @@ module Dodopayments
 
   class DiscountRetrieveReservationsParams = Dodopayments::Models::DiscountRetrieveReservationsParams
 
+  module Discounts = Dodopayments::Models::Discounts
+
   module DiscountType = Dodopayments::Models::DiscountType
 
   class DiscountUpdatedWebhookEvent = Dodopayments::Models::DiscountUpdatedWebhookEvent
