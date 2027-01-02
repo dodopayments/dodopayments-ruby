@@ -7,9 +7,63 @@ module Dodopayments
       extend Dodopayments::Internal::Type::RequestParameters::Converter
       include Dodopayments::Internal::Type::RequestParameters
 
-      def initialize: (?request_options: Dodopayments::request_opts) -> void
+      def initialize: (
+        product_cart: ::Array[Dodopayments::ProductItemReq],
+        ?allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
+        ?billing_address: Dodopayments::CheckoutSessionBillingAddress?,
+        ?billing_currency: Dodopayments::Models::currency?,
+        ?cancel_url: String?,
+        ?confirm: bool,
+        ?custom_fields: ::Array[Dodopayments::CustomField]?,
+        ?customer: Dodopayments::Models::customer_request?,
+        ?customer_business_name: String?,
+        ?customization: Dodopayments::CheckoutSessionCustomization,
+        ?discount_code: String?,
+        ?discount_codes: ::Array[String]?,
+        ?feature_flags: Dodopayments::CheckoutSessionFlags,
+        ?force_3ds: bool?,
+        ?mandate_min_amount_inr_paise: Integer?,
+        ?metadata: Dodopayments::Models::metadata?,
+        ?minimal_address: bool?,
+        ?payment_method_id: String?,
+        ?product_collection_id: String?,
+        ?return_url: String?,
+        ?session_expires_in_minutes: Integer?,
+        ?short_link: bool,
+        ?show_saved_payment_methods: bool,
+        ?subscription_data: Dodopayments::SubscriptionData?,
+        ?tax_id: String?,
+        ?request_options: Dodopayments::request_opts
+      ) -> void
 
-      def to_hash: -> { request_options: Dodopayments::RequestOptions }
+      def to_hash: -> {
+        product_cart: ::Array[Dodopayments::ProductItemReq],
+        allowed_payment_method_types: ::Array[Dodopayments::Models::payment_method_types]?,
+        billing_address: Dodopayments::CheckoutSessionBillingAddress?,
+        billing_currency: Dodopayments::Models::currency?,
+        cancel_url: String?,
+        confirm: bool,
+        custom_fields: ::Array[Dodopayments::CustomField]?,
+        customer: Dodopayments::Models::customer_request?,
+        customer_business_name: String?,
+        customization: Dodopayments::CheckoutSessionCustomization,
+        discount_code: String?,
+        discount_codes: ::Array[String]?,
+        feature_flags: Dodopayments::CheckoutSessionFlags,
+        :force_3ds => bool?,
+        mandate_min_amount_inr_paise: Integer?,
+        metadata: Dodopayments::Models::metadata?,
+        minimal_address: bool?,
+        payment_method_id: String?,
+        product_collection_id: String?,
+        return_url: String?,
+        session_expires_in_minutes: Integer?,
+        short_link: bool,
+        show_saved_payment_methods: bool,
+        subscription_data: Dodopayments::SubscriptionData?,
+        tax_id: String?,
+        request_options: Dodopayments::RequestOptions
+      }
     end
   end
 end
