@@ -4,7 +4,7 @@ module Dodopayments
   module Models
     module Blocklist
       module Customers
-        class NoteCreateParams < Dodopayments::Models::Blocklist::Customers::BlocklistNoteRequest
+        class NoteCreateParams < Dodopayments::Models::Blocklist::Customers::BlockedCustomerNoteRequest
           extend Dodopayments::Internal::Type::RequestParameters::Converter
           include Dodopayments::Internal::Type::RequestParameters
 

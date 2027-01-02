@@ -4,7 +4,7 @@ module Dodopayments
   module Models
     module Blocklist
       module Customers
-        class BlocklistNoteRequest < Dodopayments::Internal::Type::BaseModel
+        class BlockedCustomerNoteRequest < Dodopayments::Internal::Type::BaseModel
           # @!attribute note
           #   The text of the note
           #

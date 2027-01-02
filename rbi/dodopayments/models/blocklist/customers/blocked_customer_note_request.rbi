@@ -4,11 +4,11 @@ module Dodopayments
   module Models
     module Blocklist
       module Customers
-        class BlocklistNoteRequest < Dodopayments::Internal::Type::BaseModel
+        class BlockedCustomerNoteRequest < Dodopayments::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
               T.any(
-                Dodopayments::Blocklist::Customers::BlocklistNoteRequest,
+                Dodopayments::Blocklist::Customers::BlockedCustomerNoteRequest,
                 Dodopayments::Internal::AnyHash
               )
             end
