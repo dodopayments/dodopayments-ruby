@@ -39,6 +39,11 @@ module Dodopayments
       sig { returns(T.nilable(T.anything)) }
       attr_accessor :body
 
+      # The code of the API error, for example `"NOT_FOUND"`. It is nil if the response
+      # has no code.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :code
+
       # @api private
       sig do
         params(

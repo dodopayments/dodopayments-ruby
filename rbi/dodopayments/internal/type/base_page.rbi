@@ -17,7 +17,10 @@ module Dodopayments
         def next_page
         end
 
+        # Yields each item of this page and of all pages after it. Without a block, it
+        # returns an `Enumerator` of these items.
         sig { overridable.params(blk: T.proc.params(arg0: Elem).void).void }
+        sig { overridable.returns(T::Enumerator[Elem]) }
         def auto_paging_each(&blk)
         end
 

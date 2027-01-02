@@ -1,0 +1,17 @@
+module Dodopayments
+  module Models
+    class DiscountCustomer = Discounts::DiscountCustomer
+
+    module Discounts
+      type discount_customer = { customer_id: String }
+
+      class DiscountCustomer < Dodopayments::Internal::Type::BaseModel
+        attr_accessor customer_id: String
+
+        def initialize: (customer_id: String) -> void
+
+        def to_hash: -> { customer_id: String }
+      end
+    end
+  end
+end
