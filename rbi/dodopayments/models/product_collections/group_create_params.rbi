@@ -20,16 +20,37 @@ module Dodopayments
 
         sig do
           params(
+            products:
+              T::Array[Dodopayments::ProductCollections::GroupProduct::OrHash],
             id: String,
+            group_name: T.nilable(String),
+            status: T.nilable(T::Boolean),
             request_options: Dodopayments::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
-        def self.new(id:, request_options: {})
+        def self.new(
+          # Products in this group
+          products:,
+          id:,
+          # Optional group name. Multiple groups can have null names, but named groups must
+          # be unique per collection
+          group_name: nil,
+          # Status of the group (defaults to true if not provided)
+          status: nil,
+          request_options: {}
+        )
         end
 
         sig do
           override.returns(
-            { id: String, request_options: Dodopayments::RequestOptions }
+            {
+              products:
+                T::Array[Dodopayments::ProductCollections::GroupProduct],
+              group_name: T.nilable(String),
+              status: T.nilable(T::Boolean),
+              id: String,
+              request_options: Dodopayments::RequestOptions
+            }
           )
         end
         def to_hash

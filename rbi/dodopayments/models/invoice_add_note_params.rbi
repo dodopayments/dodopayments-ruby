@@ -19,16 +19,21 @@ module Dodopayments
 
       sig do
         params(
+          text: String,
           invoice_id: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
-      def self.new(invoice_id:, request_options: {})
+      def self.new(text:, invoice_id:, request_options: {})
       end
 
       sig do
         override.returns(
-          { invoice_id: String, request_options: Dodopayments::RequestOptions }
+          {
+            text: String,
+            invoice_id: String,
+            request_options: Dodopayments::RequestOptions
+          }
         )
       end
       def to_hash
