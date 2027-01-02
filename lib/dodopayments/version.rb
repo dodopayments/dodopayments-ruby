@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module Dodopayments
-  VERSION = "2.46.2"
+  VERSION = "2.46.3"
 end
