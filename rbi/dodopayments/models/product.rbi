@@ -63,15 +63,13 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      # Digital-product-delivery payload, present on grants for `digital_files`
-      # entitlements. Each file carries a short-lived presigned download URL.
-      sig { returns(T.nilable(Dodopayments::DigitalProductDelivery)) }
+      sig { returns(T.nilable(Dodopayments::Product::DigitalProductDelivery)) }
       attr_reader :digital_product_delivery
 
       sig do
         params(
           digital_product_delivery:
-            T.nilable(Dodopayments::DigitalProductDelivery::OrHash)
+            T.nilable(Dodopayments::Product::DigitalProductDelivery::OrHash)
         ).void
       end
       attr_writer :digital_product_delivery
@@ -144,7 +142,7 @@ module Dodopayments
           addons: T.nilable(T::Array[String]),
           description: T.nilable(String),
           digital_product_delivery:
-            T.nilable(Dodopayments::DigitalProductDelivery::OrHash),
+            T.nilable(Dodopayments::Product::DigitalProductDelivery::OrHash),
           image: T.nilable(String),
           license_key_activation_message: T.nilable(String),
           license_key_activations_limit: T.nilable(Integer),
@@ -185,8 +183,6 @@ module Dodopayments
         addons: nil,
         # Description of the product, optional.
         description: nil,
-        # Digital-product-delivery payload, present on grants for `digital_files`
-        # entitlements. Each file carries a short-lived presigned download URL.
         digital_product_delivery: nil,
         # URL of the product image, optional.
         image: nil,
@@ -228,7 +224,7 @@ module Dodopayments
             addons: T.nilable(T::Array[String]),
             description: T.nilable(String),
             digital_product_delivery:
-              T.nilable(Dodopayments::DigitalProductDelivery),
+              T.nilable(Dodopayments::Product::DigitalProductDelivery),
             image: T.nilable(String),
             license_key_activation_message: T.nilable(String),
             license_key_activations_limit: T.nilable(Integer),
@@ -242,6 +238,116 @@ module Dodopayments
         )
       end
       def to_hash
+      end
+
+      class DigitalProductDelivery < Dodopayments::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Dodopayments::Product::DigitalProductDelivery,
+              Dodopayments::Internal::AnyHash
+            )
+          end
+
+        # External URL to digital product
+        sig { returns(T.nilable(String)) }
+        attr_accessor :external_url
+
+        # Uploaded files of digital product
+        sig do
+          returns(
+            T.nilable(
+              T::Array[Dodopayments::Product::DigitalProductDelivery::File]
+            )
+          )
+        end
+        attr_accessor :files
+
+        # Instructions to download and use the digital product
+        sig { returns(T.nilable(String)) }
+        attr_accessor :instructions
+
+        sig do
+          params(
+            external_url: T.nilable(String),
+            files:
+              T.nilable(
+                T::Array[
+                  Dodopayments::Product::DigitalProductDelivery::File::OrHash
+                ]
+              ),
+            instructions: T.nilable(String)
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # External URL to digital product
+          external_url: nil,
+          # Uploaded files of digital product
+          files: nil,
+          # Instructions to download and use the digital product
+          instructions: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              external_url: T.nilable(String),
+              files:
+                T.nilable(
+                  T::Array[Dodopayments::Product::DigitalProductDelivery::File]
+                ),
+              instructions: T.nilable(String)
+            }
+          )
+        end
+        def to_hash
+        end
+
+        class File < Dodopayments::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Dodopayments::Product::DigitalProductDelivery::File,
+                Dodopayments::Internal::AnyHash
+              )
+            end
+
+          # Identifier of the uploaded file
+          sig { returns(String) }
+          attr_accessor :file_id
+
+          # Name of the uploaded file
+          sig { returns(String) }
+          attr_accessor :file_name
+
+          # URL for downloading the file
+          sig { returns(String) }
+          attr_accessor :url
+
+          sig do
+            params(file_id: String, file_name: String, url: String).returns(
+              T.attached_class
+            )
+          end
+          def self.new(
+            # Identifier of the uploaded file
+            file_id:,
+            # Name of the uploaded file
+            file_name:,
+            # URL for downloading the file
+            url:
+          )
+          end
+
+          sig do
+            override.returns(
+              { file_id: String, file_name: String, url: String }
+            )
+          end
+          def to_hash
+          end
+        end
       end
     end
   end

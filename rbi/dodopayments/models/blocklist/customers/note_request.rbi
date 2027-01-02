@@ -13,14 +13,18 @@ module Dodopayments
               )
             end
 
+          # The text of the note
           sig { returns(String) }
-          attr_accessor :text
+          attr_accessor :note
 
-          sig { params(text: String).returns(T.attached_class) }
-          def self.new(text:)
+          sig { params(note: String).returns(T.attached_class) }
+          def self.new(
+            # The text of the note
+            note:
+          )
           end
 
-          sig { override.returns({ text: String }) }
+          sig { override.returns({ note: String }) }
           def to_hash
           end
         end

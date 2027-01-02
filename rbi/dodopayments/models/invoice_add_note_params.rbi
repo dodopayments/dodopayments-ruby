@@ -2,7 +2,7 @@
 
 module Dodopayments
   module Models
-    class InvoiceAddNoteParams < Dodopayments::Models::Blocklist::Customers::NoteRequest
+    class InvoiceAddNoteParams < Dodopayments::Internal::Type::BaseModel
       extend Dodopayments::Internal::Type::RequestParameters::Converter
       include Dodopayments::Internal::Type::RequestParameters
 
@@ -17,18 +17,26 @@ module Dodopayments
       sig { returns(String) }
       attr_accessor :invoice_id
 
+      sig { returns(String) }
+      attr_accessor :text
+
       sig do
         params(
           invoice_id: String,
+          text: String,
           request_options: Dodopayments::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
-      def self.new(invoice_id:, request_options: {})
+      def self.new(invoice_id:, text:, request_options: {})
       end
 
       sig do
         override.returns(
-          { invoice_id: String, request_options: Dodopayments::RequestOptions }
+          {
+            invoice_id: String,
+            text: String,
+            request_options: Dodopayments::RequestOptions
+          }
         )
       end
       def to_hash
