@@ -63,6 +63,8 @@ page.auto_paging_each do |payment|
 end
 ```
 
+Without a block, `#auto_paging_each` returns an `Enumerator`, for example for `page.auto_paging_each.first(100)`.
+
 Alternatively, you can use the `#next_page?` and `#next_page` methods for more granular control working with pages.
 
 ```ruby
@@ -107,8 +109,11 @@ rescue Dodopayments::Errors::RateLimitError => e
 rescue Dodopayments::Errors::APIStatusError => e
   puts("Another non-200-range status code was received")
   puts(e.status)
+  puts(e.code)  # the code of the API error, for example "NOT_FOUND"
 end
 ```
+
+The `code` of an error is the code of the API error, for example `"NOT_FOUND"`. It is `nil` if the response has no code.
 
 Error codes are as follows:
 
@@ -195,9 +200,9 @@ checkout_session_response =
   dodo_payments.checkout_sessions.create(
     product_cart: [{product_id: "pdt_example", quantity: 1}],
     request_options: {
-      extra_query: {my_query_parameter: value},
-      extra_body: {my_body_parameter: value},
-      extra_headers: {"my-header": value}
+      extra_query: {my_query_parameter: "value"},
+      extra_body: {my_body_parameter: "value"},
+      extra_headers: {"my-header": "value"}
     }
   )
 
@@ -210,10 +215,10 @@ If you want to explicitly send an extra param, you can do so with the `extra_que
 
 #### Undocumented endpoints
 
-To make requests to undocumented endpoints while retaining the benefit of auth, retries, and so on, you can make requests using `client.request`, like so:
+To make requests to undocumented endpoints while retaining the benefit of auth, retries, and so on, you can make requests using `dodo_payments.request`, like so:
 
 ```ruby
-response = client.request(
+response = dodo_payments.request(
   method: :post,
   path: '/undocumented/endpoint',
   query: {"dog": "woof"},
@@ -293,7 +298,7 @@ This package considers improvements to the (non-runtime) `*.rbi` and `*.rbs` typ
 
 ## Requirements
 
-Ruby 3.2.0 or higher.
+Ruby 3.2.0 or higher. The release after this one needs Ruby 3.3 or higher.
 
 ## Contributing
 

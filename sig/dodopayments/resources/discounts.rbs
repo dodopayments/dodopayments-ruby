@@ -1,6 +1,8 @@
 module Dodopayments
   module Resources
     class Discounts
+      attr_reader customers: Dodopayments::Resources::Discounts::Customers
+
       def create: (
         amount: Integer,
         type: Dodopayments::Models::discount_type,

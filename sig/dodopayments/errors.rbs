@@ -25,6 +25,8 @@ module Dodopayments
 
       attr_accessor body: top?
 
+      attr_accessor code: String?
+
       def initialize: (
         url: URI::Generic,
         ?status: Integer?,
