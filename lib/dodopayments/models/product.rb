@@ -92,11 +92,9 @@ module Dodopayments
       optional :description, String, nil?: true
 
       # @!attribute digital_product_delivery
-      #   Digital-product-delivery payload, present on grants for `digital_files`
-      #   entitlements. Each file carries a short-lived presigned download URL.
       #
-      #   @return [Dodopayments::Models::DigitalProductDelivery, nil]
-      optional :digital_product_delivery, -> { Dodopayments::DigitalProductDelivery }, nil?: true
+      #   @return [Dodopayments::Models::ProductDigitalDelivery, nil]
+      optional :digital_product_delivery, -> { Dodopayments::ProductDigitalDelivery }, nil?: true
 
       # @!attribute image
       #   URL of the product image, optional.
@@ -184,7 +182,7 @@ module Dodopayments
       #
       #   @param description [String, nil] Description of the product, optional.
       #
-      #   @param digital_product_delivery [Dodopayments::Models::DigitalProductDelivery, nil] Digital-product-delivery payload, present on grants for `digital_files`
+      #   @param digital_product_delivery [Dodopayments::Models::ProductDigitalDelivery, nil]
       #
       #   @param image [String, nil] URL of the product image, optional.
       #

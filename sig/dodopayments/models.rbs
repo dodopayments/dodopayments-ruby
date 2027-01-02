@@ -555,6 +555,10 @@ module Dodopayments
 
   class ProductCreateParams = Dodopayments::Models::ProductCreateParams
 
+  class ProductDigitalDelivery = Dodopayments::Models::ProductDigitalDelivery
+
+  class ProductDigitalDeliveryFile = Dodopayments::Models::ProductDigitalDeliveryFile
+
   class ProductEntitlementSummary = Dodopayments::Models::ProductEntitlementSummary
 
   class ProductItemReq = Dodopayments::Models::ProductItemReq
