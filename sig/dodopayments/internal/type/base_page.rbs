@@ -6,7 +6,9 @@ module Dodopayments
 
         def next_page: -> instance
 
-        def auto_paging_each: { (Elem arg0) -> void } -> void
+        def auto_paging_each:
+          { (Elem arg0) -> void } -> void
+          | -> ::Enumerator[Elem, void]
 
         def to_enum: -> Enumerable[Elem]
 

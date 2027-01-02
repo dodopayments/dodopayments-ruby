@@ -1,0 +1,20 @@
+module Dodopayments
+  module Models
+    module Discounts
+      type customer_attach_response =
+        { items: ::Array[Dodopayments::Discounts::DiscountCustomer] }
+
+      class CustomerAttachResponse < Dodopayments::Internal::Type::BaseModel
+        attr_accessor items: ::Array[Dodopayments::Discounts::DiscountCustomer]
+
+        def initialize: (
+          items: ::Array[Dodopayments::Discounts::DiscountCustomer]
+        ) -> void
+
+        def to_hash: -> {
+          items: ::Array[Dodopayments::Discounts::DiscountCustomer]
+        }
+      end
+    end
+  end
+end

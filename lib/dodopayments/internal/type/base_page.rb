@@ -24,10 +24,13 @@ module Dodopayments
 
         # @api public
         #
+        # Yields each item of this page and of all pages after it. Without a block, it
+        # returns an `Enumerator` of these items.
+        #
         # @param blk [Proc]
         #
         # @yieldparam [generic<Elem>]
-        # @return [void]
+        # @return [Enumerator<generic<Elem>>, nil]
         def auto_paging_each(&blk) = (raise NotImplementedError)
 
         # @return [Enumerable<generic<Elem>>]

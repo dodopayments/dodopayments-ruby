@@ -43,9 +43,7 @@ module Dodopayments
       #
       # @yieldparam [generic<Elem>]
       def auto_paging_each(&blk)
-        unless block_given?
-          raise ArgumentError.new("A block must be given to ##{__method__}")
-        end
+        return to_enum unless block_given?
 
         page = self
         loop do
