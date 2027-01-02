@@ -13,8 +13,18 @@ module Dodopayments
         #   @return [String]
         required :id, String
 
-        # @!method initialize(id:, request_options: {})
+        # @!method initialize(products:, id:, group_name: nil, status: nil, request_options: {})
+        #   Some parameter documentations has been truncated, see
+        #   {Dodopayments::Models::ProductCollections::GroupCreateParams} for more details.
+        #
+        #   @param products [Array<Dodopayments::Models::ProductCollections::GroupProduct>] Products in this group
+        #
         #   @param id [String]
+        #
+        #   @param group_name [String, nil] Optional group name. Multiple groups can have null names, but named groups must
+        #
+        #   @param status [Boolean, nil] Status of the group (defaults to true if not provided)
+        #
         #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
       end
     end

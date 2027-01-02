@@ -19,12 +19,14 @@ module Dodopayments
           def note_id=: (String _) -> String
 
           def initialize: (
+            text: String,
             entry_id: String,
             note_id: String,
             ?request_options: Dodopayments::request_opts
           ) -> void
 
           def to_hash: -> {
+            text: String,
             entry_id: String,
             note_id: String,
             request_options: Dodopayments::RequestOptions
