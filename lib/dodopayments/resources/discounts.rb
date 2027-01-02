@@ -3,6 +3,9 @@
 module Dodopayments
   module Resources
     class Discounts
+      # @return [Dodopayments::Resources::Discounts::Customers]
+      attr_reader :customers
+
       # Some parameter documentations has been truncated, see
       # {Dodopayments::Models::DiscountCreateParams} for more details.
       #
@@ -232,6 +235,7 @@ module Dodopayments
       # @param client [Dodopayments::Client]
       def initialize(client:)
         @client = client
+        @customers = Dodopayments::Resources::Discounts::Customers.new(client: client)
       end
     end
   end
