@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.47.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.3...v2.47.0) (2027-01-02)
+
+
+### Features
+
+* **api:** list, attach and detach the customers of a discount, with discounts.customers ([c9faf79](https://github.com/dodopayments/dodopayments-ruby/commit/c9faf79ed67a5cc6b09ddf299d027af2cf8e7305))
+* **client:** APIError has a code attribute with the error code of the API, for example NOT_FOUND. It is nil when the response has none ([c9faf79](https://github.com/dodopayments/dodopayments-ruby/commit/c9faf79ed67a5cc6b09ddf299d027af2cf8e7305))
+* **client:** auto_paging_each without a block returns an Enumerator, for example for page.auto_paging_each.first(100) ([c9faf79](https://github.com/dodopayments/dodopayments-ruby/commit/c9faf79ed67a5cc6b09ddf299d027af2cf8e7305))
+
+
+### Bug Fixes
+
+* **docs:** the release after this one needs Ruby 3.3 or later ([c9faf79](https://github.com/dodopayments/dodopayments-ruby/commit/c9faf79ed67a5cc6b09ddf299d027af2cf8e7305))
+* **docs:** the samples in the README compile, and CI checks them ([c9faf79](https://github.com/dodopayments/dodopayments-ruby/commit/c9faf79ed67a5cc6b09ddf299d027af2cf8e7305))
+
 ## [2.46.3](https://github.com/dodopayments/dodopayments-ruby/compare/v2.46.2...v2.46.3) (2027-01-01)
 
 
