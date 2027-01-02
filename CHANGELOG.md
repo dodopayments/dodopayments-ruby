@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.48.1](https://github.com/dodopayments/dodopayments-ruby/compare/v2.48.0...v2.48.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **api:** blocklist.customers.notes.create and update take the field note. Before, they took text, and the API refused each request with a 422 ([cf95c03](https://github.com/dodopayments/dodopayments-ruby/commit/cf95c03910f8dc4ed245452649dd9dd4a8f19a40))
+* **api:** digital_product_delivery of a product has the type ProductDigitalDelivery, with the fields that the API sends: file_name and url of each file, and files can be null. Before, it had the fields of an entitlement grant ([cf95c03](https://github.com/dodopayments/dodopayments-ruby/commit/cf95c03910f8dc4ed245452649dd9dd4a8f19a40))
+* **api:** the fields of blocklist notes and of the digital delivery of a product ([a34c45f](https://github.com/dodopayments/dodopayments-ruby/commit/a34c45f7f36ad53028f47bae9cc07fa68b7a6705))
+* **types:** all request fields in the types of 8 params classes ([44bdf1f](https://github.com/dodopayments/dodopayments-ruby/commit/44bdf1f67feb28ccb8e6ee4ffa8b2a5a1e8c2ea1))
+* **types:** the Sorbet, RBS and YARD types of 8 params classes, for example CheckoutSessionCreateParams, have all request fields. Before, they had only the fields that the class adds itself ([84059cf](https://github.com/dodopayments/dodopayments-ruby/commit/84059cf1875ecb7ab17e0a4bb600a1cc95383871))
+
 ## [2.48.0](https://github.com/dodopayments/dodopayments-ruby/compare/v2.47.0...v2.48.0) (2027-01-02)
 
 
