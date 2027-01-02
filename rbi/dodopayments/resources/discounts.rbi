@@ -3,6 +3,9 @@
 module Dodopayments
   module Resources
     class Discounts
+      sig { returns(Dodopayments::Resources::Discounts::Customers) }
+      attr_reader :customers
+
       # POST /discounts If `code` is omitted or empty, a random 16-char uppercase code
       # is generated.
       sig do

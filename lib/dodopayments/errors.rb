@@ -46,6 +46,11 @@ module Dodopayments
       # @return [Object, nil]
       attr_accessor :body
 
+      # The code of the API error, for example `"NOT_FOUND"`. It is nil if the response
+      # has no code.
+      # @return [String, nil]
+      attr_accessor :code
+
       # @api private
       #
       # @param url [URI::Generic]
@@ -181,6 +186,8 @@ module Dodopayments
       # @param message [String, nil]
       def initialize(url:, status:, headers:, body:, request:, response:, message: nil)
         message ||= {url: url.to_s, status: status, body: body}
+        code = body[:code] if body.is_a?(Hash)
+        @code = code if code.is_a?(String)
         super(
           url: url,
           status: status,
