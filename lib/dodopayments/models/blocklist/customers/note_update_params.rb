@@ -19,7 +19,8 @@ module Dodopayments
           #   @return [String]
           required :note_id, String
 
-          # @!method initialize(entry_id:, note_id:, request_options: {})
+          # @!method initialize(text:, entry_id:, note_id:, request_options: {})
+          #   @param text [String]
           #   @param entry_id [String]
           #   @param note_id [String]
           #   @param request_options [Dodopayments::RequestOptions, Hash{Symbol=>Object}]
