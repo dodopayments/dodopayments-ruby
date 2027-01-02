@@ -6,7 +6,7 @@ module Dodopayments
           { entry_id: String }
           & Dodopayments::Internal::Type::request_parameters
 
-        class NoteCreateParams < Dodopayments::Models::Blocklist::Customers::NoteRequest
+        class NoteCreateParams < Dodopayments::Models::Blocklist::Customers::BlocklistNoteRequest
           extend Dodopayments::Internal::Type::RequestParameters::Converter
           include Dodopayments::Internal::Type::RequestParameters
 
