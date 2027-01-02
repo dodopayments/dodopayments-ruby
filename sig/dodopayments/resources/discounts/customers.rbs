@@ -1,0 +1,28 @@
+module Dodopayments
+  module Resources
+    class Discounts
+      class Customers
+        def list: (
+          String discount_id,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Internal::DefaultPageNumberPagination[Dodopayments::Discounts::DiscountCustomer]
+
+        def attach: (
+          String discount_id,
+          customer_ids: ::Array[String],
+          ?request_options: Dodopayments::request_opts
+        ) -> Dodopayments::Models::Discounts::CustomerAttachResponse
+
+        def detach: (
+          String customer_id,
+          discount_id: String,
+          ?request_options: Dodopayments::request_opts
+        ) -> nil
+
+        def initialize: (client: Dodopayments::Client) -> void
+      end
+    end
+  end
+end

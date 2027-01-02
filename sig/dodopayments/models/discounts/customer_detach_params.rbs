@@ -1,0 +1,30 @@
+module Dodopayments
+  module Models
+    module Discounts
+      type customer_detach_params =
+        { discount_id: String, customer_id: String }
+        & Dodopayments::Internal::Type::request_parameters
+
+      class CustomerDetachParams < Dodopayments::Internal::Type::BaseModel
+        extend Dodopayments::Internal::Type::RequestParameters::Converter
+        include Dodopayments::Internal::Type::RequestParameters
+
+        attr_accessor discount_id: String
+
+        attr_accessor customer_id: String
+
+        def initialize: (
+          discount_id: String,
+          customer_id: String,
+          ?request_options: Dodopayments::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          discount_id: String,
+          customer_id: String,
+          request_options: Dodopayments::RequestOptions
+        }
+      end
+    end
+  end
+end
