@@ -63,15 +63,13 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      # Digital-product-delivery payload, present on grants for `digital_files`
-      # entitlements. Each file carries a short-lived presigned download URL.
-      sig { returns(T.nilable(Dodopayments::DigitalProductDelivery)) }
+      sig { returns(T.nilable(Dodopayments::ProductDigitalDelivery)) }
       attr_reader :digital_product_delivery
 
       sig do
         params(
           digital_product_delivery:
-            T.nilable(Dodopayments::DigitalProductDelivery::OrHash)
+            T.nilable(Dodopayments::ProductDigitalDelivery::OrHash)
         ).void
       end
       attr_writer :digital_product_delivery
@@ -144,7 +142,7 @@ module Dodopayments
           addons: T.nilable(T::Array[String]),
           description: T.nilable(String),
           digital_product_delivery:
-            T.nilable(Dodopayments::DigitalProductDelivery::OrHash),
+            T.nilable(Dodopayments::ProductDigitalDelivery::OrHash),
           image: T.nilable(String),
           license_key_activation_message: T.nilable(String),
           license_key_activations_limit: T.nilable(Integer),
@@ -185,8 +183,6 @@ module Dodopayments
         addons: nil,
         # Description of the product, optional.
         description: nil,
-        # Digital-product-delivery payload, present on grants for `digital_files`
-        # entitlements. Each file carries a short-lived presigned download URL.
         digital_product_delivery: nil,
         # URL of the product image, optional.
         image: nil,
@@ -228,7 +224,7 @@ module Dodopayments
             addons: T.nilable(T::Array[String]),
             description: T.nilable(String),
             digital_product_delivery:
-              T.nilable(Dodopayments::DigitalProductDelivery),
+              T.nilable(Dodopayments::ProductDigitalDelivery),
             image: T.nilable(String),
             license_key_activation_message: T.nilable(String),
             license_key_activations_limit: T.nilable(Integer),

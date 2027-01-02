@@ -13,11 +13,43 @@ module Dodopayments
       def subscription_id=: (String _) -> String
 
       def initialize: (
+        product_id: String,
+        proration_billing_mode: Dodopayments::Models::UpdateSubscriptionPlanReq::proration_billing_mode,
+        quantity: Integer,
         subscription_id: String,
+        ?adaptive_currency_fees_inclusive: bool?,
+        ?addons: ::Array[Dodopayments::AttachAddon]?,
+        ?cancel_older_payment_link: bool,
+        ?cancel_scheduled_change_plan: bool,
+        ?collect_via_payment_link: bool,
+        ?credit: Dodopayments::Models::UpdateSubscriptionPlanReq::credit?,
+        ?discount_code: String?,
+        ?discount_codes: ::Array[String]?,
+        ?effective_at: Dodopayments::Models::UpdateSubscriptionPlanReq::effective_at,
+        ?invoice: Dodopayments::UpdateSubscriptionPlanReq::Invoice?,
+        ?metadata: Dodopayments::Models::metadata?,
+        ?on_payment_failure: Dodopayments::Models::UpdateSubscriptionPlanReq::on_payment_failure?,
+        ?return_url: String?,
         ?request_options: Dodopayments::request_opts
       ) -> void
 
       def to_hash: -> {
+        product_id: String,
+        proration_billing_mode: Dodopayments::Models::UpdateSubscriptionPlanReq::proration_billing_mode,
+        quantity: Integer,
+        adaptive_currency_fees_inclusive: bool?,
+        addons: ::Array[Dodopayments::AttachAddon]?,
+        cancel_older_payment_link: bool,
+        cancel_scheduled_change_plan: bool,
+        collect_via_payment_link: bool,
+        credit: Dodopayments::Models::UpdateSubscriptionPlanReq::credit?,
+        discount_code: String?,
+        discount_codes: ::Array[String]?,
+        effective_at: Dodopayments::Models::UpdateSubscriptionPlanReq::effective_at,
+        invoice: Dodopayments::UpdateSubscriptionPlanReq::Invoice?,
+        metadata: Dodopayments::Models::metadata?,
+        on_payment_failure: Dodopayments::Models::UpdateSubscriptionPlanReq::on_payment_failure?,
+        return_url: String?,
         subscription_id: String,
         request_options: Dodopayments::RequestOptions
       }

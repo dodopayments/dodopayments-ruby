@@ -8,14 +8,15 @@ module Dodopayments
           sig do
             params(
               entry_id: String,
-              text: String,
+              note: String,
               request_options: Dodopayments::RequestOptions::OrHash
             ).returns(Dodopayments::Blocklist::Customers::BlockedCustomerNote)
           end
           def create(
             # Blocklist entry id
             entry_id,
-            text:,
+            # The text of the note
+            note:,
             request_options: {}
           )
           end
@@ -24,7 +25,7 @@ module Dodopayments
             params(
               note_id: String,
               entry_id: String,
-              text: String,
+              note: String,
               request_options: Dodopayments::RequestOptions::OrHash
             ).returns(Dodopayments::Blocklist::Customers::BlockedCustomerNote)
           end
@@ -33,8 +34,8 @@ module Dodopayments
             note_id,
             # Path param: Blocklist entry id
             entry_id:,
-            # Body param
-            text:,
+            # Body param: The text of the note
+            note:,
             request_options: {}
           )
           end

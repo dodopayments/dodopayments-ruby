@@ -5,13 +5,14 @@ module Dodopayments
     module Blocklist
       module Customers
         class NoteRequest < Dodopayments::Internal::Type::BaseModel
-          # @!attribute text
+          # @!attribute note
+          #   The text of the note
           #
           #   @return [String]
-          required :text, String
+          required :note, String
 
-          # @!method initialize(text:)
-          #   @param text [String]
+          # @!method initialize(note:)
+          #   @param note [String] The text of the note
         end
       end
     end
