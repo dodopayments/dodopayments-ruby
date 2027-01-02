@@ -93,8 +93,8 @@ module Dodopayments
 
       # @!attribute digital_product_delivery
       #
-      #   @return [Dodopayments::Models::Product::DigitalProductDelivery, nil]
-      optional :digital_product_delivery, -> { Dodopayments::Product::DigitalProductDelivery }, nil?: true
+      #   @return [Dodopayments::Models::ProductDigitalDelivery, nil]
+      optional :digital_product_delivery, -> { Dodopayments::ProductDigitalDelivery }, nil?: true
 
       # @!attribute image
       #   URL of the product image, optional.
@@ -182,7 +182,7 @@ module Dodopayments
       #
       #   @param description [String, nil] Description of the product, optional.
       #
-      #   @param digital_product_delivery [Dodopayments::Models::Product::DigitalProductDelivery, nil]
+      #   @param digital_product_delivery [Dodopayments::Models::ProductDigitalDelivery, nil]
       #
       #   @param image [String, nil] URL of the product image, optional.
       #
@@ -199,65 +199,6 @@ module Dodopayments
       #   @param product_collection_id [String, nil] The product collection ID this product belongs to, if any
       #
       #   @param receipt_note [String, nil] The note that the receipt email and the receipt PDF of a purchase show for this
-
-      # @see Dodopayments::Models::Product#digital_product_delivery
-      class DigitalProductDelivery < Dodopayments::Internal::Type::BaseModel
-        # @!attribute external_url
-        #   External URL to digital product
-        #
-        #   @return [String, nil]
-        optional :external_url, String, nil?: true
-
-        # @!attribute files
-        #   Uploaded files of digital product
-        #
-        #   @return [Array<Dodopayments::Models::Product::DigitalProductDelivery::File>, nil]
-        optional :files,
-                 -> {
-                   Dodopayments::Internal::Type::ArrayOf[Dodopayments::Product::DigitalProductDelivery::File]
-                 },
-                 nil?: true
-
-        # @!attribute instructions
-        #   Instructions to download and use the digital product
-        #
-        #   @return [String, nil]
-        optional :instructions, String, nil?: true
-
-        # @!method initialize(external_url: nil, files: nil, instructions: nil)
-        #   @param external_url [String, nil] External URL to digital product
-        #
-        #   @param files [Array<Dodopayments::Models::Product::DigitalProductDelivery::File>, nil] Uploaded files of digital product
-        #
-        #   @param instructions [String, nil] Instructions to download and use the digital product
-
-        class File < Dodopayments::Internal::Type::BaseModel
-          # @!attribute file_id
-          #   Identifier of the uploaded file
-          #
-          #   @return [String]
-          required :file_id, String
-
-          # @!attribute file_name
-          #   Name of the uploaded file
-          #
-          #   @return [String]
-          required :file_name, String
-
-          # @!attribute url
-          #   URL for downloading the file
-          #
-          #   @return [String]
-          required :url, String
-
-          # @!method initialize(file_id:, file_name:, url:)
-          #   @param file_id [String] Identifier of the uploaded file
-          #
-          #   @param file_name [String] Name of the uploaded file
-          #
-          #   @param url [String] URL for downloading the file
-        end
-      end
     end
   end
 end

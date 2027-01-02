@@ -63,13 +63,13 @@ module Dodopayments
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      sig { returns(T.nilable(Dodopayments::Product::DigitalProductDelivery)) }
+      sig { returns(T.nilable(Dodopayments::ProductDigitalDelivery)) }
       attr_reader :digital_product_delivery
 
       sig do
         params(
           digital_product_delivery:
-            T.nilable(Dodopayments::Product::DigitalProductDelivery::OrHash)
+            T.nilable(Dodopayments::ProductDigitalDelivery::OrHash)
         ).void
       end
       attr_writer :digital_product_delivery
@@ -142,7 +142,7 @@ module Dodopayments
           addons: T.nilable(T::Array[String]),
           description: T.nilable(String),
           digital_product_delivery:
-            T.nilable(Dodopayments::Product::DigitalProductDelivery::OrHash),
+            T.nilable(Dodopayments::ProductDigitalDelivery::OrHash),
           image: T.nilable(String),
           license_key_activation_message: T.nilable(String),
           license_key_activations_limit: T.nilable(Integer),
@@ -224,7 +224,7 @@ module Dodopayments
             addons: T.nilable(T::Array[String]),
             description: T.nilable(String),
             digital_product_delivery:
-              T.nilable(Dodopayments::Product::DigitalProductDelivery),
+              T.nilable(Dodopayments::ProductDigitalDelivery),
             image: T.nilable(String),
             license_key_activation_message: T.nilable(String),
             license_key_activations_limit: T.nilable(Integer),
@@ -238,116 +238,6 @@ module Dodopayments
         )
       end
       def to_hash
-      end
-
-      class DigitalProductDelivery < Dodopayments::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Dodopayments::Product::DigitalProductDelivery,
-              Dodopayments::Internal::AnyHash
-            )
-          end
-
-        # External URL to digital product
-        sig { returns(T.nilable(String)) }
-        attr_accessor :external_url
-
-        # Uploaded files of digital product
-        sig do
-          returns(
-            T.nilable(
-              T::Array[Dodopayments::Product::DigitalProductDelivery::File]
-            )
-          )
-        end
-        attr_accessor :files
-
-        # Instructions to download and use the digital product
-        sig { returns(T.nilable(String)) }
-        attr_accessor :instructions
-
-        sig do
-          params(
-            external_url: T.nilable(String),
-            files:
-              T.nilable(
-                T::Array[
-                  Dodopayments::Product::DigitalProductDelivery::File::OrHash
-                ]
-              ),
-            instructions: T.nilable(String)
-          ).returns(T.attached_class)
-        end
-        def self.new(
-          # External URL to digital product
-          external_url: nil,
-          # Uploaded files of digital product
-          files: nil,
-          # Instructions to download and use the digital product
-          instructions: nil
-        )
-        end
-
-        sig do
-          override.returns(
-            {
-              external_url: T.nilable(String),
-              files:
-                T.nilable(
-                  T::Array[Dodopayments::Product::DigitalProductDelivery::File]
-                ),
-              instructions: T.nilable(String)
-            }
-          )
-        end
-        def to_hash
-        end
-
-        class File < Dodopayments::Internal::Type::BaseModel
-          OrHash =
-            T.type_alias do
-              T.any(
-                Dodopayments::Product::DigitalProductDelivery::File,
-                Dodopayments::Internal::AnyHash
-              )
-            end
-
-          # Identifier of the uploaded file
-          sig { returns(String) }
-          attr_accessor :file_id
-
-          # Name of the uploaded file
-          sig { returns(String) }
-          attr_accessor :file_name
-
-          # URL for downloading the file
-          sig { returns(String) }
-          attr_accessor :url
-
-          sig do
-            params(file_id: String, file_name: String, url: String).returns(
-              T.attached_class
-            )
-          end
-          def self.new(
-            # Identifier of the uploaded file
-            file_id:,
-            # Name of the uploaded file
-            file_name:,
-            # URL for downloading the file
-            url:
-          )
-          end
-
-          sig do
-            override.returns(
-              { file_id: String, file_name: String, url: String }
-            )
-          end
-          def to_hash
-          end
-        end
       end
     end
   end
