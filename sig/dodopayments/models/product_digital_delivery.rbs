@@ -1,0 +1,30 @@
+module Dodopayments
+  module Models
+    type product_digital_delivery =
+      {
+        external_url: String?,
+        files: ::Array[Dodopayments::ProductDigitalDeliveryFile]?,
+        instructions: String?
+      }
+
+    class ProductDigitalDelivery < Dodopayments::Internal::Type::BaseModel
+      attr_accessor external_url: String?
+
+      attr_accessor files: ::Array[Dodopayments::ProductDigitalDeliveryFile]?
+
+      attr_accessor instructions: String?
+
+      def initialize: (
+        ?external_url: String?,
+        ?files: ::Array[Dodopayments::ProductDigitalDeliveryFile]?,
+        ?instructions: String?
+      ) -> void
+
+      def to_hash: -> {
+        external_url: String?,
+        files: ::Array[Dodopayments::ProductDigitalDeliveryFile]?,
+        instructions: String?
+      }
+    end
+  end
+end
